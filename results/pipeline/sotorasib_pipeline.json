@@ -17,7 +17,8 @@
   "notes": [
     "Parrot 공개본은 온도를 예측하지 않는다 (Reaxys 라이선스).",
     "수율 모델은 Suzuki HTE 데이터 전용이다. USPTO 범용 모델은 보정 상수를 구할 수 없어 쓸 수 없다.",
-    "above_boiling_point가 true인 조건은 열린 플라스크에서 재현할 수 없다 (SKILL.md 7.1절)."
+    "above_boiling_point가 true인 조건은 열린 플라스크에서 재현할 수 없다 (SKILL.md 7.1절).",
+    "수율의 applicability가 false인 단계의 mean_pct는 수율이 아니라 진단값이다. 보고 수율은 reported_yield_pct이며 판정이 '아니오'인 동안 null이다 (SKILL.md 8절)."
   ],
   "routes": {
     "route_1": {
@@ -153,7 +154,14 @@
             "yield_bert_mean_pct": 16.3,
             "yield_bert_std_pct": 6.1,
             "drfp_mean_pct": 16.9,
-            "drfp_std_pct": 4.3
+            "drfp_std_pct": 4.3,
+            "applicability": {
+              "reaction_in_training_domain": false,
+              "input_matches_training": false,
+              "applicable_as_yield_prediction": false,
+              "reason": "학습 범위 밖 반응이고 입력에 조건 성분이 없다 (학습: Suzuki HTE, 반응물+리간드+염기+용매)"
+            },
+            "reported_yield_pct": null
           },
           "validation": {
             "askcos_conditions_above_boiling_point": 0,
@@ -246,7 +254,14 @@
             "yield_bert_mean_pct": 20.9,
             "yield_bert_std_pct": 9.4,
             "drfp_mean_pct": 25.2,
-            "drfp_std_pct": 1.9
+            "drfp_std_pct": 1.9,
+            "applicability": {
+              "reaction_in_training_domain": true,
+              "input_matches_training": false,
+              "applicable_as_yield_prediction": false,
+              "reason": "반응 유형은 학습 범위 안이지만 입력에 리간드·염기·용매가 없어 학습 입력 구성과 다르다"
+            },
+            "reported_yield_pct": null
           },
           "validation": {
             "askcos_conditions_above_boiling_point": 3,
@@ -339,7 +354,14 @@
             "yield_bert_mean_pct": 15.3,
             "yield_bert_std_pct": 8.0,
             "drfp_mean_pct": 13.7,
-            "drfp_std_pct": 4.5
+            "drfp_std_pct": 4.5,
+            "applicability": {
+              "reaction_in_training_domain": false,
+              "input_matches_training": false,
+              "applicable_as_yield_prediction": false,
+              "reason": "학습 범위 밖 반응이고 입력에 조건 성분이 없다 (학습: Suzuki HTE, 반응물+리간드+염기+용매)"
+            },
+            "reported_yield_pct": null
           },
           "validation": {
             "askcos_conditions_above_boiling_point": 0,
@@ -431,7 +453,14 @@
             "yield_bert_mean_pct": 31.5,
             "yield_bert_std_pct": 9.8,
             "drfp_mean_pct": 11.6,
-            "drfp_std_pct": 5.0
+            "drfp_std_pct": 5.0,
+            "applicability": {
+              "reaction_in_training_domain": false,
+              "input_matches_training": false,
+              "applicable_as_yield_prediction": false,
+              "reason": "학습 범위 밖 반응이고 입력에 조건 성분이 없다 (학습: Suzuki HTE, 반응물+리간드+염기+용매)"
+            },
+            "reported_yield_pct": null
           },
           "validation": {
             "askcos_conditions_above_boiling_point": 0,
@@ -524,7 +553,14 @@
             "yield_bert_mean_pct": 18.5,
             "yield_bert_std_pct": 6.9,
             "drfp_mean_pct": 11.8,
-            "drfp_std_pct": 5.0
+            "drfp_std_pct": 5.0,
+            "applicability": {
+              "reaction_in_training_domain": false,
+              "input_matches_training": false,
+              "applicable_as_yield_prediction": false,
+              "reason": "학습 범위 밖 반응이고 입력에 조건 성분이 없다 (학습: Suzuki HTE, 반응물+리간드+염기+용매)"
+            },
+            "reported_yield_pct": null
           },
           "validation": {
             "askcos_conditions_above_boiling_point": 0,
@@ -616,7 +652,14 @@
             "yield_bert_mean_pct": 35.2,
             "yield_bert_std_pct": 13.2,
             "drfp_mean_pct": 10.7,
-            "drfp_std_pct": 5.7
+            "drfp_std_pct": 5.7,
+            "applicability": {
+              "reaction_in_training_domain": false,
+              "input_matches_training": false,
+              "applicable_as_yield_prediction": false,
+              "reason": "학습 범위 밖 반응이고 입력에 조건 성분이 없다 (학습: Suzuki HTE, 반응물+리간드+염기+용매)"
+            },
+            "reported_yield_pct": null
           },
           "validation": {
             "askcos_conditions_above_boiling_point": 0,
@@ -709,7 +752,14 @@
             "yield_bert_mean_pct": 27.7,
             "yield_bert_std_pct": 13.9,
             "drfp_mean_pct": 15.1,
-            "drfp_std_pct": 7.2
+            "drfp_std_pct": 7.2,
+            "applicability": {
+              "reaction_in_training_domain": false,
+              "input_matches_training": false,
+              "applicable_as_yield_prediction": false,
+              "reason": "학습 범위 밖 반응이고 입력에 조건 성분이 없다 (학습: Suzuki HTE, 반응물+리간드+염기+용매)"
+            },
+            "reported_yield_pct": null
           },
           "validation": {
             "askcos_conditions_above_boiling_point": 0,
@@ -802,7 +852,14 @@
             "yield_bert_mean_pct": 34.3,
             "yield_bert_std_pct": 11.8,
             "drfp_mean_pct": 25.3,
-            "drfp_std_pct": 4.0
+            "drfp_std_pct": 4.0,
+            "applicability": {
+              "reaction_in_training_domain": false,
+              "input_matches_training": false,
+              "applicable_as_yield_prediction": false,
+              "reason": "학습 범위 밖 반응이고 입력에 조건 성분이 없다 (학습: Suzuki HTE, 반응물+리간드+염기+용매)"
+            },
+            "reported_yield_pct": null
           },
           "validation": {
             "askcos_conditions_above_boiling_point": 0,
@@ -895,7 +952,14 @@
             "yield_bert_mean_pct": 22.2,
             "yield_bert_std_pct": 9.1,
             "drfp_mean_pct": 10.4,
-            "drfp_std_pct": 5.1
+            "drfp_std_pct": 5.1,
+            "applicability": {
+              "reaction_in_training_domain": false,
+              "input_matches_training": false,
+              "applicable_as_yield_prediction": false,
+              "reason": "학습 범위 밖 반응이고 입력에 조건 성분이 없다 (학습: Suzuki HTE, 반응물+리간드+염기+용매)"
+            },
+            "reported_yield_pct": null
           },
           "validation": {
             "askcos_conditions_above_boiling_point": 0,
@@ -988,7 +1052,14 @@
             "yield_bert_mean_pct": 17.8,
             "yield_bert_std_pct": 5.3,
             "drfp_mean_pct": 29.3,
-            "drfp_std_pct": 1.9
+            "drfp_std_pct": 1.9,
+            "applicability": {
+              "reaction_in_training_domain": true,
+              "input_matches_training": false,
+              "applicable_as_yield_prediction": false,
+              "reason": "반응 유형은 학습 범위 안이지만 입력에 리간드·염기·용매가 없어 학습 입력 구성과 다르다"
+            },
+            "reported_yield_pct": null
           },
           "validation": {
             "askcos_conditions_above_boiling_point": 3,
@@ -1130,7 +1201,14 @@
             "yield_bert_mean_pct": 20.9,
             "yield_bert_std_pct": 9.4,
             "drfp_mean_pct": 25.2,
-            "drfp_std_pct": 1.9
+            "drfp_std_pct": 1.9,
+            "applicability": {
+              "reaction_in_training_domain": true,
+              "input_matches_training": false,
+              "applicable_as_yield_prediction": false,
+              "reason": "반응 유형은 학습 범위 안이지만 입력에 리간드·염기·용매가 없어 학습 입력 구성과 다르다"
+            },
+            "reported_yield_pct": null
           },
           "validation": {
             "askcos_conditions_above_boiling_point": 3,
@@ -1223,7 +1301,14 @@
             "yield_bert_mean_pct": 15.3,
             "yield_bert_std_pct": 8.0,
             "drfp_mean_pct": 13.7,
-            "drfp_std_pct": 4.5
+            "drfp_std_pct": 4.5,
+            "applicability": {
+              "reaction_in_training_domain": false,
+              "input_matches_training": false,
+              "applicable_as_yield_prediction": false,
+              "reason": "학습 범위 밖 반응이고 입력에 조건 성분이 없다 (학습: Suzuki HTE, 반응물+리간드+염기+용매)"
+            },
+            "reported_yield_pct": null
           },
           "validation": {
             "askcos_conditions_above_boiling_point": 0,
@@ -1315,7 +1400,14 @@
             "yield_bert_mean_pct": 31.5,
             "yield_bert_std_pct": 9.8,
             "drfp_mean_pct": 11.6,
-            "drfp_std_pct": 5.0
+            "drfp_std_pct": 5.0,
+            "applicability": {
+              "reaction_in_training_domain": false,
+              "input_matches_training": false,
+              "applicable_as_yield_prediction": false,
+              "reason": "학습 범위 밖 반응이고 입력에 조건 성분이 없다 (학습: Suzuki HTE, 반응물+리간드+염기+용매)"
+            },
+            "reported_yield_pct": null
           },
           "validation": {
             "askcos_conditions_above_boiling_point": 0,
@@ -1408,7 +1500,14 @@
             "yield_bert_mean_pct": 18.5,
             "yield_bert_std_pct": 6.9,
             "drfp_mean_pct": 11.8,
-            "drfp_std_pct": 5.0
+            "drfp_std_pct": 5.0,
+            "applicability": {
+              "reaction_in_training_domain": false,
+              "input_matches_training": false,
+              "applicable_as_yield_prediction": false,
+              "reason": "학습 범위 밖 반응이고 입력에 조건 성분이 없다 (학습: Suzuki HTE, 반응물+리간드+염기+용매)"
+            },
+            "reported_yield_pct": null
           },
           "validation": {
             "askcos_conditions_above_boiling_point": 0,
@@ -1500,7 +1599,14 @@
             "yield_bert_mean_pct": 35.2,
             "yield_bert_std_pct": 13.2,
             "drfp_mean_pct": 10.7,
-            "drfp_std_pct": 5.7
+            "drfp_std_pct": 5.7,
+            "applicability": {
+              "reaction_in_training_domain": false,
+              "input_matches_training": false,
+              "applicable_as_yield_prediction": false,
+              "reason": "학습 범위 밖 반응이고 입력에 조건 성분이 없다 (학습: Suzuki HTE, 반응물+리간드+염기+용매)"
+            },
+            "reported_yield_pct": null
           },
           "validation": {
             "askcos_conditions_above_boiling_point": 0,
@@ -1593,7 +1699,14 @@
             "yield_bert_mean_pct": 42.9,
             "yield_bert_std_pct": 10.2,
             "drfp_mean_pct": 23.8,
-            "drfp_std_pct": 3.5
+            "drfp_std_pct": 3.5,
+            "applicability": {
+              "reaction_in_training_domain": false,
+              "input_matches_training": false,
+              "applicable_as_yield_prediction": false,
+              "reason": "학습 범위 밖 반응이고 입력에 조건 성분이 없다 (학습: Suzuki HTE, 반응물+리간드+염기+용매)"
+            },
+            "reported_yield_pct": null
           },
           "validation": {
             "askcos_conditions_above_boiling_point": 0,
@@ -1686,7 +1799,14 @@
             "yield_bert_mean_pct": 27.7,
             "yield_bert_std_pct": 13.9,
             "drfp_mean_pct": 15.1,
-            "drfp_std_pct": 7.2
+            "drfp_std_pct": 7.2,
+            "applicability": {
+              "reaction_in_training_domain": false,
+              "input_matches_training": false,
+              "applicable_as_yield_prediction": false,
+              "reason": "학습 범위 밖 반응이고 입력에 조건 성분이 없다 (학습: Suzuki HTE, 반응물+리간드+염기+용매)"
+            },
+            "reported_yield_pct": null
           },
           "validation": {
             "askcos_conditions_above_boiling_point": 0,
@@ -1778,7 +1898,14 @@
             "yield_bert_mean_pct": 47.3,
             "yield_bert_std_pct": 7.2,
             "drfp_mean_pct": 13.2,
-            "drfp_std_pct": 4.8
+            "drfp_std_pct": 4.8,
+            "applicability": {
+              "reaction_in_training_domain": false,
+              "input_matches_training": false,
+              "applicable_as_yield_prediction": false,
+              "reason": "학습 범위 밖 반응이고 입력에 조건 성분이 없다 (학습: Suzuki HTE, 반응물+리간드+염기+용매)"
+            },
+            "reported_yield_pct": null
           },
           "validation": {
             "askcos_conditions_above_boiling_point": 0,
@@ -1871,7 +1998,14 @@
             "yield_bert_mean_pct": 22.4,
             "yield_bert_std_pct": 7.7,
             "drfp_mean_pct": 10.4,
-            "drfp_std_pct": 5.1
+            "drfp_std_pct": 5.1,
+            "applicability": {
+              "reaction_in_training_domain": false,
+              "input_matches_training": false,
+              "applicable_as_yield_prediction": false,
+              "reason": "학습 범위 밖 반응이고 입력에 조건 성분이 없다 (학습: Suzuki HTE, 반응물+리간드+염기+용매)"
+            },
+            "reported_yield_pct": null
           },
           "validation": {
             "askcos_conditions_above_boiling_point": 0,
@@ -1963,7 +2097,14 @@
             "yield_bert_mean_pct": 28.1,
             "yield_bert_std_pct": 11.0,
             "drfp_mean_pct": 25.2,
-            "drfp_std_pct": 3.7
+            "drfp_std_pct": 3.7,
+            "applicability": {
+              "reaction_in_training_domain": false,
+              "input_matches_training": false,
+              "applicable_as_yield_prediction": false,
+              "reason": "학습 범위 밖 반응이고 입력에 조건 성분이 없다 (학습: Suzuki HTE, 반응물+리간드+염기+용매)"
+            },
+            "reported_yield_pct": null
           },
           "validation": {
             "askcos_conditions_above_boiling_point": 0,
@@ -2056,7 +2197,14 @@
             "yield_bert_mean_pct": 30.5,
             "yield_bert_std_pct": 10.6,
             "drfp_mean_pct": 23.9,
-            "drfp_std_pct": 4.1
+            "drfp_std_pct": 4.1,
+            "applicability": {
+              "reaction_in_training_domain": false,
+              "input_matches_training": false,
+              "applicable_as_yield_prediction": false,
+              "reason": "학습 범위 밖 반응이고 입력에 조건 성분이 없다 (학습: Suzuki HTE, 반응물+리간드+염기+용매)"
+            },
+            "reported_yield_pct": null
           },
           "validation": {
             "askcos_conditions_above_boiling_point": 0,
@@ -2149,7 +2297,14 @@
             "yield_bert_mean_pct": 17.8,
             "yield_bert_std_pct": 5.3,
             "drfp_mean_pct": 29.3,
-            "drfp_std_pct": 1.9
+            "drfp_std_pct": 1.9,
+            "applicability": {
+              "reaction_in_training_domain": true,
+              "input_matches_training": false,
+              "applicable_as_yield_prediction": false,
+              "reason": "반응 유형은 학습 범위 안이지만 입력에 리간드·염기·용매가 없어 학습 입력 구성과 다르다"
+            },
+            "reported_yield_pct": null
           },
           "validation": {
             "askcos_conditions_above_boiling_point": 3,

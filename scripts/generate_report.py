@@ -126,27 +126,47 @@ def digest_conditions(bundle, route_key):
 
 def digest_yields(bundle, route_key):
     r = bundle["routes"][route_key]
-    lines = [f"[{route_key}] 단계별 수율 — Yield-BERT / DRFP+XGBoost "
-             f"(둘 다 Suzuki HTE 학습, 10 split 앙상블, 단위 %)"]
+    lines = [f"[{route_key}] 단계별 수율 모델 출력 — Yield-BERT / DRFP+XGBoost "
+             f"(둘 다 Suzuki HTE 학습, 10 split 앙상블, 단위 %)",
+             "  아래 mean 값은 적용 판정이 '아니오'인 단계에서 수율이 아니라 "
+             "진단값이다. 보고 수율 열을 따른다."]
     prod = {"yield_bert_mean_pct": 1.0, "drfp_mean_pct": 1.0}
+    n_domain = n_applicable = n_total = 0
     for s in r["steps"]:
         y = s["yield"]
+        a = y["applicability"]
+        n_total += 1
+        n_domain += bool(a["reaction_in_training_domain"])
+        n_applicable += bool(a["applicable_as_yield_prediction"])
+        rep = y["reported_yield_pct"]
         lines.append(
             f"  단계 {s['step']}: Yield-BERT {y.get('yield_bert_mean_pct')}"
             f"±{y.get('yield_bert_std_pct')}  /  "
-            f"DRFP {y.get('drfp_mean_pct')}±{y.get('drfp_std_pct')}"
+            f"DRFP {y.get('drfp_mean_pct')}±{y.get('drfp_std_pct')}  /  "
+            f"학습범위 {'안' if a['reaction_in_training_domain'] else '밖'}"
+            f"  /  적용 "
+            f"{'예' if a['applicable_as_yield_prediction'] else '아니오'}"
+            f"  /  보고 수율 "
+            f"{rep if rep is not None else '예측하지 못함'}"
         )
         for key in prod:
             v = y.get(key)
             if v is not None:
                 prod[key] *= v / 100.0
 
-    # 총수율은 여기서 계산해 넘긴다. 22단계 곱셈을 모델에 맡기면 틀리고,
+    # 단계 곱은 여기서 계산해 넘긴다. 22단계 곱셈을 모델에 맡기면 틀리고,
     # 값이 1e-8 수준이라 소수로 전개하다 토큰 한도에 걸린다.
+    # 이 값은 보고 수율이 아니라 도메인 밖 외삽의 오차 크기를 보이는 진단 지표다.
     lines.append(
-        f"  [총수율 — 계산된 추정값, 지수 표기로 그대로 옮긴다]\n"
+        f"  [적용 판정 집계] 전체 {n_total}단계 중 "
+        f"반응 유형이 학습 범위 안인 단계 {n_domain}개, "
+        f"수율로 보고할 수 있는 단계 {n_applicable}개\n"
+        f"  [단계 곱 — 진단 지표, 계산된 추정값, 지수 표기로 그대로 옮긴다]\n"
         f"      Yield-BERT 단계 곱: {prod['yield_bert_mean_pct'] * 100:.2e} %\n"
-        f"      DRFP 단계 곱:      {prod['drfp_mean_pct'] * 100:.2e} %"
+        f"      DRFP 단계 곱:      {prod['drfp_mean_pct'] * 100:.2e} %\n"
+        f"      이 값은 예측 총수율이 아니다. 판정이 '아니오'인 진단값을 곱한 "
+        f"결과이며, 실측 전체 수율 65%와 대조해 외삽 오차의 크기를 보이는 "
+        f"용도로만 쓴다."
     )
     return "\n".join(lines)
 
@@ -240,7 +260,9 @@ def build_chapters(bundle):
                     "탄소에서 일어나므로 SN2가 아니라 SNAr(addition-elimination)이다.",
         },
         {
-            "no": 5, "title": "단계별 합성 조건", "tokens": 2600,
+            # 이 장은 22단계 조건표와 문헌 공정표를 함께 쓴다. 2600에서는 끓는점
+            # 초과 표가, 3400에서는 문헌 공정표가 마지막 행에서 잘렸다.
+            "no": 5, "title": "단계별 합성 조건", "tokens": 5200,
             "context": cond_digest + "\n\n[실제 공정 조건]\n" + literature,
             "task": "단계별 조건을 표로 정리하고 두 모델의 예측을 비교한다. "
                     "온도는 ASKCOS만 예측한다는 점을 명시한다. "
@@ -251,19 +273,27 @@ def build_chapters(bundle):
                     "두 SMILES를 이어 붙여 하나처럼 쓰지 않는다.",
         },
         {
-            "no": 6, "title": "단계별 예측 수율", "tokens": 3000,
+            "no": 6, "title": "단계별 예측 수율", "tokens": 3400,
             "context": yield_digest + "\n\n[실제 공정 수율]\n" + literature
                        + "\n\n[수율 모델 상세]\n" + read("results/yields/README.md"),
-            "task": "단계별 수율과 총수율을 표로 정리하고 두 모델을 비교한다. "
-                    "두 모델 모두 Suzuki HTE 데이터로 학습해 다른 반응은 학습 도메인 "
-                    "밖이라는 점을 반드시 밝힌다. 실제 공정 수율(Suzuki 80%, 염소화+SNAr "
-                    "66%, 전체 65%)과 비교해 과소평가 정도를 수치로 쓴다. "
-                    "총수율은 자료에 이미 계산되어 있다. 직접 곱하지 말고 자료의 값을 "
-                    "지수 표기(예: 1.2e-08 %)로 그대로 옮기고 '추정값'임을 표시한다. "
-                    "0.0000... 같은 소수 전개를 절대 쓰지 않는다. "
+            "task": "단계별 표에 두 모델의 원시 출력, 학습 범위 여부, 적용 판정, "
+                    "보고 수율을 모두 넣는다. "
+                    "적용 판정은 두 조건을 모두 만족할 때만 '예'다 — 반응 유형이 "
+                    "학습 범위(Suzuki HTE) 안인가, 입력 구성이 학습 입력(반응물+리간드"
+                    "+염기+용매)과 같은가. 이 규칙을 먼저 밝힌다. "
+                    "판정이 '아니오'인 단계의 모델 출력은 수율이 아니라 진단값이라고 "
+                    "쓰고, 보고 수율은 '예측하지 못함'으로 적는다. "
+                    "자료의 적용 판정 집계(학습 범위 안 단계 수, 보고 가능 단계 수)를 "
+                    "그대로 밝힌다. 건수를 직접 세지 않는다. "
+                    "단계 곱은 자료에 계산되어 있다. 직접 곱하지 말고 지수 표기"
+                    "(예: 1.2e-08 %)로 그대로 옮긴다. 0.0000... 같은 소수 전개를 "
+                    "절대 쓰지 않는다. "
+                    "이 값을 '예측 총수율'이라고 부르지 않는다. 진단 지표라고 쓰고, "
+                    "실측 전체 수율 65%와 대조해 도메인 밖 외삽의 오차 크기를 "
+                    "보이는 용도로만 쓴다고 명시한다. "
                     "두 경로를 모두 다룬다. "
-                    "총수율이 사실상 0이 되는 이유가 "
-                    "학습 도메인 밖 단계에 낮은 수율이 반복 곱해진 탓임을 설명한다.",
+                    "단계 곱이 사실상 0이 되는 이유가 학습 도메인 밖 단계에 낮은 "
+                    "진단값이 반복 곱해진 탓임을 설명한다.",
         },
         {
             "no": 7, "title": "종합 결론", "tokens": 1800,
@@ -294,20 +324,31 @@ def build_chapters(bundle):
             "no": 1, "title": "요약", "tokens": 900,
             "context": "",  # 다른 장을 모두 쓴 뒤 생성한다
             "task": "보고서 전체의 요약을 반 쪽 이내로 쓴다. 대상 물질, 예측된 경로, "
-                    "예상 총수율, 핵심 결론을 담는다. 아래에 다른 장의 내용이 주어진다. "
+                    "수율 예측 결과, 핵심 결론을 담는다. 아래에 다른 장의 내용이 주어진다. "
                     "SMILES 문자열은 2장에 있으므로 요약에는 넣지 않는다. "
                     "물질명과 PubChem CID까지만 쓴다. "
                     "한 단락이 열 줄을 넘지 않게 끊어 쓴다. "
-                    "자료에 총수율이 있으면 지수 표기로 제시한다. 자료가 부족하다거나 "
-                    "표가 잘렸다는 식으로 자료 상태를 언급하지 않는다. "
+                    "수율은 적용 판정 결과로 쓴다. 자료의 집계(보고 가능 단계 수)를 "
+                    "그대로 밝히고, 수율을 예측하지 못했다고 쓴다. 단계 곱은 "
+                    "'예측 총수율'이 아니라 도메인 밖 외삽의 오차 크기를 보이는 "
+                    "진단 지표로만 언급하고, 지수 표기로 제시한다. "
+                    "자료가 부족하다거나 표가 잘렸다는 식으로 자료 상태를 언급하지 않는다. "
                     "끓는점 초과 조건 건수는 이 보고서의 핵심 결과이므로 자료에 주어진 "
-                    "숫자를 그대로 넣어 반드시 밝힌다. 건수를 직접 세지 않는다.",
+                    "숫자를 그대로 넣어 반드시 밝힌다. 건수를 직접 세지 않는다. "
+                    "모델의 역할을 섞지 않는다. 자료의 [모델 역할]에 적힌 대로만 "
+                    "쓴다. 경로를 찾은 것은 경로 탐색 모델이고 조건 모델이 아니다.",
             "needs_others": True,
             # 다른 장은 앞 2500자만 넘기므로 6장 뒤쪽의 총수율이 요약에 보이지
             # 않았다. 핵심 수치는 잘릴 위치에 두지 않고 따로 넘긴다.
-            "tail_context": "\n".join(
+            "tail_context": (
+                "[모델 역할 — 이대로만 쓴다]\n"
+                f"  경로 탐색: {bundle['models']['route']}\n"
+                f"  합성 조건: {', '.join(bundle['models']['conditions'])}\n"
+                f"  산출율(수율): {', '.join(bundle['models']['yield'])}\n"
+                "  Parrot과 ASKCOS는 조건 모델이며 경로를 탐색하지 않는다.\n\n"
+            ) + "\n".join(
                 line for line in yield_digest.splitlines()
-                if "총수율" in line or "단계 곱" in line
+                if "단계 곱" in line or "적용 판정 집계" in line
             ) + "\n\n[끓는점 초과 건수 — 직접 세지 말고 이 값을 쓴다]\n"
               + bp_summary(bundle),
         },
@@ -323,7 +364,17 @@ SYSTEM_PROMPT = """너는 유기합성 전공자가 제출할 한국어 보고�
   자료에 없으면 그 자리에 SMILES를 적지 않는다.
 - 계산으로 얻은 값은 반드시 "추정값"이라고 표시한다.
 - 자료에 없는 내용은 쓰지 않는다. 결과가 없으면 "예측 실패"로 적는다.
-- 표와 그림에는 번호와 제목을 붙인다.
+- 표와 그림에는 번호와 제목을 붙인다. 표는 시작한 행을 끝까지 채운다. 칸 수가
+  헤딩과 다른 행이나 중간에서 끊긴 행을 남기지 않는다.
+- "참고용이다", "정확하지 않을 수 있다" 같은 면책 문구를 쓰지 않는다. 한계는
+  어떤 값이 어떤 조건에서 맞지 않았는지로 한 번만 쓴다.
+- 작업 과정("요청에 따라", "스크립트를 실행하여"), 파일 경로, 파일 이름을
+  본문에 쓰지 않는다.
+- 표에 있는 수치를 문장으로 다시 나열하지 않는다. 표가 말하지 않는 판단만 쓴다.
+- 한 개념에는 한 이름을 쓴다. 산출율은 처음에 "산출율(수율)"로 쓰고 이후
+  "수율"로 쓴다.
+- 모델 점수(경로 정책 확률, ASKCOS 점수, Parrot 빔 서치 점수)는 수율도 확률도
+  아니다. 처음 나올 때 한 번 밝히고, 서로 다른 모델의 점수를 비교하지 않는다.
 - 전문용어는 강의 표기를 따른다: 친핵체, 친전자체, 이탈기, 사면체 중간체,
   addition-elimination, SNAr, Buchwald-Hartwig.
 - 약어와 돌연변이 표기는 처음 나올 때 괄호로 짧게 풀어 쓴다. 예를 들어
@@ -437,15 +488,48 @@ def normalize_images(text):
     return text
 
 
+def check_tables(text, label):
+    """잘린 표를 찾는다.
+
+    모델이 토큰 한도에 걸려 표를 쓰다 멈추면 칸 수가 헤딩과 다른 행이 남는다.
+    눈으로는 잘 안 보이고 docx 변환에서 터지므로 생성 직후에 잡는다.
+    돌려주는 값은 (줄 번호, 헤딩 칸 수, 그 행의 칸 수) 목록이다.
+    """
+    bad, rows, start = [], [], 0
+    def flush():
+        if not rows:
+            return
+        width = len(rows[0][1])
+        for no, cells in rows[1:]:
+            if len(cells) != width:
+                bad.append((no, width, len(cells)))
+    for no, raw in enumerate(text.splitlines(), 1):
+        s = raw.strip()
+        if s.startswith("|"):
+            if not rows:
+                start = no
+            rows.append((no, [c.strip() for c in s.strip("|").split("|")]))
+        else:
+            flush()
+            rows = []
+    flush()
+    for no, width, got in bad:
+        print(f"  [표 경고] {label} {no}행: 헤딩 {width}칸인데 {got}칸 "
+              f"— 표가 잘렸다. tokens를 올리고 이 장을 다시 생성한다.")
+    return bad
+
+
 def assemble():
     """장 파일을 번호 순으로 합쳐 보고서 하나로 만든다."""
     OUTDIR.mkdir(parents=True, exist_ok=True)
     parts = ["# 소토라십(Sotorasib, AMG 510) AI 합성 예측 보고서", ""]
-    missing = []
+    missing, ragged = [], 0
     for no in range(1, 11):
         f = CHAPTER_DIR / f"ch{no:02d}.md"
         if f.exists():
-            parts += [normalize_images(f.read_text(encoding="utf-8").strip()), ""]
+            body = f.read_text(encoding="utf-8").strip()
+            ragged += len(check_tables(body, f"{no}장"))
+            parts += [normalize_images(body), ""]
         elif no == 9:
             continue  # 선택 항목
         else:
@@ -456,6 +540,8 @@ def assemble():
     print(f"\n보고서 조립 완료: {out} ({words:,}자)")
     if missing:
         print(f"  빠진 장: {missing}")
+    if ragged:
+        print(f"  잘린 표: {ragged}건 — 위 경고의 장을 다시 생성한다.")
 
 
 def main():

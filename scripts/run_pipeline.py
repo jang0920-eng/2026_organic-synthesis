@@ -43,6 +43,7 @@ for _stream in (sys.stdout, sys.stderr):
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from summarize_parrot import pretty  # noqa: E402  SMILES → 읽을 수 있는 이름
+from run_rxn_yields import is_suzuki  # noqa: E402  붕소 시약 유무로 Suzuki 판정
 
 HOME = pathlib.Path(os.path.expanduser("~"))
 ENVS = {
@@ -146,6 +147,42 @@ def load_yield(path, key):
     }
 
 
+def yield_applicability(reactants, reaction_smiles):
+    """이 단계의 수율 예측값을 '수율'로 보고할 수 있는지 판정한다.
+
+    두 조건을 모두 만족할 때만 보고 수율이 된다 (SKILL.md 8절).
+      1. 반응 유형이 학습 범위(Suzuki-Miyaura HTE) 안인가
+      2. 입력 구성이 학습 입력과 같은가 — 학습 입력은 반응물에 리간드·염기·
+         용매를 모두 포함한다. 경로에서 뽑은 반응 SMILES는 반응물과 생성물뿐이라
+         이 조건은 어느 단계에서도 만족하지 않는다.
+
+    하나라도 '아니오'면 모델 출력은 진단값이고 보고 수율은 null이다.
+    """
+    domain = is_suzuki(reactants)
+    # 학습 입력에 있는 조건 성분(리간드·염기·용매)이 반응 SMILES에 들어 있는지.
+    # 경로 추출 단계에서 넣지 않으므로 항상 False다. 추후 조건을 합성한 입력으로
+    # 다시 돌리면 이 판정이 바뀐다.
+    reagents_included = False
+
+    if not domain and not reagents_included:
+        reason = ("학습 범위 밖 반응이고 입력에 조건 성분이 없다 "
+                  "(학습: Suzuki HTE, 반응물+리간드+염기+용매)")
+    elif not domain:
+        reason = "학습 범위 밖 반응이다 (학습: Suzuki-Miyaura 커플링)"
+    elif not reagents_included:
+        reason = ("반응 유형은 학습 범위 안이지만 입력에 리간드·염기·용매가 없어 "
+                  "학습 입력 구성과 다르다")
+    else:
+        reason = "학습 범위와 입력 구성이 모두 학습 조건과 같다"
+
+    return {
+        "reaction_in_training_domain": domain,
+        "input_matches_training": reagents_included,
+        "applicable_as_yield_prediction": domain and reagents_included,
+        "reason": reason,
+    }
+
+
 def merge():
     """모든 결과를 json 하나로 모으고 요약 표를 만든다."""
     outdir = pathlib.Path("results/pipeline")
@@ -176,11 +213,14 @@ def merge():
             "구할 수 없어 쓸 수 없다.",
             "above_boiling_point가 true인 조건은 열린 플라스크에서 재현할 수 없다 "
             "(SKILL.md 7.1절).",
+            "수율의 applicability가 false인 단계의 mean_pct는 수율이 아니라 "
+            "진단값이다. 보고 수율은 reported_yield_pct이며 판정이 '아니오'인 "
+            "동안 null이다 (SKILL.md 8절).",
         ],
         "routes": {},
     }
 
-    n_bp = n_steps = 0
+    n_bp = n_steps = n_applicable = 0
     for route in ROUTES:
         step_path = pathlib.Path(f"results/steps/route_{route}.json")
         if not step_path.exists():
@@ -198,6 +238,9 @@ def merge():
             bp_hits = [a for a in ask if a["above_boiling_point"]]
             n_bp += len(bp_hits)
             n_steps += 1
+            verdict = yield_applicability(s["reactants"], s["reaction_smiles"])
+            if verdict["applicable_as_yield_prediction"]:
+                n_applicable += 1
             steps.append({
                 "step": n,
                 "reaction_smiles": s["reaction_smiles"],
@@ -209,7 +252,13 @@ def merge():
                     "classification": s["classification"],
                 },
                 "conditions": {"parrot": parrot.get(n, []), "askcos": ask},
-                "yield": {**ybert.get(n, {}), **drfp.get(n, {})},
+                "yield": {
+                    # 아래 두 모델 출력은 적용 판정이 '아니오'인 동안 진단값이다.
+                    **ybert.get(n, {}),
+                    **drfp.get(n, {}),
+                    "applicability": verdict,
+                    "reported_yield_pct": None,
+                },
                 "validation": {
                     "askcos_conditions_above_boiling_point": len(bp_hits),
                     "image": f"results/images/route_{route}/step_{n:02d}.png",
@@ -238,6 +287,9 @@ def merge():
         "**온도는 ASKCOS만 낸다.** `!` 표시는 예측 온도가 용매 끓는점을 넘어",
         "열린 플라스크에서 재현할 수 없는 조건이라는 뜻이다 (SKILL.md 7.1절).",
         "",
+        "`*` 표시한 수율 열은 모델의 원시 출력이다. 적용 판정이 '아니오'인 단계에서",
+        "이 값은 수율이 아니라 진단값이며, 보고 수율은 마지막 열에 따른다.",
+        "",
         "전체 데이터: `sotorasib_pipeline.json`",
         "",
     ]
@@ -249,8 +301,8 @@ def merge():
         md += [
             f"## route {route} ({r['n_steps']}단계)",
             "",
-            "| 단계 | 경로 p | Parrot 용매/시약 | ASKCOS 온도 | ASKCOS 용매 | Yield-BERT | DRFP |",
-            "| --- | --- | --- | --- | --- | --- | --- |",
+            "| 단계 | 경로 p | Parrot 용매/시약 | ASKCOS 온도 | ASKCOS 용매 | Yield-BERT* | DRFP* | 적용 | 보고 수율 |",
+            "| --- | --- | --- | --- | --- | --- | --- | --- | --- |",
         ]
         for s in r["steps"]:
             p = s["conditions"]["parrot"]
@@ -266,11 +318,15 @@ def merge():
                 if a1 else "—"
             )
             y = s["yield"]
+            ok = y["applicability"]["applicable_as_yield_prediction"]
+            rep = y["reported_yield_pct"]
             md.append(
                 f"| {s['step']} | {s['route_model']['policy_probability']:.3f} | "
                 f"`{pstr}` | {tstr} | {a1.get('solvent', '—')} | "
                 f"{y.get('yield_bert_mean_pct', float('nan')):.1f}% | "
-                f"{y.get('drfp_mean_pct', float('nan')):.1f}% |"
+                f"{y.get('drfp_mean_pct', float('nan')):.1f}% | "
+                f"{'예' if ok else '아니오'} | "
+                f"{f'{rep:.1f}%' if rep is not None else '예측하지 못함'} |"
             )
         md.append("")
 
@@ -279,6 +335,7 @@ def merge():
         "",
         f"- 단계 수: {n_steps}",
         f"- 끓는점을 넘는 ASKCOS 조건: **{n_bp}건**",
+        f"- 수율을 보고할 수 있는 단계: **{n_applicable} / {n_steps}**",
         "",
         "끓는점을 넘는 조건은 전부 Suzuki 커플링 단계에 몰려 있다. 자세한 내용은",
         "`results/askcos/README.md` 3절을 참조한다.",
@@ -287,7 +344,8 @@ def merge():
     md_path = outdir / "sotorasib_pipeline.md"
     md_path.write_text("\n".join(md) + "\n", encoding="utf-8")
 
-    print(f"\n통합 완료: {n_steps}단계, 끓는점 초과 조건 {n_bp}건")
+    print(f"\n통합 완료: {n_steps}단계, 끓는점 초과 조건 {n_bp}건, "
+          f"수율 보고 가능 단계 {n_applicable}/{n_steps}")
     print(f"  {json_path}")
     print(f"  {md_path}")
 
