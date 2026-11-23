@@ -9,10 +9,9 @@
 
 
 출처
-    수업자료 `ai_synthesis_final_project_example`의 후처리 스크립트를 그대로
-    가져왔다. 이 프로젝트의 results/ 구성이 교수님 예시와 다르지만, 두 스크립트는
-    폴더 구조에 의존하지 않고 --dir 아래의 json·csv·md를 전부 훑으므로 수정 없이
-    쓴다 (선택 근거는 docs/analysis.md 6절).
+    수업에서 배포된 후처리 스크립트를 그대로 썼다. 폴더 구조에 의존하지 않고
+    --dir 아래의 json·csv·md를 전부 훑으므로 이 프로젝트의 results/ 구성에
+    수정 없이 쓸 수 있다.
 
 사용: python md_to_docx.py report/report.md report/report.docx
 이미지 경로는 report.md 가 있는 폴더를 기준으로 읽는다.
