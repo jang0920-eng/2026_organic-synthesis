@@ -1,0 +1,111 @@
+{
+  "name": "sotorasib",
+  "smiles": "C=CC(=O)N1CCN(c2nc(=O)n(-c3c(C)ccnc3C(C)C)c3nc(-c4c(O)cccc4F)c(F)cc23)[C@@H](C)C1",
+  "method": "PM7",
+  "mopac_version": "23.2.5",
+  "ground": {
+    "hof": -107.99734,
+    "thermo": {
+      "hof": -107.997,
+      "enthalpy_cal": 24919.6837,
+      "entropy_cal": 248.709
+    },
+    "lowest_freq": -5.21
+  },
+  "axes": [
+    {
+      "axis": "N13–C14",
+      "atoms_1based": [
+        11,
+        13,
+        14,
+        15
+      ],
+      "scan_max_rel": 47.36,
+      "ts": [
+        {
+          "scan_dihedral": 25.5,
+          "scan_rel": 47.36,
+          "ts_dihedral": -59.1,
+          "hof": -104.55378,
+          "dH": 3.44,
+          "dS_cal": -9.7,
+          "dG": 6.34,
+          "imaginary": [],
+          "imaginary_above_noise": [],
+          "valid_ts": false
+        },
+        {
+          "scan_dihedral": -169.5,
+          "scan_rel": 42.89,
+          "ts_dihedral": 139.0,
+          "hof": -97.27141,
+          "dH": 10.73,
+          "dS_cal": -10.09,
+          "dG": 13.74,
+          "imaginary": [],
+          "imaginary_above_noise": [],
+          "valid_ts": false
+        }
+      ],
+      "barrier_dG": null,
+      "ts_converged": false,
+      "barrier_upper_dH": 47.36,
+      "barrier_basis": "제약 스캔 최고점 ΔH — TS가 안장점으로 수렴하지 않아 상한 추정값이며 ΔG‡가 아니다",
+      "half_life_25C": "9.17e+13 년",
+      "half_life_37C": "4e+12 년"
+    },
+    {
+      "axis": "C26–C27",
+      "atoms_1based": [
+        35,
+        26,
+        27,
+        28
+      ],
+      "scan_max_rel": 12.31,
+      "ts": [
+        {
+          "scan_dihedral": 8.4,
+          "scan_rel": 12.31,
+          "ts_dihedral": -6.9,
+          "hof": -101.36116,
+          "dH": 6.64,
+          "dS_cal": -6.13,
+          "dG": 8.46,
+          "imaginary": [
+            -43.06
+          ],
+          "imaginary_above_noise": [],
+          "valid_ts": false
+        },
+        {
+          "scan_dihedral": -171.6,
+          "scan_rel": 6.45,
+          "ts_dihedral": -161.8,
+          "hof": -103.58964,
+          "dH": 4.41,
+          "dS_cal": -1.87,
+          "dG": 4.97,
+          "imaginary": [
+            -5.08
+          ],
+          "imaginary_above_noise": [],
+          "valid_ts": false
+        }
+      ],
+      "barrier_dG": null,
+      "ts_converged": false,
+      "barrier_upper_dH": 12.31,
+      "barrier_basis": "제약 스캔 최고점 ΔH — TS가 안장점으로 수렴하지 않아 상한 추정값이며 ΔG‡가 아니다",
+      "half_life_25C": "5.89e-05 초",
+      "half_life_37C": "2.53e-05 초"
+    }
+  ],
+  "pka": [
+    {
+      "atom": 61,
+      "pka": 4.876
+    }
+  ]
+}
