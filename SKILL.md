@@ -270,7 +270,25 @@ gdown "https://drive.google.com/uc?id=1gFV2KdVKaLCTeb3nrzopyYHXbM0G_cr_" -O outp
    표로 정리하고 두 모델을 비교한다. 판정 규칙과 단계 곱의 취급은 8절을 따른다.
 7. **종합 결론**: 모든 모델의 결과를 취합해 실제로 시도할 합성 경로와 조건을 제안한다.
 8. **AI 모델의 성능과 한계점** (필수): 예측이 실패하거나 문헌과 다른 경우를 구체적으로 정리한다. 7절의 검증 규칙에 걸린 예측은 모두 여기에 적는다.
-9. **추가 분석** (선택): MOPAC 양자 계산, EPI Suite 물성 예측, Discovery Studio Visualizer 3차원 구조, 하네스별 결과 비교. 7.3절과 7.4절의 사용 범위를 지킨다. <!-- TODO: 각 도구 실행 명령어 -->
+9. **추가 분석** (선택): MOPAC 양자 계산, EPI Suite 물성 예측, Discovery Studio Visualizer 3차원 구조, 하네스별 결과 비교. 7.3절과 7.4절의 사용 범위를 지킨다.
+
+   **MOPAC — 아트로프 축 회전 장벽과 O–H pKa**
+
+   ```powershell
+   conda activate aizynth-env
+   python scripts/run_mopac.py
+   ```
+
+   - 다른 분자는 `--smiles "<SMILES>" --name 이름`, 스캔 간격은 `--step 15`(기본값, 도 단위)로 바꾼다.
+   - MOPAC 실행 파일은 환경변수 `MOPAC_EXE`, 없으면 `mopac-env`의 `mopac.exe`를 쓴다.
+   - 단계: 바닥 상태 최적화(PM7) → 아트로프 후보 축마다 이면각 360° 제약 스캔 → 스캔 극대점에서 TS 최적화 + `FORCE THERMO` → O–H pKa(PM6).
+   - 아트로프 후보 축은 자동으로 찾는다. 고리 밖 단일 결합이면서 양 끝 원자가 모두 방향족 고리 원자인 결합이 후보다. 소토라십에서는 2개가 나왔다.
+   - 이미 정상 종료한 `.out`이 있으면 재사용한다. 다시 계산하려면 해당 `.out`을 지운다.
+   - 결과: `results/mopac/` (`summary.json`, 축별 `scan_axis*.csv`, 각 작업의 `.mop`/`.out`/`.arc`).
+   - **장벽은 TS가 검증된 경우에만 ΔG‡로 보고한다.** 허수 진동수가 1개인 구조가 없으면 `summary.json`의 `barrier_dG`는 `null`이 되고, 제약 스캔 최고점이 `barrier_upper_dH`(ΔH 상한)로만 남는다. 이때 반감기는 상한 장벽에서 나온 과대추정값이므로 자릿수를 인용하지 않고 정성적 진술로만 쓴다.
+   - 반경험적 Hessian에서는 −수 cm⁻¹ 크기의 허수 진동수가 수치 잡음으로 나온다. TS 판정은 `IMAG_NOISE_CM`(−50 cm⁻¹)보다 큰 허수만 센다.
+
+   EPI Suite와 Discovery Studio Visualizer 실행 명령어: <!-- TODO -->
 10. **참고문헌**
 
 ## 6. 작성 규칙
