@@ -1,0 +1,6 @@
+### reaction validate
+valid reactionjson-1.0
+exit=0
+### route validate
+valid routejson-1.0
+exit=0

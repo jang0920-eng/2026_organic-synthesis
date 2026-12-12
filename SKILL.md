@@ -61,7 +61,31 @@ download_public_data "$env:USERPROFILE\github\aizynth-data"
 | stock | `zinc` | `zinc_stock.hdf5` |
 
 ### SynthEx
-<!-- TODO -->
+
+**conda가 아니라 `uv`로 설치한다.** repo는 `uv.lock`에 모든 전이 의존성과 해시를
+고정해 두었고, `uv sync`가 repo 안에 전용 `.venv`를 만들므로 기존 conda 환경과
+섞이지 않는다. 핵심 의존성은 `pydantic`·`pyyaml`·`rdkit`뿐이라 가볍다.
+
+```powershell
+git clone --branch submission https://github.com/schwallergroup/synthex repo
+cd repo
+pip install uv
+uv sync --python 3.11 --frozen
+uv run synthex reaction validate examples/reactionjson/bond-break.json
+uv run synthex route validate examples/routejson/two-step-route.json
+```
+
+- 요구 사양: Python `>=3.11,<3.13`, `aizynthfinder==4.4.1`. 완성 단계까지 쓰려면
+  `--extra manuscript`를 붙인다 (약 2GB).
+- 검증 명령의 기대 출력은 `valid reactionjson-1.0` / `valid routejson-1.0`이다.
+- **임의 분자의 경로 예측에는 `GEMINI_API_KEY`가 필수다.** `.env.example`을 `.env`로
+  복사해 키를 넣는다. 기본 모델은 `configs/synthex.manuscript.yml`의
+  `gemini-3.1-pro-preview`이고, `--model gemini-3.7-flash`로 바꿀 수 있다.
+- 오프라인 데모(`uv run python demo/run_demo.py`)는 타깃이 부탄으로 고정되어 있고
+  저장된 응답 5개를 재생할 뿐이므로, 설치 확인용이지 예측에 쓸 수 없다.
+- **Windows는 저자들이 시험하지 않았다**(`instructions.md` 1절). 실제로 체크포인트
+  무결성 검증이 줄바꿈 변환 때문에 실패한다. 원인과 수정은
+  `results/synthex/README.md` 3절에 기록했다.
 
 ### ASKCOS context recommender
 
@@ -185,7 +209,17 @@ gdown "https://drive.google.com/uc?id=1gFV2KdVKaLCTeb3nrzopyYHXbM0G_cr_" -O outp
    - mol 노드: `smiles`, `in_stock`, `children`. 루트의 `scores`에 `state score`·`number of reactions`·`number of pre-cursors in stock`이 있다.
    - reaction 노드: `metadata`에 `policy_name`, `policy_probability`, `classification`이 있다. **`smiles` 필드는 역합성 템플릿이지 반응식이 아니다.**
    - `is_solved: false`여도 경로는 저장된다. 재고에 없는 전구체가 남았다는 뜻이므로, 그 전구체가 무엇인지 확인해 보고서에 적는다.
-2. **경로 예측 (SynthEx)**: <!-- TODO -->
+2. **경로 예측 (SynthEx)**: 키를 보유한 경우에만 수행한다.
+
+   ```powershell
+   cd <synthex repo>
+   uv run synthex plan --target "<SMILES>" --model gemini-3.1-pro-preview --output runs/<이름>
+   ```
+
+   - `.env`에 `GEMINI_API_KEY`가 있어야 하고 인터넷 접속이 필요하다.
+   - 키가 없으면 이 단계를 건너뛰고, **건너뛴 사유를 로그와 함께 기록한다.**
+     경로 모델이 AiZynthFinder 하나로 줄었다는 사실과 그 이유를 보고서 3장과 8장에
+     모두 적는다. 소토라십에서의 기록은 `results/synthex/README.md`에 있다.
 3. **단계별 반응 SMILES 추출**
 
    ```powershell

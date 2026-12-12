@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "C:\Users\happi\github\synthex\repo\demo\run_demo.py", line 111, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "C:\Users\happi\github\synthex\repo\demo\run_demo.py", line 81, in main
+    asyncio.run(
+  File "C:\Users\happi\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\asyncio\runners.py", line 190, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\happi\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\happi\AppData\Roaming\uv\python\cpython-3.11-windows-x86_64-none\Lib\asyncio\base_events.py", line 654, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\happi\github\synthex\repo\src\synthex\pipeline.py", line 407, in run
+    strategies = store.read_checkpoint(manifest.artifacts["strategies"])["strategies"]
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\happi\github\synthex\repo\src\synthex\artifacts.py", line 202, in read_checkpoint
+    raise ValueError(f"checkpoint digest mismatch: {reference.path}")
+ValueError: checkpoint digest mismatch: strategies.json

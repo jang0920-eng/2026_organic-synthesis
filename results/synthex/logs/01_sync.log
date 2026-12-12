@@ -1,0 +1,26 @@
+Downloading cpython-3.11.18-windows-x86_64-none (download) (24.3MiB)
+ Downloaded cpython-3.11.18-windows-x86_64-none (download)
+Using CPython 3.11.18
+Creating virtual environment at: .venv
+   Building synthex @ file:///C:/Users/happi/github/synthex/repo
+Downloading pydantic-core (2.0MiB)
+Downloading rdkit (20.0MiB)
+Downloading numpy (15.1MiB)
+Downloading pillow (6.9MiB)
+ Downloaded pydantic-core
+ Downloaded pillow
+ Downloaded rdkit
+ Downloaded numpy
+      Built synthex @ file:///C:/Users/happi/github/synthex/repo
+Prepared 10 packages in 13.33s
+Installed 10 packages in 2.06s
+ + annotated-types==0.8.0
+ + numpy==1.26.4
+ + pillow==12.3.0
+ + pydantic==2.13.4
+ + pydantic-core==2.46.4
+ + pyyaml==6.0.3
+ + rdkit==2023.9.6
+ + synthex==0.1.0 (from file:///C:/Users/happi/github/synthex/repo)
+ + typing-extensions==4.16.0
+ + typing-inspection==0.4.4

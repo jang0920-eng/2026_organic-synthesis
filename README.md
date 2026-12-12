@@ -25,7 +25,7 @@ C[C@H]1CN(CCN1C2=NC(=O)N(C3=NC(=C(C=C32)F)C4=C(C=CC=C4F)O)C5=C(C=CN=C5C(C)C)C)C(
 | 역할 | 모델 | 상태 |
 |---|---|---|
 | 합성경로 | [AiZynthFinder](https://github.com/MolecularAI/aizynthfinder) | 사용 |
-| 합성경로 | [SynthEx](https://github.com/schwallergroup/synthex/tree/submission) | 미사용 |
+| 합성경로 | [SynthEx](https://github.com/schwallergroup/synthex/tree/submission) | 미사용 — Gemini API 키 필요 ([사유](results/synthex/README.md)) |
 | 합성조건 | [Parrot](https://github.com/wangxr0526/Parrot) | 사용 — **온도는 예측하지 않음** |
 | 합성조건 | [ASKCOS context recommender](https://gitlab.com/mlpds_mit/askcosv2/context_recommender) | 사용 — 온도 포함 |
 | 산출율 | [rxn_yields](https://github.com/rxn4chemistry/rxn_yields) (Yield-BERT) | 사용 |

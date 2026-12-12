@@ -1,0 +1,7 @@
+SynthEx offline demo: PASS
+target: nature-demo (CCCC)
+completed stages: strategies -> routes -> reviewed_routes -> analyses -> stitched_routes
+route: 1 route with 1 step
+analysis: acceptable
+simulated LLM responses replayed: 5
+output: C:\Users\happi\github\synthex\repo\runs\nature-demo
