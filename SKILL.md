@@ -34,7 +34,7 @@ description: 약물 이름 또는 SMILES가 주어지면 AI 모델로 합성 경
 | 환경 | 쓰는 모델 | 핵심 버전 |
 |---|---|---|
 | `aizynth-env` | AiZynthFinder, RDKit 작도 | Python 3.11, aizynthfinder 4.4.1, onnxruntime 1.19.2 |
-| `parrot-env` | Parrot, rxn_yields, DRFP | Python 3.9, torch 1.13.1, transformers 4.18.0 |
+| `parrot-env` | Parrot, rxn_yields, DRFP | Python 3.9, torch 1.13.1, transformers 4.18.0, drfp 0.3.6, xgboost 2.1.4 |
 | `askcos-env` | ASKCOS context recommender | Python 3.8, tensorflow-cpu 2.7.4 |
 
 `run_pipeline.py`가 단계마다 해당 환경의 `python.exe`를 직접 부르므로, 환경을 번갈아 활성화할 필요는 없다.
@@ -140,9 +140,11 @@ Windows에서 두 곳을 고쳐야 한다.
 
 ```powershell
 conda activate parrot-env
-pip install drfp
-pip install --only-binary=:all: xgboost
+pip install drfp==0.3.6
+pip install --only-binary=:all: xgboost==2.1.4
 ```
+
+**두 버전을 반드시 고정한다.** XGBoost는 버전에 따라 학습 결과가 달라지므로, 고정하지 않으면 보고서의 DRFP 수율 숫자가 재현되지 않는다. 아래 Windows 패치도 `drfp 0.3.6`의 구현을 전제한다.
 
 Windows 패치가 하나 필요하다. drfp 0.3.6은 `blake2b(digest_size=4)` 결과를 `np.int32`에 담는데, 이 값은 부호 없는 32비트라 2^31을 넘으면 `OverflowError`가 난다. `np.uint32`로 담으면 된다 (digest의 원래 의미에도 맞다).
 
