@@ -47,9 +47,12 @@ description: 약물 이름 또는 SMILES가 주어지면 AI 모델로 합성 경
 conda create -n aizynth-env python=3.11 -y
 conda activate aizynth-env
 pip install aizynthfinder==4.4.1 pyarrow==17.0.0 onnxruntime==1.19.2
+pip install python-docx==1.2.0
 mkdir "$env:USERPROFILE\github\aizynth-data"
 download_public_data "$env:USERPROFILE\github\aizynth-data"
 ```
+
+`python-docx`는 보고서를 docx로 바꾸는 `md_to_docx.py`가 쓴다. aizynthfinder가 끌고 오지 않으므로 따로 설치한다 (matplotlib은 딸려 온다).
 
 `download_public_data`가 받는 파일과 자동으로 만드는 `config.yml`은 다음과 같다. `config.yml` 안의 경로는 내려받은 폴더의 절대경로로 채워진다.
 
