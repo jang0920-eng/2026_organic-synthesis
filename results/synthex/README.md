@@ -2,8 +2,7 @@
 
 본 프로젝트는 경로 예측 모델로 AiZynthFinder와 함께 SynthEx를 사용할 계획이었다.
 결과적으로 **소토라십의 합성 경로 예측에는 SynthEx를 사용하지 못했다.** 이 문서는
-그 사유를 실행 기록으로 남긴다. 보고서 3장(사용한 AI 모델)과 8장(AI 모델의 성능과
-한계점)의 근거 자료다.
+그 사유를 실행 기록으로 남긴다.
 
 - 대상 repo: https://github.com/schwallergroup/synthex
 - 사용 브랜치: `submission` (커밋 `e4ff392`, 2026-09-08)

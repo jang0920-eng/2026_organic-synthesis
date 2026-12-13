@@ -33,6 +33,10 @@ NAVY = RGBColor(0x16, 0x2B, 0x48)
 GRAY = RGBColor(0x47, 0x59, 0x6B)
 
 
+# 반응 모식도 기본 폭(cm). 20쪽 제한에 맞추려고 15에서 줄였다.
+DEFAULT_IMG_CM = 11.5
+
+
 def set_font(style_or_run, name=FONT):
     style_or_run.font.name = name
     rpr = style_or_run.element.get_or_add_rPr() if hasattr(style_or_run.element, "get_or_add_rPr") else style_or_run._element.get_or_add_rPr()
@@ -47,12 +51,12 @@ def set_font(style_or_run, name=FONT):
 def setup(doc):
     sec = doc.sections[0]
     sec.page_width, sec.page_height = Cm(21), Cm(29.7)
-    sec.left_margin = sec.right_margin = Cm(2.2)
-    sec.top_margin = sec.bottom_margin = Cm(1.8)
+    sec.left_margin = sec.right_margin = Cm(2.0)
+    sec.top_margin = sec.bottom_margin = Cm(1.6)
     normal = doc.styles["Normal"]
     normal.font.size = Pt(10)
     set_font(normal)
-    normal.paragraph_format.space_after = Pt(5)
+    normal.paragraph_format.space_after = Pt(4)
     normal.paragraph_format.line_spacing = 1.15
     for name, size, color in (("Title", 20, NAVY), ("Heading 1", 14, TEAL), ("Heading 2", 11.5, NAVY)):
         st = doc.styles[name]
@@ -216,7 +220,7 @@ def convert(md_path, out_path):
         m = re.match(r"^!\[(.*?)\]\((.*?)\)(\{width=([\d.]+)\})?$", s)
         if m:
             flush()
-            width = float(m.group(4)) if m.group(4) else 15.0
+            width = float(m.group(4)) if m.group(4) else DEFAULT_IMG_CM
             doc.add_picture(str(base / m.group(2)), width=Cm(width))
             doc.paragraphs[-1].alignment = WD_ALIGN_PARAGRAPH.CENTER
             doc.paragraphs[-1].paragraph_format.keep_with_next = True
