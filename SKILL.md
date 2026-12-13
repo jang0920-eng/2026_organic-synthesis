@@ -322,7 +322,33 @@ gdown "https://drive.google.com/uc?id=1gFV2KdVKaLCTeb3nrzopyYHXbM0G_cr_" -O outp
    - **장벽은 TS가 검증된 경우에만 ΔG‡로 보고한다.** 허수 진동수가 1개인 구조가 없으면 `summary.json`의 `barrier_dG`는 `null`이 되고, 제약 스캔 최고점이 `barrier_upper_dH`(ΔH 상한)로만 남는다. 이때 반감기는 상한 장벽에서 나온 과대추정값이므로 자릿수를 인용하지 않고 정성적 진술로만 쓴다.
    - 반경험적 Hessian에서는 −수 cm⁻¹ 크기의 허수 진동수가 수치 잡음으로 나온다. TS 판정은 `IMAG_NOISE_CM`(−50 cm⁻¹)보다 큰 허수만 센다.
 
-   EPI Suite와 Discovery Studio Visualizer 실행 명령어: <!-- TODO -->
+   **EPI Suite — 중간체의 끓는점·녹는점 (MPBPWIN)**
+
+   설치 파일은 WinZip 자가 압축이고 안에 MSI가 들어 있다. 무인 설치하려면 압축을
+   풀어 MSI를 직접 돌린다. 관리자 권한이 필요하다.
+
+   ```powershell
+   curl.exe -L -o episetup.exe https://www.epa.gov/sites/default/files/2015-09/episetup_v411_3.exe
+   python -c "import zipfile; zipfile.ZipFile('episetup.exe').extractall('epi_extract')"
+   Start-Process msiexec.exe -ArgumentList '/i epi_extract\epiwebsetup.msi /qn /norestart' -Verb RunAs -Wait
+   curl.exe -L -o epi_update.zip https://www.epa.gov/sites/default/files/2017-10/epi_2017_july19_update_files.zip
+   python -c "import zipfile; zipfile.ZipFile('epi_update.zip').extractall(r'C:\EPISUITE41')"
+   python scripts/make_epi_input.py
+   ```
+
+   - 설치 위치는 `C:\EPISUITE41`, 본체는 `EPIWINNT.exe`, 끓는점·녹는점 모듈은
+     `MPBPNT.exe`다. .NET Framework 3.5가 필요하다.
+   - 2017 업데이트는 파일을 덮어쓰는 방식이다. 설치 뒤에 적용한다.
+   - **배치 실행에 명령줄 스위치가 없다.** 입력 파일 생성과 결과 파싱만 스크립트로
+     하고, 실행은 GUI에서 `Batch` → `SMILES`로 입력 파일을 고른 뒤
+     `Proceed With Batch Operation`을 누른다. 입력 형식은 `SMILES 이름` 한 줄씩이다.
+   - 값을 쓸 때는 7.4절의 사용 범위를 지킨다. ESTIMATED와 EXPERIMENTAL을 구분하고
+     어느 모델로 계산했는지 모델명까지 적는다.
+   - EPA는 다운로드판 v4.11의 실행 문제를 공지하고 웹 버전을 안내한다. 다만 설치된
+     프로그램은 창 제목에 스스로를 `EPI v4.10`으로 표시한다. 버전을 적을 때는
+     배포 파일 기준(4.11)과 프로그램 표시(4.10)가 다르다는 것을 함께 밝힌다.
+
+   Discovery Studio Visualizer 실행 명령어: <!-- TODO -->
 10. **참고문헌**
 
 ## 6. 작성 규칙
