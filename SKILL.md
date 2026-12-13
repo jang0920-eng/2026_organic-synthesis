@@ -308,9 +308,14 @@ gdown "https://drive.google.com/uc?id=1gFV2KdVKaLCTeb3nrzopyYHXbM0G_cr_" -O outp
 
    **MOPAC — 아트로프 축 회전 장벽과 O–H pKa**
 
+   MOPAC 본체는 conda-forge에서 받는다. 환경을 따로 두는 이유는 실행 파일만
+   쓰기 때문이다. 스크립트는 `aizynth-env`에서 돌리고 MOPAC 실행 파일만 부른다.
+
    ```powershell
+   conda create -n mopac-env -c conda-forge mopac -y
    conda activate aizynth-env
    python scripts/run_mopac.py
+   python scripts/plot_mopac_scan.py
    ```
 
    - 다른 분자는 `--smiles "<SMILES>" --name 이름`, 스캔 간격은 `--step 15`(기본값, 도 단위)로 바꾼다.

@@ -55,9 +55,12 @@ C[C@H]1CN(CCN1C2=NC(=O)N(C3=NC(=C(C=C32)F)C4=C(C=CC=C4F)O)C5=C(C=CN=C5C(C)C)C)C(
 | `results/parrot/` | Parrot 조건 예측 |
 | `results/askcos/` | ASKCOS 조건 예측(온도) + 끓는점 검증 |
 | `results/yields/` | Yield-BERT와 DRFP 수율 예측 |
-| `results/images/` | RDKit 반응식·구조식 |
+| `results/images/` | RDKit 반응식·구조식, MOPAC 스캔 곡선 |
+| `results/mopac/` | MOPAC 아트로프 축 회전 장벽·pKa (보고서 9장) |
+| `results/synthex/` | SynthEx 도입 시도 기록과 미사용 사유 |
+| `results/epi/` | EPI Suite 배치 입력 (준비만, 보고서에는 쓰지 않음) |
 | `results/pipeline/` | 통합 결과 json |
-| `results/report/` | 생성된 보고서 |
+| `results/report/` | 생성된 보고서 (md · docx · pdf) |
 
 ## 재현 방법
 
@@ -103,7 +106,11 @@ ASKCOS와 Parrot은 가중치를 따로 받아야 한다. **Docker는 필요 없
 
 ### 5. 실행
 
+`aizynth-env`의 python으로 돌린다. 단계마다 알맞은 환경의 python을 스크립트가
+직접 부르므로, 중간에 환경을 바꿔 가며 활성화할 필요는 없다.
+
 ```powershell
+conda activate aizynth-env
 python scripts/run_pipeline.py
 ```
 
@@ -112,3 +119,38 @@ python scripts/run_pipeline.py
 
 단계를 골라 돌리려면 `--only` 또는 `--skip`을 쓴다.
 **RAM이 8GB 이하면 `--splits 5` 정도로 줄인다** (DRFP 단계가 XGBoost를 10번 학습한다).
+
+conda를 홈 폴더의 `miniconda3`가 아닌 곳에 설치했다면 위치를 알려준다. 환경을
+찾지 못하면 실행 전에 멈추고 무엇이 없는지 알려준다.
+
+```powershell
+$env:CONDA_ROOT = "D:\conda"          # envs\ 의 상위 폴더
+$env:PARROT_PYTHON = "D:\conda\envs\parrot-env\python.exe"   # 개별 지정도 된다
+```
+
+### 6. 추가 분석 (보고서 9장)
+
+MOPAC 반경험적 계산으로 아트로프 축의 회전 장벽과 O–H pKa를 구한다.
+`mopac-env`가 따로 필요하고, 설치는 `SKILL.md` 9장에 있다.
+
+```powershell
+conda activate aizynth-env
+python scripts/run_mopac.py          # results/mopac/
+python scripts/plot_mopac_scan.py    # results/images/mopac/scan.png
+```
+
+MOPAC 실행 파일 위치는 환경변수 `MOPAC_EXE`로 바꿀 수 있다.
+
+### 7. 보고서 생성
+
+```powershell
+conda activate aizynth-env
+$env:UPSTAGE_API_KEY = "<발급받은 키>"
+python scripts/generate_report.py                 # 전체 10장
+python scripts/generate_report.py --chapter 8 9   # 특정 장만 다시
+python scripts/check_numbers.py --report results/report/report_v1.md --dir results
+python scripts/md_to_docx.py results/report/report_v1.md results/report/report_v1.docx
+```
+
+`check_numbers.py`는 보고서의 모든 수치가 `results/` 안의 파일에 근거가 있는지
+확인하고, 근거 없는 수치가 있으면 줄 번호와 함께 알려준다.

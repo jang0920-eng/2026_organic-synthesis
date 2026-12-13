@@ -28,7 +28,8 @@
 
 ## 2. AiZynthFinder 실행 결과
 
-작업 폴더: `C:\Users\happi\github\aizynth-sotorasib`
+AiZynthFinder는 이 repo 바깥의 작업 폴더에서 돌렸고, 결과 트리 json만 repo의
+`results/`로 옮겼다. 탐색에 쓴 설정과 명령은 `SKILL.md` 4절에 있다.
 
 | | 1차 | 2차 | 3차 | 4차 |
 | --- | --- | --- | --- | --- |

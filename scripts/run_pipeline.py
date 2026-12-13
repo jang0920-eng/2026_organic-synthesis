@@ -46,11 +46,72 @@ from summarize_parrot import pretty  # noqa: E402  SMILES → 읽을 수 있는 
 from run_rxn_yields import is_suzuki  # noqa: E402  붕소 시약 유무로 Suzuki 판정
 
 HOME = pathlib.Path(os.path.expanduser("~"))
-ENVS = {
-    "aizynth": HOME / "miniconda3/envs/aizynth-env/python.exe",
-    "parrot": HOME / "miniconda3/envs/parrot-env/python.exe",
-    "askcos": HOME / "miniconda3/envs/askcos-env/python.exe",
+
+# conda 설치 위치는 기기마다 다르다. 아래 순서로 찾는다.
+#   1. 환경변수로 python.exe를 직접 지정 (AIZYNTH_PYTHON, PARROT_PYTHON, ASKCOS_PYTHON)
+#   2. 환경변수 CONDA_ROOT 아래의 envs/<이름>
+#   3. 흔한 설치 위치를 차례로 본다
+ENV_NAMES = {
+    "aizynth": "aizynth-env",
+    "parrot": "parrot-env",
+    "askcos": "askcos-env",
 }
+CONDA_ROOTS = [
+    pathlib.Path(os.environ["CONDA_ROOT"]) if os.environ.get("CONDA_ROOT") else None,
+    HOME / "miniconda3",
+    HOME / "anaconda3",
+    HOME / "mambaforge",
+    HOME / "miniforge3",
+    pathlib.Path("C:/ProgramData/miniconda3"),
+    pathlib.Path("C:/ProgramData/anaconda3"),
+]
+
+
+def _env_python(key):
+    """환경 이름 하나에 해당하는 python.exe 경로를 찾는다. 없으면 기본 후보를 돌려준다."""
+    override = os.environ.get(f"{key.upper()}_PYTHON")
+    if override:
+        return pathlib.Path(override)
+    name = ENV_NAMES[key]
+    exe = "python.exe" if os.name == "nt" else "bin/python"
+    for root in CONDA_ROOTS:
+        if root is None:
+            continue
+        cand = root / "envs" / name / exe
+        if cand.exists():
+            return cand
+    return HOME / "miniconda3" / "envs" / name / exe
+
+
+ENVS = {k: _env_python(k) for k in ENV_NAMES}
+
+
+def check_envs(stages):
+    """돌릴 단계에 필요한 conda 환경이 있는지 미리 확인한다.
+
+    없을 때 하위 프로세스가 FileNotFoundError로 죽으면 원인을 알기 어렵다.
+    어떤 환경이 없고 어떻게 알려주면 되는지 먼저 밝힌다.
+    """
+    need = set()
+    if {"parrot", "yields", "drfp"} & set(stages):
+        need.add("parrot")
+    if "askcos" in stages:
+        need.add("askcos")
+    if "images" in stages:
+        need.add("aizynth")
+
+    missing = [(k, ENVS[k]) for k in sorted(need) if not ENVS[k].exists()]
+    if not missing:
+        return
+    print("\n[중단] 필요한 conda 환경을 찾지 못했다.\n")
+    for key, path in missing:
+        print(f"  {ENV_NAMES[key]}  (찾아본 곳: {path})")
+    print("\n  환경을 만들려면 SKILL.md 3절을 본다.")
+    print("  이미 있는데 위치가 다르면 둘 중 하나로 알려준다:")
+    print("    set CONDA_ROOT=D:\\conda                     (envs/ 의 상위 폴더)")
+    for key, _ in missing:
+        print(f"    set {key.upper()}_PYTHON=...\\envs\\{ENV_NAMES[key]}\\python.exe")
+    sys.exit(1)
 #  기본값은 이 repo와 같은 폴더에 나란히 받은 parrot-src다.
 PARROT_SRC = pathlib.Path(os.environ.get(
     "PARROT_REPO",
@@ -361,6 +422,7 @@ def main():
 
     stages = args.only or [s for s in STAGE_ORDER if s not in args.skip]
     print("실행할 단계:", " → ".join(stages))
+    check_envs(stages)
 
     for stage in stages:
         print(f"\n{'=' * 60}\n[{stage}]")
