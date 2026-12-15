@@ -294,7 +294,36 @@ gdown "https://drive.google.com/uc?id=1gFV2KdVKaLCTeb3nrzopyYHXbM0G_cr_" -O outp
    - `results/pipeline/sotorasib_pipeline.json` 하나에 단계마다 반응 SMILES, 경로 모델 확률, 조건 후보(Parrot·ASKCOS 각 3개), 수율 2종, 끓는점 검증 결과, 반응식 이미지 경로가 들어간다.
    - 요약 표는 `sotorasib_pipeline.md`다. 보고서 5·6장의 표를 여기서 가져온다.
    - 전체를 처음부터 돌리려면 `python scripts/run_pipeline.py`. 단계는 `--only`·`--skip`으로 고른다.
-8. **보고서 작성**: 아래 5~6절에 따라 작성한다.
+8. **보고서 작성**
+
+   보고서 본문은 사람이나 세션이 직접 쓰지 않는다. 생성 스크립트가 Solar Pro 4를
+   불러 장별로 쓴다. 문장이 어색하면 이 스크립트의 프롬프트를 고치고 그 장만 다시
+   생성한다. 완성된 `.md`나 `.docx`를 열어 고치지 않는다.
+
+   ```powershell
+   conda activate aizynth-env
+   $env:UPSTAGE_API_KEY = "<발급받은 키>"
+   python scripts/generate_report.py                  # 전체 10장
+   python scripts/generate_report.py --chapter 5 6    # 5·6장만 다시
+   python scripts/generate_report.py --assemble       # 생성 없이 합치기만
+   ```
+
+   - 출력: 장별 `results/report/chapters/chNN.md`, 합본 `results/report/report_v1.md`.
+   - 장마다 따로 부르는 이유는 두 가지다. 20쪽을 한 번에 요청하면 토큰 한도에
+     걸리고, 한 장만 고칠 때 그 장만 다시 생성할 수 있다.
+   - 목차와 각 장의 내용 규칙은 5절, 문체 규칙은 6절에 있다.
+   - 생성이 끝나면 9절의 검증을 돌린다.
+
+   **중단 조건** — 아래에 걸리면 보고서를 만들지 말고 무엇이 문제인지 보고한다.
+
+   - `results/pipeline/sotorasib_pipeline.json`이 없거나 비어 있다. 이 파일이
+     모든 수치의 정본이므로, 없으면 7번(결과 취합)부터 다시 한다.
+   - `results/steps/route_*.json`, `results/images/route_*/`가 없다.
+   - 9절의 `check_numbers.py`가 근거를 찾지 못한 수치를 보고한다
+     (종료 코드 1). 보고서를 고쳐 맞추지 않고 `results/`에서 값을 다시 가져온다.
+   - 수치를 파일에서 확인할 수 없다. 추정값이나 기억으로 채우지 않는다.
+   - `UPSTAGE_API_KEY`가 없다. 키 없이 본문을 직접 쓰지 않는다.
+   - 작업 폴더 밖의 파일이 필요해진다. 경로는 모두 작업 폴더 기준 상대경로로 쓴다.
 
 ## 5. 보고서 목차
 
