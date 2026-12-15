@@ -1,4 +1,4 @@
-# 소토라십(Sotorasib, AMG 510) AI 합성 예측 보고서
+# Sotorasib (AMG 510) AI 합성 예측 보고서
 
 ## 1. 요약
 

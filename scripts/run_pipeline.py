@@ -118,6 +118,17 @@ PARROT_SRC = pathlib.Path(os.environ.get(
     str(pathlib.Path(__file__).resolve().parent.parent.parent / "parrot-src"),
 ))
 
+#  대상 물질은 명령줄로 바꾼다. 기본값은 이 프로젝트가 다룬 소토라십이라
+#  인자 없이 돌리면 기존 결과가 그대로 재현된다. 다른 분자를 돌릴 때는
+#  --name/--target/--smiles/--cid/--trees 를 함께 준다. 파일 이름은 --name에서
+#  나오므로, 분자마다 결과가 덮어써지지 않는다.
+TARGET = {
+    "slug": "sotorasib",
+    "target": "Sotorasib (AMG 510)",
+    "target_smiles": ("C[C@H]1CN(CCN1C2=NC(=O)N(C3=NC(=C(C=C32)F)C4=C(C=CC=C4F)O)"
+                      "C5=C(C=CN=C5C(C)C)C)C(=O)C=C"),
+    "pubchem_cid": 137278711,
+}
 TREES = "results/sotorasib_trees_v4.json"
 ROUTES = [1, 6]
 STAGE_ORDER = ["steps", "parrot-in", "parrot", "askcos", "yields", "drfp",
@@ -250,12 +261,9 @@ def merge():
     outdir.mkdir(parents=True, exist_ok=True)
 
     bundle = {
-        "target": "Sotorasib (AMG 510)",
-        "target_smiles": (
-            "C[C@H]1CN(CCN1C2=NC(=O)N(C3=NC(=C(C=C32)F)C4=C(C=CC=C4F)O)"
-            "C5=C(C=CN=C5C(C)C)C)C(=O)C=C"
-        ),
-        "pubchem_cid": 137278711,
+        "target": TARGET["target"],
+        "target_smiles": TARGET["target_smiles"],
+        "pubchem_cid": TARGET["pubchem_cid"],
         "route_source": TREES,
         "models": {
             "route": "AiZynthFinder 4.4.1 (uspto + ringbreaker)",
@@ -333,7 +341,7 @@ def merge():
             "steps": steps,
         }
 
-    json_path = outdir / "sotorasib_pipeline.json"
+    json_path = outdir / f"{TARGET['slug']}_pipeline.json"
     json_path.write_text(
         json.dumps(bundle, ensure_ascii=False, indent=2), encoding="utf-8"
     )
@@ -351,7 +359,7 @@ def merge():
         "`*` 표시한 수율 열은 모델의 원시 출력이다. 적용 판정이 '아니오'인 단계에서",
         "이 값은 수율이 아니라 진단값이며, 보고 수율은 마지막 열에 따른다.",
         "",
-        "전체 데이터: `sotorasib_pipeline.json`",
+        f"전체 데이터: `{TARGET['slug']}_pipeline.json`",
         "",
     ]
     for route in ROUTES:
@@ -402,7 +410,7 @@ def merge():
         "`results/askcos/README.md` 3절을 참조한다.",
         "",
     ]
-    md_path = outdir / "sotorasib_pipeline.md"
+    md_path = outdir / f"{TARGET['slug']}_pipeline.md"
     md_path.write_text("\n".join(md) + "\n", encoding="utf-8")
 
     print(f"\n통합 완료: {n_steps}단계, 끓는점 초과 조건 {n_bp}건, "
@@ -418,7 +426,26 @@ def main():
     ap.add_argument("--only", nargs="+", choices=STAGE_ORDER)
     ap.add_argument("--skip", nargs="+", choices=STAGE_ORDER, default=[])
     ap.add_argument("--splits", type=int, default=10, help="수율 앙상블 split 수")
+    ap.add_argument("--name", help="결과 파일에 쓸 짧은 이름 (예: osimertinib)")
+    ap.add_argument("--target", help="보고서에 적을 물질 이름")
+    ap.add_argument("--smiles", help="목표 분자 SMILES")
+    ap.add_argument("--cid", type=int, help="PubChem CID")
+    ap.add_argument("--trees", help="AiZynthFinder 경로 트리 json")
     args = ap.parse_args()
+
+    global TREES
+    if args.name:
+        TARGET["slug"] = args.name
+    if args.target:
+        TARGET["target"] = args.target
+    if args.smiles:
+        TARGET["target_smiles"] = args.smiles
+    if args.cid:
+        TARGET["pubchem_cid"] = args.cid
+    if args.trees:
+        TREES = args.trees
+    elif args.name:
+        TREES = f"results/{args.name}_trees.json"
 
     stages = args.only or [s for s in STAGE_ORDER if s not in args.skip]
     print("실행할 단계:", " → ".join(stages))

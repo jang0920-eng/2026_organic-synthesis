@@ -344,6 +344,11 @@ gdown "https://drive.google.com/uc?id=1gFV2KdVKaLCTeb3nrzopyYHXbM0G_cr_" -O outp
 8. **AI 모델의 성능과 한계점** (필수): 예측이 실패하거나 문헌과 다른 경우를 구체적으로 정리한다. 7절의 검증 규칙에 걸린 예측은 모두 여기에 적는다.
 9. **추가 분석** (선택): MOPAC 양자 계산, EPI Suite 물성 예측, Discovery Studio Visualizer 3차원 구조, 하네스별 결과 비교. 7.3절과 7.4절의 사용 범위를 지킨다.
 
+   - 하네스별 비교는 같은 `SKILL.md`·같은 모델을 두고 스킬을 수행하는 쪽만 바꿔
+     돌린 뒤, 수치 대조(`check_repro.py`)와 구조(장·절·그림·표 행)를 맞춘다.
+     문장은 모델이 매번 새로 쓰므로 비교 기준이 아니다. 기록은
+     `results/harness/README.md`, 재현 절차는 `results/repro/README.md`.
+
    **MOPAC — 아트로프 축 회전 장벽과 O–H pKa**
 
    MOPAC 본체는 conda-forge에서 받는다. 환경을 따로 두는 이유는 실행 파일만

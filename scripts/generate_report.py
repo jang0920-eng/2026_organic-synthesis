@@ -69,11 +69,18 @@ def skill_section(num):
 
 
 def load_pipeline():
-    p = pathlib.Path("results/pipeline/sotorasib_pipeline.json")
-    if not p.exists():
-        sys.exit("results/pipeline/sotorasib_pipeline.json 이 없다. "
+    """결과 번들을 찾는다. 파일 이름은 물질마다 다르므로 박아 두지 않고 찾는다.
+    그래야 다른 분자를 돌린 결과에도 그대로 동작한다."""
+    found = sorted(pathlib.Path("results/pipeline").glob("*_pipeline.json")) \
+        if pathlib.Path("results/pipeline").is_dir() else []
+    if not found:
+        sys.exit("results/pipeline/ 에 *_pipeline.json 이 없다. "
                  "먼저 run_pipeline.py --only merge 를 돌린다.")
-    return json.loads(p.read_text(encoding="utf-8"))
+    if len(found) > 1:
+        sys.exit("results/pipeline/ 에 결과 번들이 여럿이다: "
+                 + ", ".join(f.name for f in found)
+                 + "\n  한 물질의 것만 남기고 나머지는 옮긴다.")
+    return json.loads(found[0].read_text(encoding="utf-8"))
 
 
 def _element_counts(mol):
@@ -455,7 +462,7 @@ def build_chapters(bundle):
         {
             "no": 2, "title": "대상 물질과 선정 이유", "tokens": 1200,
             "context": identity + "\n\n" + selection,
-            "task": "대상 물질 소토라십의 구조·용도·작용 기전을 쓰고, 이 물질을 고른 "
+            "task": f"대상 물질 {bundle['target']}의 구조·용도·작용 기전을 쓰고, 이 물질을 고른 "
                     "이유를 자료에 있는 근거로 설명한다. "
                     "SMILES와 PubChem CID는 자료의 식별 정보에 있는 문자열을 한 글자도 "
                     "바꾸지 않고 그대로 옮긴다. SMILES를 직접 작성하거나 기억으로 "
@@ -964,10 +971,13 @@ def check_tables(text, label):
     return bad
 
 
-def assemble():
-    """장 파일을 번호 순으로 합쳐 보고서 하나로 만든다."""
+def assemble(target=None):
+    """장 파일을 번호 순으로 합쳐 보고서 하나로 만든다.
+    제목의 물질 이름은 결과 번들에서 가져온다. 박아 두면 다른 분자를 돌려도
+    소토라십 보고서라고 적힌다."""
     OUTDIR.mkdir(parents=True, exist_ok=True)
-    parts = ["# 소토라십(Sotorasib, AMG 510) AI 합성 예측 보고서", ""]
+    name = target or "AI 합성 예측 대상 물질"
+    parts = [f"# {name} AI 합성 예측 보고서", ""]
     missing, ragged = [], 0
     for no in range(1, 11):
         f = CHAPTER_DIR / f"ch{no:02d}.md"
@@ -1008,7 +1018,7 @@ def main():
     args = ap.parse_args()
 
     if args.assemble:
-        assemble()
+        assemble(load_pipeline()["target"])
         return
 
     CHAPTER_DIR.mkdir(parents=True, exist_ok=True)
@@ -1046,7 +1056,7 @@ def main():
         print(f"  완료 — {len(text):,}자, {used:,} 토큰")
 
     print(f"\n총 {total_tokens:,} 토큰 사용")
-    assemble()
+    assemble(bundle["target"])
 
 
 if __name__ == "__main__":

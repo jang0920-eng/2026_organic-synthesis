@@ -72,12 +72,14 @@ def num_in(text, value, decimals=None):
 def collect():
     """results/ 에서 대조 항목을 모은다. (항목, 원본 파일, 기대값, 판정함수)"""
     items = []
-    pipe = load("results/pipeline/sotorasib_pipeline.json")
-    if pipe is None:
-        print("results/pipeline/sotorasib_pipeline.json 이 없다. 결과 취합부터 한다.")
+    # 번들 이름은 물질마다 다르므로 찾는다. 박아 두면 다른 분자에서 못 찾는다.
+    found = sorted((REPO / "results/pipeline").glob("*_pipeline.json")) \
+        if (REPO / "results/pipeline").is_dir() else []
+    if not found:
+        print("results/pipeline/ 에 *_pipeline.json 이 없다. 결과 취합부터 한다.")
         sys.exit(1)
-
-    src = "results/pipeline/sotorasib_pipeline.json"
+    src = found[0].relative_to(REPO).as_posix()
+    pipe = load(src)
     items.append(("목표 물질 CID", src, pipe["pubchem_cid"],
                   lambda t, v: has_number(t, v)))
     items.append(("목표 물질 SMILES", src, pipe["target_smiles"],
