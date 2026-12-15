@@ -33,7 +33,8 @@ NAVY = RGBColor(0x16, 0x2B, 0x48)
 GRAY = RGBColor(0x47, 0x59, 0x6B)
 
 
-# 반응 모식도 기본 폭(cm). 20쪽 제한에 맞추려고 15에서 줄였다.
+# 반응 모식도 기본 폭(cm). 20쪽 제한에 맞추려고 15에서 줄였다. 더 줄이면 반응식의
+# 글자가 작아져 가독성이 떨어지므로, 쪽수가 넘칠 때는 본문을 줄여서 맞춘다.
 DEFAULT_IMG_CM = 11.5
 
 
@@ -51,13 +52,17 @@ def set_font(style_or_run, name=FONT):
 def setup(doc):
     sec = doc.sections[0]
     sec.page_width, sec.page_height = Cm(21), Cm(29.7)
-    sec.left_margin = sec.right_margin = Cm(2.0)
+    # 2.0cm에서 1.8cm로 줄였다. 4·7장을 고쳐 다시 생성한 뒤 한 쪽이 넘쳤는데,
+    # 반응식 그림을 줄이면 구조식 글자가 작아지므로 여백으로 맞췄다.
+    sec.left_margin = sec.right_margin = Cm(1.8)
     sec.top_margin = sec.bottom_margin = Cm(1.6)
     normal = doc.styles["Normal"]
     normal.font.size = Pt(10)
     set_font(normal)
-    normal.paragraph_format.space_after = Pt(4)
-    normal.paragraph_format.line_spacing = 1.15
+    # 4pt에서 3pt로 줄였다. 4·7장을 고쳐 다시 생성한 뒤 21쪽이 되었는데, 반응식
+    # 그림을 더 줄이면 구조식 글자가 작아지므로 문단 여백으로 한 쪽을 줄였다.
+    normal.paragraph_format.space_after = Pt(3)
+    normal.paragraph_format.line_spacing = 1.10
     for name, size, color in (("Title", 20, NAVY), ("Heading 1", 14, TEAL), ("Heading 2", 11.5, NAVY)):
         st = doc.styles[name]
         st.font.size, st.font.bold = Pt(size), True

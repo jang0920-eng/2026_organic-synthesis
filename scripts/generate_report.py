@@ -29,6 +29,7 @@ import sys
 import time
 import urllib.error
 import urllib.request
+from collections import Counter
 
 for _stream in (sys.stdout, sys.stderr):
     try:
@@ -75,6 +76,119 @@ def load_pipeline():
     return json.loads(p.read_text(encoding="utf-8"))
 
 
+def _element_counts(mol):
+    """원소별 원자 수를 센다. 암시적 수소도 포함한다."""
+    c = Counter()
+    for a in mol.GetAtoms():
+        c[a.GetSymbol()] += 1
+        c["H"] += a.GetTotalNumHs()
+    return c
+
+
+def atom_changes(rxn_smiles):
+    """반응물과 생성물을 대조해 실제로 바뀐 것을 원자 수준으로 적어 준다.
+
+    이 함수가 필요한 이유: AiZynthFinder의 반응 분류(`classification`)가 이
+    분자에서는 전 단계 `0.0 Unrecognized`로 나온다. 분류가 없으면 보고서
+    생성 모델은 원시 SMILES만 보고 메커니즘을 지어내며, 실제로 그랬다
+    (유지된 할로젠을 이탈기로 적고, 수소화를 탈보호로 적는 식).
+
+    그래서 보존된 골격·이탈한 원자·새로 생긴 원자·원소 수지를 미리 계산해
+    프롬프트에 넣는다. 모델이 추론할 여지를 줄이는 것이 목적이다. 특정 분자나
+    반응 유형을 가정하지 않으므로 다른 분자에도 그대로 동작한다.
+    """
+    try:
+        from rdkit import Chem, RDLogger
+        from rdkit.Chem import rdFMCS, rdMolDescriptors
+    except ImportError:
+        return []
+    RDLogger.DisableLog("rdApp.*")
+
+    if ">>" not in rxn_smiles:
+        return []
+    left, right = rxn_smiles.split(">>")
+    reactants = [Chem.MolFromSmiles(s) for s in left.split(".") if s]
+    product = Chem.MolFromSmiles(right)
+    if product is None or not reactants or any(m is None for m in reactants):
+        return ["원자 변화 분석 실패 (SMILES 파싱 불가) — 이 단계는 반응 SMILES만 보고 쓴다"]
+
+    def mcs(mol):
+        res = rdFMCS.FindMCS([mol, product], timeout=10,
+                             ringMatchesRingOnly=True, completeRingsOnly=False)
+        return (0, None) if res.canceled else (res.numAtoms, res.smartsString)
+
+    shared = [mcs(m) for m in reactants]
+    main_i = max(range(len(reactants)), key=lambda i: shared[i][0])
+
+    lines = []
+    for i, m in enumerate(reactants):
+        lines.append(
+            f"{'주 반응물' if i == main_i else '보조 반응물'}: {Chem.MolToSmiles(m)} "
+            f"[{rdMolDescriptors.CalcMolFormula(m)}, 중원자 {m.GetNumAtoms()}개 중 "
+            f"{shared[i][0]}개가 생성물에 남음]")
+    lines.append(f"생성물: {Chem.MolToSmiles(product)} "
+                 f"[{rdMolDescriptors.CalcMolFormula(product)}]")
+
+    total = Counter()
+    for m in reactants:
+        total += _element_counts(m)
+    prod = _element_counts(product)
+    lines.append("원소 수지(반응물 전체 합 → 생성물): " + ", ".join(
+        f"{el} {total.get(el, 0)}→{prod.get(el, 0)}"
+        + ("  ←변화" if total.get(el, 0) != prod.get(el, 0) else "")
+        for el in sorted(set(total) | set(prod))))
+
+    main = reactants[main_i]
+    main_h = _element_counts(main)["H"]
+    # 수소 수만으로 환원을 말할 수 있는 것은 중원자 조성이 그대로일 때뿐이다.
+    # 치환기가 새로 붙으면 그 치환기의 수소까지 함께 늘고(Suzuki), 원소가 맞바뀌면
+    # 수소 수가 변해도 산화·환원이 아니다(POCl₃의 O→Cl 치환).
+    heavy_of = lambda m: {k: v for k, v in _element_counts(m).items() if k != "H"}
+    same_heavy = heavy_of(main) == heavy_of(product)
+    hint = "  (중원자 조성이 달라졌으므로 수소 수만으로 산화·환원을 판단하지 않는다)"
+    if same_heavy:
+        hint = ("  (중원자 조성은 그대로인데 수소만 늘었다 — 환원·수소화다)"
+                if prod["H"] > main_h else
+                "  (중원자 조성은 그대로인데 수소만 줄었다 — 산화·탈수소다)"
+                if prod["H"] < main_h else "  (중원자도 수소도 그대로다)")
+    lines.append(f"주 반응물→생성물 수소 수: {main_h}→{prod['H']}, "
+                 f"중원자 수: {main.GetNumAtoms()}→{product.GetNumAtoms()}" + hint)
+
+    smarts = shared[main_i][1]
+    if smarts:
+        patt = Chem.MolFromSmarts(smarts)
+        keep_r = set(main.GetSubstructMatch(patt))
+        keep_p = set(product.GetSubstructMatch(patt))
+        lost = [main.GetAtomWithIdx(i).GetSymbol()
+                for i in range(main.GetNumAtoms()) if i not in keep_r]
+        new = [product.GetAtomWithIdx(i).GetSymbol()
+               for i in range(product.GetNumAtoms()) if i not in keep_p]
+        lines.append("주 반응물에서 사라진 원자: " + (", ".join(lost) if lost
+                     else "없음 — 골격이 전부 보존되었다(치환·첨가만 일어났다)"))
+        lines.append("주 반응물에 없던 원자가 생성물에 생김: "
+                     + (", ".join(new) if new else "없음"))
+
+        # 새 결합이 '어느 원자에' 생겼는지. 원소 목록만 주면 모델이 위치를
+        # 짐작해서 옆 원자를 친핵체로 쓴다(포밀기를 아미노 질소에 붙이는 식).
+        sites = []
+        for i in range(product.GetNumAtoms()):
+            if i in keep_p:
+                continue
+            for nb in product.GetAtomWithIdx(i).GetNeighbors():
+                if nb.GetIdx() in keep_p:
+                    sites.append(
+                        f"{product.GetAtomWithIdx(i).GetSymbol()}가 "
+                        f"{'방향족 ' if nb.GetIsAromatic() else ''}"
+                        f"{nb.GetSymbol()}"
+                        f"{'(고리 안)' if nb.IsInRing() else ''}에 붙음"
+                        + (f", 그 자리의 남은 수소 {nb.GetTotalNumHs()}개"
+                           if nb.GetTotalNumHs() else ""))
+        if sites:
+            lines.append("새 결합이 생긴 자리(이 자리가 친핵체·친전자체다): "
+                         + "; ".join(dict.fromkeys(sites)))
+    return lines
+
+
 def digest_route(bundle, route_key):
     """경로 한 개를 표 형태 텍스트로 압축한다 (토큰 절약 + 출력 품질)."""
     r = bundle["routes"][route_key]
@@ -89,6 +203,9 @@ def digest_route(bundle, route_key):
             f"      정책={rm['policy_name']} p={rm['policy_probability']:.3f} "
             f"분류={rm['classification']}"
         )
+        # 분류가 Unrecognized일 때 메커니즘을 지어내지 않도록 실제 변화를 넣는다.
+        for ln in atom_changes(s["reaction_smiles"]):
+            lines.append(f"      · {ln}")
     lines.append("  전구체: " + ", ".join(
         f"{p['smiles']}{'' if p['in_stock'] else ' (재고 미보유)'}"
         for p in r["precursors"]
@@ -108,7 +225,10 @@ def route_overlap(bundle):
     if len(keys) < 2:
         return ""
     base = keys[0]
-    base_rxn = {s["reaction_smiles"] for s in bundle["routes"][base]["steps"]}
+    # 반응 SMILES → 기준 경로에서의 단계 번호. 두 경로는 단계 번호가 어긋나므로
+    # 대응표까지 계산해서 넘긴다. 넘기지 않으면 모델이 번호가 같다고 지어낸다.
+    base_rxn = {s["reaction_smiles"]: s["step"]
+                for s in bundle["routes"][base]["steps"]}
     lines = [f"[경로 간 중복 — 기준 경로는 {base}다]"]
     for k in keys[1:]:
         steps = bundle["routes"][k]["steps"]
@@ -119,7 +239,29 @@ def route_overlap(bundle):
             f"  {k}: {base}와 반응이 같은 단계 = {fmt(same)} / "
             f"다른 단계 = {fmt(diff)}"
         )
+        pairs = ", ".join(
+            f"{k}의 {s['step']}단계 = {base}의 {base_rxn[s['reaction_smiles']]}단계"
+            for s in steps if s["reaction_smiles"] in base_rxn)
+        if pairs:
+            lines.append(f"    단계 번호 대응(이 대응을 그대로 쓴다): {pairs}")
     lines.append("  같은 단계는 다시 서술하지도, 표에 넣지도, 그림을 넣지도 않는다.")
+    lines.append("  단계 번호는 경로마다 다르다. 대응표에 없는 짝을 지어내지 않는다.")
+    return "\n".join(lines)
+
+
+def digest_steps_brief(bundle, route_key):
+    """단계 번호와 반응만 짧게 적는다.
+
+    조건·수율 다이제스트에는 단계 번호만 있고 반응이 없다. 그래서 7장을 쓸 때
+    모델이 '어느 시약이 몇 단계에 쓰였는지'를 알 수 없어 번호를 지어냈다
+    (기준 경로에 없는 보호기를 특정 단계에 있다고 쓰는 식). 번호를 말하려면
+    번호와 반응의 대응이 자료에 있어야 한다.
+    """
+    r = bundle["routes"][route_key]
+    lines = [f"[{route_key} 단계별 반응 목록 — 단계 번호는 이 목록으로만 확인한다]"]
+    for s in r["steps"]:
+        lines.append(f"  단계 {s['step']}: {s['reaction_smiles']}")
+    lines.append("  출발물질: " + ", ".join(p["smiles"] for p in r["precursors"]))
     return "\n".join(lines)
 
 
@@ -235,6 +377,9 @@ def build_chapters(bundle):
     route_digest = "\n\n".join(
         digest_route(bundle, k) for k in bundle["routes"]
     ) + "\n\n" + overlap
+    steps_brief = "\n\n".join(
+        digest_steps_brief(bundle, k) for k in bundle["routes"]
+    ) + "\n\n" + overlap
     cond_digest = "\n\n".join(
         digest_conditions(bundle, k) for k in bundle["routes"]
     ) + "\n\n" + overlap
@@ -284,9 +429,18 @@ def build_chapters(bundle):
                     "서술은 쓰지 않는다.",
         },
         {
-            "no": 4, "title": "예측 합성 경로", "tokens": 3000,
-            "context": route_digest,
-            "task": "분량은 4,200자 이내로 쓴다. route 1을 기준 경로로 삼아 단계별로 전부 설명한다. 단계마다 반응 "
+            # 원자 수준 근거를 단계마다 밝히게 하면서 3000으로 두었더니 두 번째
+            # 경로를 쓰는 중간에 잘렸다. 22단계 전부를 끝까지 쓰려면 이만큼 든다.
+            "no": 4, "title": "예측 합성 경로", "tokens": 5200,
+            "context": route_digest + "\n\n[경로 상세 분석]\n" + analysis_section(3),
+            "task": "분량은 4,600자 이내로 쓴다. **한 단계는 두 문장으로만 쓴다.** "
+                    "첫 문장에 반응 유형과 친핵체·친전자체·이탈기를 모두 담고, "
+                    "둘째 문장에 그렇게 판단한 근거를 적는다. 반응물과 생성물이 "
+                    "무엇인지 다시 소개하지 않는다. 그것은 바로 아래 그림에 있다. "
+                    "시약은 이름만 쓰고, 중간체를 '단계 N의 생성물'이라고 다시 "
+                    "밝히지 않는다. 20쪽 상한이 있으므로 이 분량을 넘기면 다른 장을 "
+                    "깎아야 한다. route 1을 기준 경로로 삼아 단계별로 전부 설명한다. "
+                    "단계마다 반응 "
                     "유형과 메커니즘을 친핵체·친전자체·이탈기 용어로 설명한다. "
                     "각 단계 그림은 마크다운 이미지 문법으로 넣어 실제로 보이게 한다. "
                     "형식은 정확히 다음과 같다 — "
@@ -299,8 +453,81 @@ def build_chapters(bundle):
                     "route 1은 점수 최고, route 6은 보호기를 모두 명시한 "
                     "가장 정합적인 경로임을 밝히고, 두 경로의 차이가 보호기 전략에서 "
                     "온다는 것을 한 문단으로 정리한다. "
-                    "주의: 피리미딘 C4의 염소를 피페라진 질소가 치환하는 단계는 sp2 "
-                    "탄소에서 일어나므로 SN2가 아니라 SNAr(addition-elimination)이다.",
+                    "주의: 방향족 sp2 탄소의 염소를 피페라진 질소가 치환하는 단계는 "
+                    "SN2가 아니라 SNAr(addition-elimination)이다. "
+                    # --- 아래는 지어내기를 막는 규칙이다. 4장 1차본은 10단계 중 6단계의
+                    # 메커니즘이 실제 반응과 달랐다. 원인은 반응 분류가 전 단계
+                    # Unrecognized여서 모델이 SMILES만 보고 추측한 것이다.
+                    "단계마다 자료에 `·`로 딸려 있는 원자 수준 변화(보존된 골격, "
+                    "사라진 원자, 새로 생긴 원자, 원소 수지, 수소 수 변화)를 "
+                    "**메커니즘 서술의 근거로 삼는다.** 이것과 어긋나는 서술을 쓰지 않는다. "
+                    "특히 다음을 지킨다. "
+                    "(1) '사라진 원자: 없음'이면 이탈기가 떨어졌다고 쓰지 않는다. "
+                    "치환이나 첨가로만 서술한다. "
+                    "(2) 원소 수지에서 어떤 할로젠이 생성물에 그대로 남아 있으면 그 "
+                    "할로젠을 이탈기로 쓰지 않는다. 생성물 SMILES에 남아 있는 원자를 "
+                    "떨어져 나갔다고 쓰면 틀린 서술이다. "
+                    "(3) 수소 수가 늘었으면 환원·수소화로 보고, 보호기가 그대로 남아 "
+                    "있으면 탈보호라고 쓰지 않는다. "
+                    "(4) 보조 반응물로 주어진 시약의 이름을 바꾸어 쓰지 않는다. "
+                    "자료에 POCl₃가 적혀 있으면 옥살릴 클로라이드라고 쓰지 않는다. "
+                    "(5) 생성물에 없는 작용기가 만들어졌다고 쓰지 않는다. "
+                    "생성물 SMILES로 확인되는 작용기만 쓴다. "
+                    "(6) 이탈기가 없으면 '이탈기 없음'이라고만 쓴다. 어떤 원자를 "
+                    "이탈기라고 쓴 뒤 다음 문장에서 그것이 이탈기가 아니라고 "
+                    "뒤집지 않는다. 쓰기 전에 그 원자가 생성물에 남아 있는지 본다. "
+                    "(7) 새 치환기가 붙은 자리가 질소인지 탄소인지는 생성물 SMILES에서 "
+                    "확인한 뒤 쓴다. 확인되지 않으면 원자 종류를 적지 않는다. "
+                    "(8) 새 결합이 어느 두 원자 사이에 생겼는지는 자료의 '새 결합이 "
+                    "생긴 자리' 줄로 확인한다. 그 두 원자 중 어느 쪽이 친전자체인지는 "
+                    "**이탈기가 어느 원자에서 떨어졌는지로 정한다. 이탈기를 잃은 "
+                    "원자가 친전자체이고, 그 자리를 공격한 쪽이 친핵체다.** "
+                    "방향족 탄소에서 할로젠이 떨어졌으면 그 방향족 탄소가 친전자체이고, "
+                    "거기에 붙은 질소나 탄소가 친핵체다. 방향족 탄소를 친핵체라고 "
+                    "쓰려면 그 탄소가 이탈기를 잃지 않았어야 한다. "
+                    "이탈기가 없으면 전자가 부족한 쪽(양전하를 띠거나 카보닐인 쪽)이 "
+                    "친전자체이고 전자가 풍부한 고리나 질소가 친핵체다. "
+                    "단계에 붙인 반응 유형 이름과 어긋나게 쓰지 않는다. 유형 이름이 "
+                    "'친전자성 ○○화'이면 도입되는 시약 쪽이 친전자체이고 공격받는 "
+                    "고리가 친핵체다. '친핵성 치환'이면 그 반대다. 제목과 본문이 "
+                    "서로 반대로 적히면 틀린 보고서가 된다. "
+                    "(9) 보조 반응물의 이름은 그 SMILES가 나타내는 구조 그대로 쓴다. "
+                    "구조에 없는 작용기를 이름에 넣지 않는다. 이름이 확실하지 않으면 "
+                    "SMILES를 그대로 적고 이름을 붙이지 않는다. "
+                    "두 경로를 견주는 마지막 문단에서도 보호기 이름은 단계별 설명에 "
+                    "쓴 이름과 똑같이 쓴다. 단계별로는 벤질·TFA라고 써 놓고 마지막 "
+                    "문단에서 다른 보호기 이름으로 바꾸지 않는다. "
+                    "보호기와 시약의 이름은 그 단계의 반응 SMILES에 실제로 나온 "
+                    "구조로만 정한다. 자료에 다른 경로나 다른 실행 회차의 보호기가 "
+                    "적혀 있어도 그 이름을 이 단계로 가져오지 않는다. 한 경로가 서로 "
+                    "다른 보호기를 둘 쓰면 둘을 같은 이름으로 묶지 않는다. "
+                    "원자 수준 변화는 판단의 근거로만 쓰고, 그 수치를 문장으로 다시 "
+                    "나열하지 않는다. 원자 개수·중원자 개수·원소 수지·수소 수를 "
+                    "문장에 옮겨 적지 않는다. 자료에 괄호로 달린 판단 지침을 본문에 "
+                    "옮겨 적지 않는다. '수소 수만으로 산화·환원을 판단하지 않는다' "
+                    "같은 문장은 판단 과정이지 보고서 내용이 아니므로 쓰지 않는다. "
+                    "각 단계는 반응 유형·친핵체·친전자체·이탈기를 짧게 쓰고, "
+                    "근거가 필요한 곳에만 생성물 구조를 들어 한 구절로 덧붙인다. "
+                    "자료의 항목 이름과 값을 문장에 그대로 끼워 넣지 않는다. "
+                    "'새 결합이 생긴 자리는 …이므로', '사라진 원자는 없음이므로' 같은 "
+                    "표현은 자료를 베낀 것이지 한국어 문장이 아니다. 자료에서 읽은 "
+                    "사실을 평서문으로 풀어 쓴다. "
+                    "긴 SMILES를 본문에 옮겨 적지 않는다. 구조는 그림으로 싣고, "
+                    "본문에서는 물질을 이름이나 작용기로 가리킨다. 시약처럼 짧은 "
+                    "구조는 이름 뒤 괄호에 한 번만 적는다. "
+                    "다만 문장을 다듬느라 친핵체·친전자체로 지목하는 원자를 바꾸지 "
+                    "않는다. 문체보다 (8)이 우선이다. 자료가 새 결합이 방향족 탄소에 "
+                    "생겼다고 하면, 문장을 어떻게 고쳐 쓰든 친핵체는 그 방향족 "
+                    "탄소다. 옆에 아미노기가 있어도 그 질소로 바꾸지 않는다. "
+                    "고리 이름(피리딘·피리미딘온·피라졸 등)은 자료에 적힌 이름만 쓴다. "
+                    "자료에 없는 고리 이름을 스스로 붙이지 않는다. 확신이 없으면 "
+                    "'방향족 고리'나 치환기 기준으로 위치를 적는다. "
+                    "그림 번호는 보고서 전체에서 한 번씩만 쓴다. 기준 경로에서 "
+                    "그림 4.1부터 차례로 매긴 뒤, 두 번째 경로의 그림은 그 다음 "
+                    "번호부터 이어 붙인다. 같은 번호를 두 그림에 쓰지 않는다. "
+                    "두 경로는 단계 번호가 서로 다르므로, 두 번째 경로의 단계 번호를 "
+                    "말할 때는 '두 번째 경로의 단계 N'처럼 어느 경로의 번호인지 "
+                    "반드시 밝힌다.",
         },
         {
             # 이 장은 22단계 조건표와 문헌 공정표를 함께 쓴다. 2600에서는 끓는점
@@ -352,8 +579,18 @@ def build_chapters(bundle):
             # 이 장은 제안만 쓴다. 한계점 서술은 8장, 끓는점 초과 조건표는 5장,
             # 탐색 점수 해석은 8장에 있다. 여기서 되풀이하면 분량만 늘고 중복이 된다.
             "no": 7, "title": "종합 결론", "tokens": 2200,
-            "context": skill_section(2) + "\n\n" + cond_digest + "\n\n" + literature,
-            "task": "실제로 시도할 경로와 조건을 제안한다. 이 장은 '그래서 무엇을 "
+            "context": skill_section(2) + "\n\n" + steps_brief + "\n\n"
+                       + cond_digest + "\n\n" + literature,
+            "task": "**분량은 1,800자 이내로 쓴다.** 20쪽 상한이 있어 이 장이 길어지면 "
+                    "다른 장을 깎아야 한다. "
+                    "이 장에는 표를 만들지 않는다. 온도·용매·score 같은 조건 수치를 "
+                    "다시 나열하지 않는다. 그 값은 5장 표에 있으므로, 여기서는 "
+                    "어느 단계를 어떻게 할지만 쓴다. "
+                    "마지막 절은 한 문단으로만 쓴다. 앞 절에서 이미 말한 것을 "
+                    "번호를 붙여 다시 나열하지 않는다. "
+                    "'5장에 있으므로 다시 적지 않는다'처럼 보고서 구성을 설명하는 "
+                    "문장을 본문에 쓰지 않는다. "
+                    "실제로 시도할 경로와 조건을 제안한다. 이 장은 '그래서 무엇을 "
                     "할 것인가'에만 답한다. "
                     "모델의 역할을 틀리게 쓰지 않는다 — 경로 탐색은 AiZynthFinder, "
                     "조건 예측은 Parrot과 ASKCOS, 수율은 Yield-BERT와 DRFP다. "
@@ -366,6 +603,19 @@ def build_chapters(bundle):
                     "(+)-DBTA 분할 단계를 넣는 것. "
                     "각 항목은 무엇을 쓸지만 쓰고, 왜 모델이 틀렸는지는 쓰지 않는다. "
                     "그 설명은 8장에 있으므로 되풀이하지 않는다. "
+                    # --- 1차본은 기준 경로에 없는 Boc 전략을 '채택하는 부분'에 넣었고,
+                    # 단계 순서도 기준 경로와 반대로 적었다.
+                    "(1)에는 기준 경로와 두 번째 경로에 실제로 들어 있는 것만 쓴다. "
+                    "어떤 시약이나 보호기를 '모델이 맞혔다'고 쓰려면 먼저 자료의 "
+                    "[단계별 반응 목록]에서 그 구조가 실제로 나오는지 확인한다. "
+                    "목록에 없으면 채택 항목에 넣지 않고, 실제 공정에만 있는 것으로 "
+                    "분류한다. 단계 번호도 그 목록에서 확인한 번호만 쓴다. 목록에 "
+                    "없는 단계 번호를 쓰지 않는다. 없는 번호를 쓰면 틀린 보고서가 된다. "
+                    "단계 순서는 그 목록에 나온 순서를 그대로 따른다. "
+                    "자료의 문헌 비교표에서 'N번 경로'는 경로 번호이지 단계 번호가 "
+                    "아니다. 경로 번호를 단계 번호로 바꾸어 쓰지 않는다. "
+                    "지시문의 문장을 본문에 옮겨 적지 않는다. '~쓰지 않는다'처럼 "
+                    "작성 규칙을 말하는 문장은 보고서 본문에 넣지 않는다. "
                     "끓는점 초과 조건을 다시 표로 만들지 않는다. "
                     "탐색 점수의 의미를 다시 설명하지 않는다. "
                     "마지막 문단은 반드시 끝까지 쓴다. 문장 중간에서 멈추지 않는다.",
@@ -418,6 +668,11 @@ def build_chapters(bundle):
                     "O-H pKa는 4.876이라는 추정값을 쓰되 적용 범위가 산소에 붙은 이온화 가능 "
                     "수소뿐임을 밝히고, 일반 페놀 pKa가 10 근처인데 4.9는 과도하게 낮아 "
                     "PM6 모델이 과소평가한 것으로 보이며 실험값은 확인하지 못했다고 쓴다. "
+                    # --- 1차본은 플루오린이 페놀 OH의 오쏘라고 썼다. 실제로는 메타다
+                    # (오쏘인 것은 비아릴 결합 쪽이다).
+                    "치환기끼리의 상대 위치(오쏘·메타·파라)는 자료에 적혀 있지 않으면 "
+                    "추정해서 쓰지 않는다. 위치를 모르면 '같은 고리에 있는 플루오린'처럼 "
+                    "확인된 사실로만 적는다. "
                     "모든 값이 반경험적 추정값이고 실험값이 아님을 서두에 밝힌다.",
         },
         {
