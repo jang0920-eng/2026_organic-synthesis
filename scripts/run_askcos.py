@@ -89,6 +89,28 @@ REAGENTS = {
     "[Na+].[H-]": "NaH",
     "c1ccncc1": "피리딘",
     "CN(C)c1ccncc1": "DMAP",
+    # ASKCOS는 탄산염을 1가 양이온 한 개로 적어 내보내는 일이 있다.
+    "O=C([O-])[O-].[Na+]": "Na2CO3",
+    "O=C([O-])[O-].[K+]": "K2CO3",
+    "O=S(=O)(O)O": "황산",
+    "[Li]CCCC": "n-BuLi",
+    "[I-].[Na+]": "NaI",
+    "[H][H]": "수소",
+    "O": "물",
+    "CN(C)C(On1nnc2cccnc21)=[N+](C)C.F[P-](F)(F)(F)(F)F": "HATU",
+    "O=S(=O)(OS(=O)(=O)C(F)(F)F)C(F)(F)F.ClC1=CC=CC=N1":
+        "트라이플루오로메테인설폰산 무수물 + 2-클로로피리딘",
+    "CCN(CC)CC.O=P(O)(C1=CC=CC=C1)C1=CC=CC=C1":
+        "트라이에틸아민 + 다이페닐포스핀산",
+}
+
+# 촉매 SMILES → 이름. Parrot 출력은 전부 SMILES여서, 이름을 주지 않으면
+# 보고서 표 한 칸에 Pd(PPh3)4의 긴 SMILES가 그대로 들어간다.
+CATALYSTS = {
+    "c1ccc([P](c2ccccc2)(c2ccccc2)[Pd]([P](c2ccccc2)(c2ccccc2)c2ccccc2)"
+    "([P](c2ccccc2)(c2ccccc2)c2ccccc2)[P](c2ccccc2)(c2ccccc2)c2ccccc2)cc1":
+        "Pd(PPh3)4",
+    "[Pd]": "팔라듐",
 }
 
 

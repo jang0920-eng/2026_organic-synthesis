@@ -243,9 +243,11 @@ def route_overlap(bundle):
             f"{k}의 {s['step']}단계 = {base}의 {base_rxn[s['reaction_smiles']]}단계"
             for s in steps if s["reaction_smiles"] in base_rxn)
         if pairs:
-            lines.append(f"    단계 번호 대응(이 대응을 그대로 쓴다): {pairs}")
-    lines.append("  같은 단계는 다시 서술하지도, 표에 넣지도, 그림을 넣지도 않는다.")
-    lines.append("  단계 번호는 경로마다 다르다. 대응표에 없는 짝을 지어내지 않는다.")
+            lines.append(f"    단계 번호 대응표: {pairs}")
+    # 아래 두 줄은 자료가 아니라 작성 규칙이다. 평서문으로 두었더니 보고서
+    # 본문에 그대로 실렸다. 본문에 옮길 수 없는 말투로 적는다.
+    lines.append("  ※ 작성자에게: 대응표에 있는 단계는 중복이므로 서술·표·그림에서 뺀다.")
+    lines.append("  ※ 작성자에게: 단계 번호는 경로마다 다르다. 대응표에 없는 짝은 만들지 말 것.")
     return "\n".join(lines)
 
 
@@ -265,9 +267,58 @@ def digest_steps_brief(bundle, route_key):
     return "\n".join(lines)
 
 
+def _named(smiles):
+    """SMILES를 사람이 읽는 이름으로 바꾼다. 조건 실행 스크립트가 이미 가지고 있는
+    용매·시약·촉매 표를 그대로 쓴다. 표에 없으면 SMILES를 그대로 둔다 (지어내지
+    않는다). Parrot 출력은 전부 SMILES여서, 이름을 주지 않으면 보고서 표에
+    Pd(PPh3)4의 68자짜리 SMILES가 한 칸에 들어간다."""
+    if not smiles:
+        return "없음"
+    try:
+        from run_askcos import SOLVENTS, REAGENTS, CATALYSTS
+    except ImportError:
+        try:
+            from run_askcos import SOLVENTS, REAGENTS
+            CATALYSTS = {}
+        except ImportError:
+            return smiles
+    if smiles in SOLVENTS:
+        return f"{SOLVENTS[smiles][0]} `{smiles}`"
+    for table in (REAGENTS, CATALYSTS):
+        if smiles in table:
+            return f"{table[smiles]} `{smiles}`"
+    return smiles
+
+
+def _bp_source(a1):
+    """혼합 용매의 상한은 더 낮게 끓는 성분이 정한다(run_askcos.py가 min을 쓴다).
+    자료에 집계값만 주면 모델이 그 값을 엉뚱한 성분에 붙인다. 실제로 1,4-다이옥세인
+    (101.0°C)/물(100.0°C) 혼합의 상한 100.0°C를 다이옥세인의 끓는점이라고 쓴
+    일이 있었다. 어느 성분이 상한을 정했는지 이름으로 적어 준다."""
+    bp = a1.get("solvent_bp_c")
+    if bp is None:
+        return ""
+    try:
+        from run_askcos import SOLVENTS
+    except ImportError:
+        return f"{bp}°C"
+    parts = [x for x in (a1.get("solvent_smiles") or "").split(".") if x]
+    known = [(SOLVENTS[x][1], SOLVENTS[x][0]) for x in parts if x in SOLVENTS]
+    if len(known) > 1:
+        low = min(known)
+        others = ", ".join(f"{n} {b}°C" for b, n in sorted(known) if n != low[1])
+        return (f"{bp}°C — 이 상한을 정하는 성분은 {low[1]}({low[0]}°C)다. "
+                f"같은 혼합의 {others}는 더 높게 끓으므로 상한이 아니다")
+    if len(known) == 1:
+        return f"{bp}°C — {known[0][1]}의 끓는점이다"
+    return f"{bp}°C"
+
+
 def digest_conditions(bundle, route_key):
     r = bundle["routes"][route_key]
-    lines = [f"[{route_key}] 단계별 조건 — Parrot(온도 없음) / ASKCOS(온도 있음)"]
+    lines = [f"[{route_key}] 단계별 조건 — Parrot(온도 없음) / ASKCOS(온도 있음)",
+             "  SMILES 뒤의 이름은 그 SMILES가 가리키는 물질이다.",
+             "  ※ 작성자에게: 표와 본문에는 이름 쪽을 쓸 것."]
     for s in r["steps"]:
         p = s["conditions"]["parrot"][:1]
         a = s["conditions"]["askcos"][:1]
@@ -275,20 +326,20 @@ def digest_conditions(bundle, route_key):
         a1 = a[0] if a else {}
         bp = ""
         if a1.get("above_boiling_point"):
-            bp = f"  ** 끓는점({a1['solvent_bp_c']}°C) 초과 — 열린 플라스크 불가 **"
+            bp = f"  ** 끓는점 초과 — 열린 플라스크 불가. 상한 {_bp_source(a1)} **"
         lines.append(
             f"  단계 {s['step']}:\n"
             # 구분자로 /를 쓰면 안 된다. /는 SMILES의 결합 기호여서 두 시약이
             # 하나의 엉뚱한 분자로 이어져 보고서에 그대로 실린다.
-            f"      Parrot  촉매={p1.get('catalyst') or '없음'} "
-            f"용매1={p1.get('solvent1') or '없음'} "
-            f"용매2={p1.get('solvent2') or '없음'} "
-            f"시약1={p1.get('reagent1') or '없음'} "
-            f"시약2={p1.get('reagent2') or '없음'} "
+            f"      Parrot  촉매={_named(p1.get('catalyst'))} "
+            f"용매1={_named(p1.get('solvent1'))} "
+            f"용매2={_named(p1.get('solvent2'))} "
+            f"시약1={_named(p1.get('reagent1'))} "
+            f"시약2={_named(p1.get('reagent2'))} "
             f"score={p1.get('score')}\n"
             f"      ASKCOS  온도={a1.get('temperature_c')}°C "
-            f"용매={a1.get('solvent')} 시약={a1.get('reagent') or '없음'} "
-            f"촉매={a1.get('catalyst') or '없음'} score={a1.get('score')}{bp}"
+            f"용매={a1.get('solvent')} 시약={_named(a1.get('reagent'))} "
+            f"촉매={_named(a1.get('catalyst'))} score={a1.get('score')}{bp}"
         )
     return "\n".join(lines)
 
@@ -298,7 +349,8 @@ def digest_yields(bundle, route_key):
     lines = [f"[{route_key}] 단계별 수율 모델 출력 — Yield-BERT / DRFP+XGBoost "
              f"(둘 다 Suzuki HTE 학습, 10 split 앙상블, 단위 %)",
              "  아래 mean 값은 적용 판정이 '아니오'인 단계에서 수율이 아니라 "
-             "진단값이다. 보고 수율 열을 따른다."]
+             "진단값이다.",
+             "  ※ 작성자에게: 보고 수율 열을 따를 것."]
     prod = {"yield_bert_mean_pct": 1.0, "drfp_mean_pct": 1.0}
     n_domain = n_applicable = n_total = 0
     for s in r["steps"]:
@@ -540,9 +592,7 @@ def build_chapters(bundle):
             "context": cond_digest + "\n\n[실제 공정 조건]\n" + literature,
             "task": "표를 뺀 설명 문장은 1,800자 이내로 쓴다. 표가 말하는 값을 문장으로 다시 나열하지 않는다. 기준 경로의 단계별 조건을 표로 전부 정리한다. 두 번째 경로는 "
                     "자료의 [경로 간 중복]에 '다른 단계'로 적힌 번호만 표로 만든다. "
-                    "'같은 단계'는 표에 넣지 않는다. 이 번호를 스스로 다시 판단하지 "
-                    "않는다. 표 제목에 어느 단계를 실은 표인지 밝힌다. "
-                    "한 표에는 한 모델만 싣는다. 두 모델을 한 표에 합치지 않는다. "
+                    "'같은 단계'는 뺀다. 표 제목에 어느 단계를 실은 표인지 밝힌다. "
                     "표의 열은 7개를 넘지 않는다. A4 폭을 넘는 표는 읽을 수 없다. "
                     "따라서 Parrot 표와 ASKCOS 표를 따로 만든다. "
                     "두 모델의 예측 비교는 표가 아니라 문장으로 쓴다. "
@@ -550,15 +600,20 @@ def build_chapters(bundle):
                     "끓는점을 넘는 조건은 반드시 표시하고, 열린 플라스크에서 재현할 수 "
                     "없다는 것과 실제 공정이 2-MeTHF(끓는점 80도)에서 78도로 돌려 이 "
                     "문제를 피한 것을 대조한다. 실제 공정 조건과도 비교한다. "
-                    "시약1·시약2처럼 자료에 따로 적힌 성분은 표에서도 따로 적는다. "
-                    "두 SMILES를 이어 붙여 하나처럼 쓰지 않는다.",
+                    "끓는점 상한이 혼합 용매에서 나온 경우, 그 상한을 정한 성분은 "
+                    "자료의 '상한' 줄에 이름으로 적혀 있다. 그 성분의 이름으로 쓴다. "
+                    "혼합의 다른 성분이나 반응에 쓰인 주 용매에 그 끓는점을 붙이지 "
+                    "않는다. "
+                    "물질은 이름으로 쓴다. 표 칸에 SMILES 문자열을 넣지 않는다. "
+                    "자료에 이름이 없는 물질만 SMILES로 적는다. "
+                    "성분이 둘인 칸은 둘을 각각 적고, 이어 붙여 하나로 만들지 않는다.",
         },
         {
             "no": 6, "title": "단계별 예측 수율", "tokens": 3400,
             "context": yield_digest + "\n\n[실제 공정 수율]\n" + literature
                        + "\n\n[수율 모델 상세]\n" + read("results/yields/README.md"),
-            "task": "표를 뺀 설명 문장은 1,200자 이내로 쓴다. 단계별 표에 두 모델의 원시 출력, 학습 범위 여부, 적용 판정, "
-                    "보고 수율을 모두 넣는다. "
+            "task": "표를 뺀 설명 문장은 1,200자 이내로 쓴다. 단계별 표의 열은 "
+                    "단계, 두 모델의 원시 출력, 학습 범위 여부, 적용 판정, 보고 수율이다. "
                     "적용 판정은 두 조건을 모두 만족할 때만 '예'다 — 반응 유형이 "
                     "학습 범위(Suzuki HTE) 안인가, 입력 구성이 학습 입력(반응물+리간드"
                     "+염기+용매)과 같은가. 이 규칙을 먼저 밝힌다. "
@@ -566,15 +621,13 @@ def build_chapters(bundle):
                     "쓰고, 보고 수율은 '예측하지 못함'으로 적는다. "
                     "자료의 적용 판정 집계(학습 범위 안 단계 수, 보고 가능 단계 수)를 "
                     "그대로 밝힌다. 건수를 직접 세지 않는다. "
-                    "단계 곱은 자료에 계산되어 있다. 직접 곱하지 말고 지수 표기"
-                    "(예: 1.2e-08 %)로 그대로 옮긴다. 0.0000... 같은 소수 전개를 "
-                    "절대 쓰지 않는다. "
+                    "단계 곱은 자료에 이미 계산되어 있다. 표기는 지수 표기"
+                    "(예: 1.2e-08 %)이며, 0.0000... 같은 소수 전개는 읽을 수 없다. "
                     "이 값을 '예측 총수율'이라고 부르지 않는다. 진단 지표라고 쓰고, "
                     "실측 전체 수율 65%와 대조해 도메인 밖 외삽의 오차 크기를 "
                     "보이는 용도로만 쓴다고 명시한다. "
                     "기준 경로는 전 단계를 표로 싣고, 두 번째 경로는 자료의 "
                     "[경로 간 중복]에 '다른 단계'로 적힌 번호만 싣는다. "
-                    "이 번호를 스스로 다시 판단하지 않는다. "
                     "집계 수치는 두 경로 모두에 대해 밝힌다. "
                     "단계 곱이 사실상 0이 되는 이유가 학습 도메인 밖 단계에 낮은 "
                     "진단값이 반복 곱해진 탓임을 설명한다.",
@@ -750,6 +803,13 @@ SYSTEM_PROMPT = """너는 유기합성 전공자가 제출할 한국어 보고�
 - 작성 지시를 본문에 옮기지 않는다. "이 사실은 3장과 8장에 모두 적는다",
   "반드시 밝힌다" 같이 보고서를 쓰는 방법을 설명하는 문장을 남기지 않는다.
   독자는 지시가 아니라 결과를 읽는다.
+- 특히 다음 꼴의 문장은 전부 작성 지시다. 한 문장도 본문에 남기지 않는다.
+  "~는 표에 넣지 않는다", "~를 스스로 다시 판단하지 않는다", "한 표에는 한
+  모델만 넣는다", "직접 곱하지 않고 그대로 옮긴다", "~는 다시 서술하지 않는다",
+  "~도 모두 넣는다", "~는 한 문장으로만 적는다", "자료에 ~로 적힌".
+  표를 어떻게 짰는지 독자에게 설명할 필요가 없다. 표를 보이면 된다.
+  어느 단계를 실었는지는 표 제목으로 알리고, 왜 그 단계만 실었는지는
+  한 번만, 보고서 자신의 사실 문장으로 쓴다.
 - 앞 문단에 나오지 않은 것을 "그 분할", "이 단계"처럼 가리키지 않는다.
   처음 나오는 대상은 먼저 무엇인지 밝히고 가리킨다.
 - 표에 있는 수치를 문장으로 다시 나열하지 않는다. 표가 말하지 않는 판단만 쓴다.
