@@ -358,7 +358,13 @@ gdown "https://drive.google.com/uc?id=1gFV2KdVKaLCTeb3nrzopyYHXbM0G_cr_" -O outp
      프로그램은 창 제목에 스스로를 `EPI v4.10`으로 표시한다. 버전을 적을 때는
      배포 파일 기준(4.11)과 프로그램 표시(4.10)가 다르다는 것을 함께 밝힌다.
 
-   Discovery Studio Visualizer 실행 명령어: <!-- TODO -->
+   **Discovery Studio Visualizer — 쓰지 않는다**
+
+   3차원 구조 확인용 뷰어지만 계산 기능이 없어, 위의 MOPAC 결과로 대체한다.
+   MOPAC은 같은 최적화 구조(`.arc`)를 내면서 장벽·열역학 값까지 주므로
+   보고서에 인용할 수치가 남는다. 분량 상한(20쪽) 안에서는 수치가 나오는
+   도구를 먼저 넣는다.
+
 10. **참고문헌**
 
 ## 6. 작성 규칙
