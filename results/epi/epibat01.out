@@ -1,0 +1,4290 @@
+
+SMILES : CC1CN(CCN1C2=NC(=O)N(c3nc(c(cc32)F)c4c(cccc4F)O)c5c(ccnc5C(C)C)C)C(=O
+         )C=C
+CHEM   : TARGET
+MOL FOR: C30 H30 F2 N6 O3 
+MOL WT : 560.61
+------------------------------ EPI SUMMARY (v4.10) --------------------------
+ Physical Property Inputs:
+    Water Solubility (mg/L):   ------
+    Vapor Pressure (mm Hg) :   ------
+    Henry LC (atm-m3/mole) :   ------
+    Log Kow (octanol-water):   ------
+    Boiling Point (deg C)  :   ------
+    Melting Point (deg C)  :   ------
+
+ Log Octanol-Water Partition Coef (SRC):
+    Log Kow (KOWWIN v1.69 estimate) =  4.79
+
+ Boiling Pt, Melting Pt, Vapor Pressure Estimations (MPBPWIN v1.43):
+    Boiling Pt (deg C):  713.86  (Adapted Stein & Brown method)
+    Melting Pt (deg C):  312.49  (Mean or Weighted MP)
+    VP(mm Hg,25 deg C):  1.83E-018  (Modified Grain method)
+    VP (Pa, 25 deg C) :  2.44E-016  (Modified Grain method)
+    Subcooled liquid VP: 3.09E-015 mm Hg (25 deg C, Mod-Grain method)
+                       : 4.12E-013 Pa (25 deg C, Mod-Grain method)
+
+ Water Solubility Estimate from Log Kow (WSKOW v1.42):
+    Water Solubility at 25 deg C (mg/L):  0.09008
+       log Kow used: 4.79 (estimated)
+       no-melting pt equation used
+
+ Water Sol Estimate from Fragments:
+    Wat Sol (v1.01 est) =  0.068376 mg/L
+
+ ECOSAR Class Program (ECOSAR v1.11):
+    Class(es) found:
+       Aliphatic Amines
+       Phenols
+       Acrylamides
+       Phenol Amines 
+
+ Henrys Law Constant (25 deg C) [HENRYWIN v3.20]:
+   Bond Method :   1.45E-027  atm-m3/mole  (1.47E-022 Pa-m3/mole)
+   Group Method:   Incomplete
+ For Henry LC Comparison Purposes:
+   User-Entered Henry LC:  not entered
+   Henrys LC [via VP/WSol estimate using User-Entered or Estimated values]:
+      HLC:  1.499E-017 atm-m3/mole  (1.518E-012 Pa-m3/mole)
+      VP:   1.83E-018 mm Hg (source: MPBPVP)
+      WS:   0.0901 mg/L (source: WSKOWWIN)
+
+ Log Octanol-Air Partition Coefficient (25 deg C) [KOAWIN v1.10]:
+  Log Kow used:  4.79  (KowWin est)
+  Log Kaw used:  -25.227  (HenryWin est)
+      Log Koa (KOAWIN v1.10 estimate):  30.017
+      Log Koa (experimental database):  None
+
+ Probability of Rapid Biodegradation (BIOWIN v4.10):
+   Biowin1 (Linear Model)         :  -1.0132
+   Biowin2 (Non-Linear Model)     :   0.0000
+ Expert Survey Biodegradation Results:
+   Biowin3 (Ultimate Survey Model):   0.5705  (recalcitrant)
+   Biowin4 (Primary Survey Model) :   3.1364  (weeks       )
+ MITI Biodegradation Probability:
+   Biowin5 (MITI Linear Model)    :  -0.1366
+   Biowin6 (MITI Non-Linear Model):   0.0000
+ Anaerobic Biodegradation Probability:
+   Biowin7 (Anaerobic Linear Model): -0.1745
+ Ready Biodegradability Prediction:   NO
+
+Hydrocarbon Biodegradation (BioHCwin v1.01):
+    Structure incompatible with current estimation method!
+
+ Sorption to aerosols (25 Dec C)[AEROWIN v1.00]:
+  Vapor pressure (liquid/subcooled):  4.12E-013 Pa (3.09E-015 mm Hg)
+  Log Koa (Koawin est  ): 30.017
+   Kp (particle/gas partition coef. (m3/ug)):
+       Mackay model           :  7.28E+006 
+       Octanol/air (Koa) model:  2.55E+017 
+   Fraction sorbed to airborne particulates (phi):
+       Junge-Pankow model     :  1 
+       Mackay model           :  1 
+       Octanol/air (Koa) model:  1 
+
+ Atmospheric Oxidation (25 deg C) [AopWin v1.92]:
+   Hydroxyl Radicals Reaction:
+      OVERALL OH Rate Constant = 166.9693 E-12 cm3/molecule-sec
+      Half-Life =     0.064 Days (12-hr day; 1.5E6 OH/cm3)
+      Half-Life =     0.769 Hrs
+   Ozone Reaction:
+      OVERALL Ozone Rate Constant =     0.175000 E-17 cm3/molecule-sec
+      Half-Life =     6.549 Days (at 7E11 mol/cm3)
+   Reaction With Nitrate Radicals May Be Important!
+   Fraction sorbed to airborne particulates (phi):
+      1 (Junge-Pankow, Mackay avg)
+      1 (Koa method)
+    Note: the sorbed fraction may be resistant to atmospheric oxidation
+
+ Soil Adsorption Coefficient (KOCWIN v2.00):
+      Koc    :  8.514E+006  L/kg (MCI method)
+      Log Koc:  6.930       (MCI method)
+      Koc    :  8675  L/kg (Kow method)
+      Log Koc:  3.938       (Kow method)
+
+ Aqueous Base/Acid-Catalyzed Hydrolysis (25 deg C) [HYDROWIN v2.00]:
+    Rate constants can NOT be estimated for this structure!
+
+ Bioaccumulation Estimates (BCFBAF v3.01):
+   Log BCF from regression-based method = 2.826 (BCF = 669.9 L/kg wet-wt)
+   Log Biotransformation Half-life (HL) = -2.6989 days (HL = 0.002 days)
+   Log BCF Arnot-Gobas method (upper trophic) = 1.099 (BCF = 12.56)
+   Log BAF Arnot-Gobas method (upper trophic) = 1.099 (BAF = 12.56)
+       log Kow used: 4.79 (estimated)
+
+ Volatilization from Water:
+    Henry LC:  1.45E-027 atm-m3/mole  (estimated by Bond SAR Method)
+    Half-Life from Model River:  9.56E+023  hours   (3.984E+022 days)
+    Half-Life from Model Lake : 1.043E+025  hours   (4.346E+023 days)
+
+ Removal In Wastewater Treatment:
+    Total removal:              69.95  percent
+    Total biodegradation:        0.62  percent
+    Total sludge adsorption:    69.33  percent
+    Total to Air:                0.00  percent
+      (using 10000 hr Bio P,A,S)
+
+ Level III Fugacity Model: (MCI Method)
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       9.3e-013        1.52         1000       
+   Water     0.584           4.32e+003    1000       
+   Soil      52.6            8.64e+003    1000       
+   Sediment  46.8            3.89e+004    0          
+     Persistence Time: 1.5e+004 hr
+
+ Level III Fugacity Model: (MCI Method with Water percents)
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       9.3e-013        1.52         1000       
+   Water     0.584           4.32e+003    1000       
+     water     (0.0424) 
+     biota     (0.000131) 
+     suspended sediment (0.542) 
+   Soil      52.6            8.64e+003    1000       
+   Sediment  46.8            3.89e+004    0          
+     Persistence Time: 1.5e+004 hr
+
+ Level III Fugacity Model: (EQC Default)
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       1.55e-012       1.52         1000       
+   Water     3.23            4.32e+003    1000       
+     water     (3.1) 
+     biota     (0.00955) 
+     suspended sediment (0.118) 
+   Soil      87              8.64e+003    1000       
+   Sediment  9.74            3.89e+004    0          
+     Persistence Time: 9.02e+003 hr
+
+
+
+========================
+
+
+SMILES : Cc2ccnc(Br)c2N1C(N)=C(C(=O))C(O[Si](C(C)C)(C(C)C)C(C)C)=NC1(=O)
+CHEM   : R1S01P
+MOL FOR: C20 H29 Br1 N4 O3 Si1 
+MOL WT : 481.47
+------------------------------ EPI SUMMARY (v4.10) --------------------------
+ Physical Property Inputs:
+    Water Solubility (mg/L):   ------
+    Vapor Pressure (mm Hg) :   ------
+    Henry LC (atm-m3/mole) :   ------
+    Log Kow (octanol-water):   ------
+    Boiling Point (deg C)  :   ------
+    Melting Point (deg C)  :   ------
+
+ Log Octanol-Water Partition Coef (SRC):
+    Log Kow (KOWWIN v1.69 estimate) =  3.85
+
+ Boiling Pt, Melting Pt, Vapor Pressure Estimations (MPBPWIN v1.43):
+    Boiling Pt (deg C):  525.97  (Adapted Stein & Brown method)
+    Melting Pt (deg C):  224.73  (Mean or Weighted MP)
+    VP(mm Hg,25 deg C):  4.35E-011  (Modified Grain method)
+    VP (Pa, 25 deg C) :  5.8E-009  (Modified Grain method)
+    Subcooled liquid VP: 6.01E-009 mm Hg (25 deg C, Mod-Grain method)
+                       : 8.01E-007 Pa (25 deg C, Mod-Grain method)
+
+ Water Solubility Estimate from Log Kow (WSKOW v1.42):
+    Water Solubility at 25 deg C (mg/L):  0.4812
+       log Kow used: 3.85 (estimated)
+       no-melting pt equation used
+
+ Water Sol Estimate from Fragments:
+    Wat Sol (v1.01 est) =  80616 mg/L
+
+ ECOSAR Class Program (ECOSAR v1.11):
+    Class(es) found:
+       Aliphatic Amines
+       Alkoxy Silanes
+       Vinyl/Allyl Aldehydes
+       Halopyrdines 
+
+ Henrys Law Constant (25 deg C) [HENRYWIN v3.20]:
+   Bond Method :   2.23E-013  atm-m3/mole  (2.26E-008 Pa-m3/mole)
+   Group Method:   Incomplete
+ For Henry LC Comparison Purposes:
+   User-Entered Henry LC:  not entered
+   Henrys LC [via VP/WSol estimate using User-Entered or Estimated values]:
+      HLC:  5.727E-011 atm-m3/mole  (5.803E-006 Pa-m3/mole)
+      VP:   4.35E-011 mm Hg (source: MPBPVP)
+      WS:   0.481 mg/L (source: WSKOWWIN)
+
+ Log Octanol-Air Partition Coefficient (25 deg C) [KOAWIN v1.10]:
+  Log Kow used:  3.85  (KowWin est)
+  Log Kaw used:  -11.040  (HenryWin est)
+      Log Koa (KOAWIN v1.10 estimate):  14.890
+      Log Koa (experimental database):  None
+
+ Probability of Rapid Biodegradation (BIOWIN v4.10):
+   Biowin1 (Linear Model)         :   0.7466
+   Biowin2 (Non-Linear Model)     :   0.8485
+ Expert Survey Biodegradation Results:
+   Biowin3 (Ultimate Survey Model):   1.7569  (months      )
+   Biowin4 (Primary Survey Model) :   3.1522  (weeks       )
+ MITI Biodegradation Probability:
+   Biowin5 (MITI Linear Model)    :   0.1273
+   Biowin6 (MITI Non-Linear Model):   0.0052
+ Anaerobic Biodegradation Probability:
+   Biowin7 (Anaerobic Linear Model):  0.2394
+ Ready Biodegradability Prediction:   NO
+
+Hydrocarbon Biodegradation (BioHCwin v1.01):
+    Structure incompatible with current estimation method!
+
+ Sorption to aerosols (25 Dec C)[AEROWIN v1.00]:
+  Vapor pressure (liquid/subcooled):  8.01E-007 Pa (6.01E-009 mm Hg)
+  Log Koa (Koawin est  ): 14.890
+   Kp (particle/gas partition coef. (m3/ug)):
+       Mackay model           :  3.74 
+       Octanol/air (Koa) model:  191 
+   Fraction sorbed to airborne particulates (phi):
+       Junge-Pankow model     :  0.993 
+       Mackay model           :  0.997 
+       Octanol/air (Koa) model:  1 
+
+ Atmospheric Oxidation (25 deg C) [AopWin v1.92]:
+   Hydroxyl Radicals Reaction:
+      OVERALL OH Rate Constant =  60.3627 E-12 cm3/molecule-sec
+      Half-Life =     0.177 Days (12-hr day; 1.5E6 OH/cm3)
+      Half-Life =     2.126 Hrs
+   Ozone Reaction:
+      OVERALL Ozone Rate Constant =     0.028000 E-17 cm3/molecule-sec
+      Half-Life =    40.929 Days (at 7E11 mol/cm3)
+   Fraction sorbed to airborne particulates (phi):
+      0.995 (Junge-Pankow, Mackay avg)
+      1 (Koa method)
+    Note: the sorbed fraction may be resistant to atmospheric oxidation
+
+ Soil Adsorption Coefficient (KOCWIN v2.00):
+      Koc    :  5.859E+004  L/kg (MCI method)
+      Log Koc:  4.768       (MCI method)
+      Koc    :  864.1  L/kg (Kow method)
+      Log Koc:  2.937       (Kow method)
+
+ Aqueous Base/Acid-Catalyzed Hydrolysis (25 deg C) [HYDROWIN v2.00]:
+    Rate constants can NOT be estimated for this structure!
+
+ Bioaccumulation Estimates (BCFBAF v3.01):
+   Log BCF from regression-based method = 2.210 (BCF = 162.1 L/kg wet-wt)
+   Log Biotransformation Half-life (HL) = -1.1741 days (HL = 0.06697 days)
+   Log BCF Arnot-Gobas method (upper trophic) = 1.449 (BCF = 28.09)
+   Log BAF Arnot-Gobas method (upper trophic) = 1.449 (BAF = 28.09)
+       log Kow used: 3.85 (estimated)
+
+ Volatilization from Water:
+    Henry LC:  2.23E-013 atm-m3/mole  (estimated by Bond SAR Method)
+    Half-Life from Model River: 5.761E+009  hours   (2.4E+008 days)
+    Half-Life from Model Lake : 6.285E+010  hours   (2.619E+009 days)
+
+ Removal In Wastewater Treatment:
+    Total removal:              23.72  percent
+    Total biodegradation:        0.27  percent
+    Total sludge adsorption:    23.45  percent
+    Total to Air:                0.00  percent
+      (using 10000 hr Bio P,A,S)
+
+ Level III Fugacity Model: (MCI Method)
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       0.00018         4.23         1000       
+   Water     5.52            1.44e+003    1000       
+   Soil      70.8            2.88e+003    1000       
+   Sediment  23.7            1.3e+004     0          
+     Persistence Time: 3.71e+003 hr
+
+ Level III Fugacity Model: (MCI Method with Water percents)
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       0.00018         4.23         1000       
+   Water     5.52            1.44e+003    1000       
+     water     (5.07) 
+     biota     (0.00179) 
+     suspended sediment (0.446) 
+   Soil      70.8            2.88e+003    1000       
+   Sediment  23.7            1.3e+004     0          
+     Persistence Time: 3.71e+003 hr
+
+ Level III Fugacity Model: (EQC Default)
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       0.000231        4.23         1000       
+   Water     8.69            1.44e+003    1000       
+     water     (8.65) 
+     biota     (0.00306) 
+     suspended sediment (0.0377) 
+   Soil      89.5            2.88e+003    1000       
+   Sediment  1.8             1.3e+004     0          
+     Persistence Time: 2.89e+003 hr
+
+
+
+========================
+
+
+SMILES : CN(C)C=O
+CHEM   : R1S01R1
+MOL FOR: C3 H7 N1 O1 
+MOL WT : 73.10
+------------------------------ EPI SUMMARY (v4.10) --------------------------
+ Physical Property Inputs:
+    Water Solubility (mg/L):   ------
+    Vapor Pressure (mm Hg) :   ------
+    Henry LC (atm-m3/mole) :   ------
+    Log Kow (octanol-water):   ------
+    Boiling Point (deg C)  :   ------
+    Melting Point (deg C)  :   ------
+
+ Log Octanol-Water Partition Coef (SRC):
+    Log Kow (KOWWIN v1.69 estimate) =  -0.93
+
+ Boiling Pt, Melting Pt, Vapor Pressure Estimations (MPBPWIN v1.43):
+    Boiling Pt (deg C):  117.42  (Adapted Stein & Brown method)
+    Melting Pt (deg C):  -31.98  (Mean or Weighted MP)
+    VP(mm Hg,25 deg C):  17.5  (Mean VP of Antoine & Grain methods)
+    VP (Pa, 25 deg C) :  2.34E+003  (Mean VP of Antoine & Grain methods)
+
+ Water Solubility Estimate from Log Kow (WSKOW v1.42):
+    Water Solubility at 25 deg C (mg/L):  8.417e+005
+       log Kow used: -0.93 (estimated)
+       no-melting pt equation used
+
+ Water Sol Estimate from Fragments:
+    Wat Sol (v1.01 est) =  1e+006 mg/L
+
+ ECOSAR Class Program (ECOSAR v1.11):
+    Class(es) found:
+       Amides 
+
+ Henrys Law Constant (25 deg C) [HENRYWIN v3.20]:
+   Bond Method :   7.38E-008  atm-m3/mole  (7.48E-003 Pa-m3/mole)
+   Group Method:   Incomplete
+ For Henry LC Comparison Purposes:
+   User-Entered Henry LC:  not entered
+   Henrys LC [via VP/WSol estimate using User-Entered or Estimated values]:
+      HLC:  2.000E-006 atm-m3/mole  (2.026E-001 Pa-m3/mole)
+      VP:   17.5 mm Hg (source: MPBPVP)
+      WS:   8.42E+005 mg/L (source: WSKOWWIN)
+
+ Log Octanol-Air Partition Coefficient (25 deg C) [KOAWIN v1.10]:
+  Log Kow used:  -1.01  (exp database)
+  Log Kaw used:  -5.520  (HenryWin est)
+      Log Koa (KOAWIN v1.10 estimate):  4.510
+      Log Koa (experimental database):  None
+
+ Probability of Rapid Biodegradation (BIOWIN v4.10):
+   Biowin1 (Linear Model)         :   0.9229
+   Biowin2 (Non-Linear Model)     :   0.9906
+ Expert Survey Biodegradation Results:
+   Biowin3 (Ultimate Survey Model):   2.9834  (weeks       )
+   Biowin4 (Primary Survey Model) :   3.9477  (days        )
+ MITI Biodegradation Probability:
+   Biowin5 (MITI Linear Model)    :   0.5487
+   Biowin6 (MITI Non-Linear Model):   0.7131
+ Anaerobic Biodegradation Probability:
+   Biowin7 (Anaerobic Linear Model):  0.1091
+ Ready Biodegradability Prediction:   YES
+
+Hydrocarbon Biodegradation (BioHCwin v1.01):
+    Structure incompatible with current estimation method!
+
+ Sorption to aerosols (25 Dec C)[AEROWIN v1.00]:
+  Vapor pressure (liquid/subcooled):  2.19E+003 Pa (16.4 mm Hg)
+  Log Koa (Koawin est  ): 4.510
+   Kp (particle/gas partition coef. (m3/ug)):
+       Mackay model           :  1.37E-009 
+       Octanol/air (Koa) model:  7.94E-009 
+   Fraction sorbed to airborne particulates (phi):
+       Junge-Pankow model     :  4.96E-008 
+       Mackay model           :  1.1E-007 
+       Octanol/air (Koa) model:  6.35E-007 
+
+ Atmospheric Oxidation (25 deg C) [AopWin v1.92]:
+   Hydroxyl Radicals Reaction:
+      OVERALL OH Rate Constant =  17.5296 E-12 cm3/molecule-sec
+      Half-Life =     0.610 Days (12-hr day; 1.5E6 OH/cm3)
+      Half-Life =     7.322 Hrs
+   Ozone Reaction:
+      No Ozone Reaction Estimation
+   Fraction sorbed to airborne particulates (phi):
+      7.97E-008 (Junge-Pankow, Mackay avg)
+      6.35E-007 (Koa method)
+    Note: the sorbed fraction may be resistant to atmospheric oxidation
+
+ Soil Adsorption Coefficient (KOCWIN v2.00):
+      Koc    :  1  L/kg (MCI method)
+      Log Koc:  0.000       (MCI method)
+      Koc    :  1.24  L/kg (Kow method)
+      Log Koc:  0.094       (Kow method)
+
+ Aqueous Base/Acid-Catalyzed Hydrolysis (25 deg C) [HYDROWIN v2.00]:
+    Rate constants can NOT be estimated for this structure!
+
+ Bioaccumulation Estimates (BCFBAF v3.01):
+   Log BCF from regression-based method = 0.500 (BCF = 3.162 L/kg wet-wt)
+   Log Biotransformation Half-life (HL) = -2.1165 days (HL = 0.007648 days)
+   Log BCF Arnot-Gobas method (upper trophic) = -0.048 (BCF = 0.8959)
+   Log BAF Arnot-Gobas method (upper trophic) = -0.048 (BAF = 0.8959)
+       log Kow used: -0.93 (estimated)
+
+ Volatilization from Water:
+    Henry LC:  7.38E-008 atm-m3/mole  (estimated by Bond SAR Method)
+    Half-Life from Model River:       6784  hours   (282.7 days)
+    Half-Life from Model Lake : 7.408E+004  hours   (3087 days)
+
+ Removal In Wastewater Treatment:
+    Total removal:               1.85  percent
+    Total biodegradation:        0.09  percent
+    Total sludge adsorption:     1.75  percent
+    Total to Air:                0.00  percent
+      (using 10000 hr Bio P,A,S)
+
+ Level III Fugacity Model: (MCI Method)
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       0.879           14.6         1000       
+   Water     42.2            360          1000       
+   Soil      56.9            720          1000       
+   Sediment  0.0789          3.24e+003    0          
+     Persistence Time: 438 hr
+
+ Level III Fugacity Model: (MCI Method with Water percents)
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       0.879           14.6         1000       
+   Water     42.2            360          1000       
+     water     (42.2) 
+     biota     (2.48e-007) 
+     suspended sediment (6.33e-005) 
+   Soil      56.9            720          1000       
+   Sediment  0.0789          3.24e+003    0          
+     Persistence Time: 438 hr
+
+ Level III Fugacity Model: (EQC Default)
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       0.893           14.6         1000       
+   Water     43.3            360          1000       
+     water     (43.3) 
+     biota     (2.55e-007) 
+     suspended sediment (3.13e-006) 
+   Soil      55.7            720          1000       
+   Sediment  0.0794          3.24e+003    0          
+     Persistence Time: 432 hr
+
+
+
+========================
+
+
+SMILES : Cc2ccnc(Br)c2N1C(N)=CC(O[Si](C(C)C)(C(C)C)C(C)C)=NC1(=O)
+CHEM   : R1S01R2
+MOL FOR: C19 H29 Br1 N4 O2 Si1 
+MOL WT : 453.46
+------------------------------ EPI SUMMARY (v4.10) --------------------------
+ Physical Property Inputs:
+    Water Solubility (mg/L):   ------
+    Vapor Pressure (mm Hg) :   ------
+    Henry LC (atm-m3/mole) :   ------
+    Log Kow (octanol-water):   ------
+    Boiling Point (deg C)  :   ------
+    Melting Point (deg C)  :   ------
+
+ Log Octanol-Water Partition Coef (SRC):
+    Log Kow (KOWWIN v1.69 estimate) =  4.80
+
+ Boiling Pt, Melting Pt, Vapor Pressure Estimations (MPBPWIN v1.43):
+    Boiling Pt (deg C):  485.95  (Adapted Stein & Brown method)
+    Melting Pt (deg C):  206.03  (Mean or Weighted MP)
+    VP(mm Hg,25 deg C):  7.51E-010  (Modified Grain method)
+    VP (Pa, 25 deg C) :  1E-007  (Modified Grain method)
+    Subcooled liquid VP: 6.21E-008 mm Hg (25 deg C, Mod-Grain method)
+                       : 8.28E-006 Pa (25 deg C, Mod-Grain method)
+
+ Water Solubility Estimate from Log Kow (WSKOW v1.42):
+    Water Solubility at 25 deg C (mg/L):  0.1137
+       log Kow used: 4.80 (estimated)
+       no-melting pt equation used
+
+ Water Sol Estimate from Fragments:
+    Wat Sol (v1.01 est) =  5944.3 mg/L
+
+ ECOSAR Class Program (ECOSAR v1.11):
+    Class(es) found:
+       Aliphatic Amines
+       Alkoxy Silanes
+       Halopyrdines 
+
+ Henrys Law Constant (25 deg C) [HENRYWIN v3.20]:
+   Bond Method :   3.84E-010  atm-m3/mole  (3.89E-005 Pa-m3/mole)
+   Group Method:   Incomplete
+ For Henry LC Comparison Purposes:
+   User-Entered Henry LC:  not entered
+   Henrys LC [via VP/WSol estimate using User-Entered or Estimated values]:
+      HLC:  3.941E-009 atm-m3/mole  (3.993E-004 Pa-m3/mole)
+      VP:   7.51E-010 mm Hg (source: MPBPVP)
+      WS:   0.114 mg/L (source: WSKOWWIN)
+
+ Log Octanol-Air Partition Coefficient (25 deg C) [KOAWIN v1.10]:
+  Log Kow used:  4.80  (KowWin est)
+  Log Kaw used:  -7.804  (HenryWin est)
+      Log Koa (KOAWIN v1.10 estimate):  12.604
+      Log Koa (experimental database):  None
+
+ Probability of Rapid Biodegradation (BIOWIN v4.10):
+   Biowin1 (Linear Model)         :   0.4753
+   Biowin2 (Non-Linear Model)     :   0.0063
+ Expert Survey Biodegradation Results:
+   Biowin3 (Ultimate Survey Model):   1.7965  (months      )
+   Biowin4 (Primary Survey Model) :   2.9960  (weeks       )
+ MITI Biodegradation Probability:
+   Biowin5 (MITI Linear Model)    :  -0.0666
+   Biowin6 (MITI Non-Linear Model):   0.0031
+ Anaerobic Biodegradation Probability:
+   Biowin7 (Anaerobic Linear Model):  0.0433
+ Ready Biodegradability Prediction:   NO
+
+Hydrocarbon Biodegradation (BioHCwin v1.01):
+    Structure incompatible with current estimation method!
+
+ Sorption to aerosols (25 Dec C)[AEROWIN v1.00]:
+  Vapor pressure (liquid/subcooled):  8.28E-006 Pa (6.21E-008 mm Hg)
+  Log Koa (Koawin est  ): 12.604
+   Kp (particle/gas partition coef. (m3/ug)):
+       Mackay model           :  0.362 
+       Octanol/air (Koa) model:  0.986 
+   Fraction sorbed to airborne particulates (phi):
+       Junge-Pankow model     :  0.929 
+       Mackay model           :  0.967 
+       Octanol/air (Koa) model:  0.987 
+
+ Atmospheric Oxidation (25 deg C) [AopWin v1.92]:
+   Hydroxyl Radicals Reaction:
+      OVERALL OH Rate Constant =  61.3047 E-12 cm3/molecule-sec
+      Half-Life =     0.174 Days (12-hr day; 1.5E6 OH/cm3)
+      Half-Life =     2.094 Hrs
+   Ozone Reaction:
+      OVERALL Ozone Rate Constant =     0.175000 E-17 cm3/molecule-sec
+      Half-Life =     6.549 Days (at 7E11 mol/cm3)
+   Fraction sorbed to airborne particulates (phi):
+      0.948 (Junge-Pankow, Mackay avg)
+      0.987 (Koa method)
+    Note: the sorbed fraction may be resistant to atmospheric oxidation
+
+ Soil Adsorption Coefficient (KOCWIN v2.00):
+      Koc    :  7.399E+005  L/kg (MCI method)
+      Log Koc:  5.869       (MCI method)
+      Koc    :  4913  L/kg (Kow method)
+      Log Koc:  3.691       (Kow method)
+
+ Aqueous Base/Acid-Catalyzed Hydrolysis (25 deg C) [HYDROWIN v2.00]:
+    Rate constants can NOT be estimated for this structure!
+
+ Bioaccumulation Estimates (BCFBAF v3.01):
+   Log BCF from regression-based method = 2.831 (BCF = 678.3 L/kg wet-wt)
+   Log Biotransformation Half-life (HL) = -0.9603 days (HL = 0.1096 days)
+   Log BCF Arnot-Gobas method (upper trophic) = 1.669 (BCF = 46.71)
+   Log BAF Arnot-Gobas method (upper trophic) = 1.669 (BAF = 46.71)
+       log Kow used: 4.80 (estimated)
+
+ Volatilization from Water:
+    Henry LC:  3.84E-010 atm-m3/mole  (estimated by Bond SAR Method)
+    Half-Life from Model River: 3.247E+006  hours   (1.353E+005 days)
+    Half-Life from Model Lake : 3.542E+007  hours   (1.476E+006 days)
+
+ Removal In Wastewater Treatment:
+    Total removal:              70.37  percent
+    Total biodegradation:        0.63  percent
+    Total sludge adsorption:    69.74  percent
+    Total to Air:                0.00  percent
+      (using 10000 hr Bio P,A,S)
+
+ Level III Fugacity Model: (MCI Method)
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       0.0125          4.08         1000       
+   Water     1.96            1.44e+003    1000       
+   Soil      43              2.88e+003    1000       
+   Sediment  55              1.3e+004     0          
+     Persistence Time: 5.12e+003 hr
+
+ Level III Fugacity Model: (MCI Method with Water percents)
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       0.0125          4.08         1000       
+   Water     1.96            1.44e+003    1000       
+     water     (0.927) 
+     biota     (0.00293) 
+     suspended sediment (1.03) 
+   Soil      43              2.88e+003    1000       
+   Sediment  55              1.3e+004     0          
+     Persistence Time: 5.12e+003 hr
+
+ Level III Fugacity Model: (EQC Default)
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       0.0225          4.08         1000       
+   Water     7.7             1.44e+003    1000       
+     water     (7.39) 
+     biota     (0.0233) 
+     suspended sediment (0.287) 
+   Soil      77.2            2.88e+003    1000       
+   Sediment  15.1            1.3e+004     0          
+     Persistence Time: 2.85e+003 hr
+
+
+
+========================
+
+
+SMILES : C=C(C)c2nccc(C)c2N1C(N)=C(C(=O))C(O[Si](C(C)C)(C(C)C)C(C)C)=NC1(=O)
+CHEM   : R1S02P
+MOL FOR: C23 H34 N4 O3 Si1 
+MOL WT : 442.64
+------------------------------ EPI SUMMARY (v4.10) --------------------------
+ Physical Property Inputs:
+    Water Solubility (mg/L):   ------
+    Vapor Pressure (mm Hg) :   ------
+    Henry LC (atm-m3/mole) :   ------
+    Log Kow (octanol-water):   ------
+    Boiling Point (deg C)  :   ------
+    Melting Point (deg C)  :   ------
+
+ Log Octanol-Water Partition Coef (SRC):
+    Log Kow (KOWWIN v1.69 estimate) =  4.41
+
+ Boiling Pt, Melting Pt, Vapor Pressure Estimations (MPBPWIN v1.43):
+    Boiling Pt (deg C):  526.04  (Adapted Stein & Brown method)
+    Melting Pt (deg C):  224.76  (Mean or Weighted MP)
+    VP(mm Hg,25 deg C):  4.33E-011  (Modified Grain method)
+    VP (Pa, 25 deg C) :  5.77E-009  (Modified Grain method)
+    Subcooled liquid VP: 5.98E-009 mm Hg (25 deg C, Mod-Grain method)
+                       : 7.98E-007 Pa (25 deg C, Mod-Grain method)
+
+ Water Solubility Estimate from Log Kow (WSKOW v1.42):
+    Water Solubility at 25 deg C (mg/L):  0.2824
+       log Kow used: 4.41 (estimated)
+       no-melting pt equation used
+
+ Water Sol Estimate from Fragments:
+    Wat Sol (v1.01 est) =  65367 mg/L
+
+ ECOSAR Class Program (ECOSAR v1.11):
+    Class(es) found:
+       Aliphatic Amines
+       Alkoxy Silanes
+       Vinyl/Allyl Aldehydes
+
+ Henrys Law Constant (25 deg C) [HENRYWIN v3.20]:
+   Bond Method :   4.49E-013  atm-m3/mole  (4.55E-008 Pa-m3/mole)
+   Group Method:   Incomplete
+ For Henry LC Comparison Purposes:
+   User-Entered Henry LC:  not entered
+   Henrys LC [via VP/WSol estimate using User-Entered or Estimated values]:
+      HLC:  8.930E-011 atm-m3/mole  (9.049E-006 Pa-m3/mole)
+      VP:   4.33E-011 mm Hg (source: MPBPVP)
+      WS:   0.282 mg/L (source: WSKOWWIN)
+
+ Log Octanol-Air Partition Coefficient (25 deg C) [KOAWIN v1.10]:
+  Log Kow used:  4.41  (KowWin est)
+  Log Kaw used:  -10.736  (HenryWin est)
+      Log Koa (KOAWIN v1.10 estimate):  15.146
+      Log Koa (experimental database):  None
+
+ Probability of Rapid Biodegradation (BIOWIN v4.10):
+   Biowin1 (Linear Model)         :   0.8754
+   Biowin2 (Non-Linear Model)     :   0.9812
+ Expert Survey Biodegradation Results:
+   Biowin3 (Ultimate Survey Model):   1.9787  (months      )
+   Biowin4 (Primary Survey Model) :   3.3618  (days-weeks  )
+ MITI Biodegradation Probability:
+   Biowin5 (MITI Linear Model)    :   0.1450
+   Biowin6 (MITI Non-Linear Model):   0.0058
+ Anaerobic Biodegradation Probability:
+   Biowin7 (Anaerobic Linear Model):  0.0128
+ Ready Biodegradability Prediction:   NO
+
+Hydrocarbon Biodegradation (BioHCwin v1.01):
+    Structure incompatible with current estimation method!
+
+ Sorption to aerosols (25 Dec C)[AEROWIN v1.00]:
+  Vapor pressure (liquid/subcooled):  7.97E-007 Pa (5.98E-009 mm Hg)
+  Log Koa (Koawin est  ): 15.146
+   Kp (particle/gas partition coef. (m3/ug)):
+       Mackay model           :  3.76 
+       Octanol/air (Koa) model:  344 
+   Fraction sorbed to airborne particulates (phi):
+       Junge-Pankow model     :  0.993 
+       Mackay model           :  0.997 
+       Octanol/air (Koa) model:  1 
+
+ Atmospheric Oxidation (25 deg C) [AopWin v1.92]:
+   Hydroxyl Radicals Reaction:
+      OVERALL OH Rate Constant = 114.6078 E-12 cm3/molecule-sec
+      Half-Life =     0.093 Days (12-hr day; 1.5E6 OH/cm3)
+      Half-Life =     1.120 Hrs
+   Ozone Reaction:
+      OVERALL Ozone Rate Constant =    13.677999 E-17 cm3/molecule-sec
+      Half-Life =     0.084 Days (at 7E11 mol/cm3)
+      Half-Life =      2.011 Hrs
+   Fraction sorbed to airborne particulates (phi):
+      0.995 (Junge-Pankow, Mackay avg)
+      1 (Koa method)
+    Note: the sorbed fraction may be resistant to atmospheric oxidation
+
+ Soil Adsorption Coefficient (KOCWIN v2.00):
+      Koc    :  1.748E+005  L/kg (MCI method)
+      Log Koc:  5.243       (MCI method)
+      Koc    :  1763  L/kg (Kow method)
+      Log Koc:  3.246       (Kow method)
+
+ Aqueous Base/Acid-Catalyzed Hydrolysis (25 deg C) [HYDROWIN v2.00]:
+    Rate constants can NOT be estimated for this structure!
+
+ Bioaccumulation Estimates (BCFBAF v3.01):
+   Log BCF from regression-based method = 2.579 (BCF = 379.1 L/kg wet-wt)
+   Log Biotransformation Half-life (HL) = -0.8562 days (HL = 0.1393 days)
+   Log BCF Arnot-Gobas method (upper trophic) = 1.768 (BCF = 58.6)
+   Log BAF Arnot-Gobas method (upper trophic) = 1.768 (BAF = 58.6)
+       log Kow used: 4.41 (estimated)
+
+ Volatilization from Water:
+    Henry LC:  4.49E-013 atm-m3/mole  (estimated by Bond SAR Method)
+    Half-Life from Model River: 2.743E+009  hours   (1.143E+008 days)
+    Half-Life from Model Lake : 2.993E+010  hours   (1.247E+009 days)
+
+ Removal In Wastewater Treatment:
+    Total removal:              51.22  percent
+    Total biodegradation:        0.49  percent
+    Total sludge adsorption:    50.73  percent
+    Total to Air:                0.00  percent
+      (using 10000 hr Bio P,A,S)
+
+ Level III Fugacity Model: (MCI Method)
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       0.000291        1.06         1000       
+   Water     3.53            1.44e+003    1000       
+   Soil      57.4            2.88e+003    1000       
+   Sediment  39.1            1.3e+004     0          
+     Persistence Time: 4.52e+003 hr
+
+ Level III Fugacity Model: (MCI Method with Water percents)
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       0.000291        1.06         1000       
+   Water     3.53            1.44e+003    1000       
+     water     (2.79) 
+     biota     (0.00359) 
+     suspended sediment (0.732) 
+   Soil      57.4            2.88e+003    1000       
+   Sediment  39.1            1.3e+004     0          
+     Persistence Time: 4.52e+003 hr
+
+ Level III Fugacity Model: (EQC Default)
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       0.000436        1.06         1000       
+   Water     7.93            1.44e+003    1000       
+     water     (7.8) 
+     biota     (0.01) 
+     suspended sediment (0.123) 
+   Soil      85.7            2.88e+003    1000       
+   Sediment  6.35            1.3e+004     0          
+     Persistence Time: 3.02e+003 hr
+
+
+
+========================
+
+
+SMILES : C=C(C)B1OC(C)(C)C(C)(C)O1
+CHEM   : R1S02R1
+MOL FOR: C9 H17 O2 B1 
+MOL WT : 168.05
+------------------------------ EPI SUMMARY (v4.10) --------------------------
+ Physical Property Inputs:
+    Water Solubility (mg/L):   ------
+    Vapor Pressure (mm Hg) :   ------
+    Henry LC (atm-m3/mole) :   ------
+    Log Kow (octanol-water):   ------
+    Boiling Point (deg C)  :   ------
+    Melting Point (deg C)  :   ------
+
+ Log Octanol-Water Partition Coef (SRC):
+    Log Kow (KOWWIN v1.69 estimate) =  1.89
+
+ Boiling Pt, Melting Pt, Vapor Pressure Estimations (MPBPWIN v1.43):
+    Boiling Pt (deg C):  165.84  (Adapted Stein & Brown method)
+    Melting Pt (deg C):  -7.38  (Mean or Weighted MP)
+    VP(mm Hg,25 deg C):  2.53  (Mean VP of Antoine & Grain methods)
+    VP (Pa, 25 deg C) :  337  (Mean VP of Antoine & Grain methods)
+
+ Water Solubility Estimate from Log Kow (WSKOW v1.42):
+    Water Solubility at 25 deg C (mg/L):  1529
+       log Kow used: 1.89 (estimated)
+       no-melting pt equation used
+
+ Water Sol Estimate from Fragments:
+    Wat Sol (v1.01 est) =  26260 mg/L
+
+ ECOSAR Class Program (ECOSAR v1.11):
+    Class(es) found:
+       Neutral Organics
+
+ Henrys Law Constant (25 deg C) [HENRYWIN v3.20]:
+   Bond Method :   Incomplete
+   Group Method:   Incomplete
+ For Henry LC Comparison Purposes:
+   User-Entered Henry LC:  not entered
+   Henrys LC [via VP/WSol estimate using User-Entered or Estimated values]:
+      HLC:  3.659E-004 atm-m3/mole  (3.707E+001 Pa-m3/mole)
+      VP:   2.53 mm Hg (source: MPBPVP)
+      WS:   1.53E+003 mg/L (source: WSKOWWIN)
+
+ Log Octanol-Air Partition Coefficient (25 deg C) [KOAWIN v1.10]:
+  Can Not Estimate (can not calculate HenryLC)
+
+ Probability of Rapid Biodegradation (BIOWIN v4.10):
+   Biowin1 (Linear Model)         :   0.2997
+   Biowin2 (Non-Linear Model)     :   0.0560
+ Expert Survey Biodegradation Results:
+   Biowin3 (Ultimate Survey Model):   2.4036  (weeks-months)
+   Biowin4 (Primary Survey Model) :   3.2984  (days-weeks  )
+ MITI Biodegradation Probability:
+   Biowin5 (MITI Linear Model)    :   0.2372
+   Biowin6 (MITI Non-Linear Model):   0.0453
+ Anaerobic Biodegradation Probability:
+   Biowin7 (Anaerobic Linear Model): -0.3773
+ Ready Biodegradability Prediction:   NO
+
+Hydrocarbon Biodegradation (BioHCwin v1.01):
+    Structure incompatible with current estimation method!
+
+ Sorption to aerosols (25 Dec C)[AEROWIN v1.00]:
+  Vapor pressure (liquid/subcooled):  308 Pa (2.31 mm Hg)
+  Log Koa (): not available
+   Kp (particle/gas partition coef. (m3/ug)):
+       Mackay model           :  9.74E-009 
+       Octanol/air (Koa) model:  not available
+   Fraction sorbed to airborne particulates (phi):
+       Junge-Pankow model     :  3.52E-007 
+       Mackay model           :  7.79E-007 
+       Octanol/air (Koa) model:  not available
+
+ Atmospheric Oxidation (25 deg C) [AopWin v1.92]:
+   Hydroxyl Radicals Reaction:
+      OVERALL OH Rate Constant =  53.4400 E-12 cm3/molecule-sec
+      Half-Life =     0.200 Days (12-hr day; 1.5E6 OH/cm3)
+      Half-Life =     2.402 Hrs
+   Ozone Reaction:
+      OVERALL Ozone Rate Constant =     1.137500 E-17 cm3/molecule-sec
+      Half-Life =     1.007 Days (at 7E11 mol/cm3)
+      Half-Life =     24.179 Hrs
+   Fraction sorbed to airborne particulates (phi):
+      5.66E-007 (Junge-Pankow, Mackay avg)
+      not available (Koa method)
+    Note: the sorbed fraction may be resistant to atmospheric oxidation
+
+ Soil Adsorption Coefficient (KOCWIN v2.00):
+      Koc    :  2201  L/kg (MCI method)
+      Log Koc:  3.343       (MCI method)
+      Koc    :  43.64  L/kg (Kow method)
+      Log Koc:  1.640       (Kow method)
+
+ Aqueous Base/Acid-Catalyzed Hydrolysis (25 deg C) [HYDROWIN v2.00]:
+    Rate constants can NOT be estimated for this structure!
+
+ Bioaccumulation Estimates (BCFBAF v3.01):
+   Log BCF from regression-based method = 0.914 (BCF = 8.198 L/kg wet-wt)
+   Log Biotransformation Half-life (HL) = -0.5609 days (HL = 0.2748 days)
+   Log BCF Arnot-Gobas method (upper trophic) = 0.905 (BCF = 8.032)
+   Log BAF Arnot-Gobas method (upper trophic) = 0.905 (BAF = 8.032)
+       log Kow used: 1.89 (estimated)
+
+ Volatilization from Water:
+    Henry LC:  0.000366 atm-m3/mole  (calculated from VP/WS)
+    Half-Life from Model River:      3.397  hours
+    Half-Life from Model Lake :      145.8  hours   (6.073 days)
+
+ Removal In Wastewater Treatment:
+    Total removal:              16.13  percent
+    Total biodegradation:        0.08  percent
+    Total sludge adsorption:     1.83  percent
+    Total to Air:               14.22  percent
+      (using 10000 hr Bio P,A,S)
+
+ Level III Fugacity Model: (MCI Method)
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       0.305           4.01         1000       
+   Water     11.3            900          1000       
+   Soil      87              1.8e+003     1000       
+   Sediment  1.41            8.1e+003     0          
+     Persistence Time: 915 hr
+
+ Level III Fugacity Model: (MCI Method with Water percents)
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       0.305           4.01         1000       
+   Water     11.3            900          1000       
+     water     (11.2) 
+     biota     (4.36e-005) 
+     suspended sediment (0.0371) 
+   Soil      87              1.8e+003     1000       
+   Sediment  1.41            8.1e+003     0          
+     Persistence Time: 915 hr
+
+ Level III Fugacity Model: (EQC Default)
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       1.44            4.01         1000       
+   Water     40.7            900          1000       
+     water     (40.7) 
+     biota     (0.000158) 
+     suspended sediment (0.00194) 
+   Soil      57.7            1.8e+003     1000       
+   Sediment  0.139           8.1e+003     0          
+     Persistence Time: 280 hr
+
+
+
+========================
+
+
+SMILES : C=C(C)c3nccc(C)c3N1C(=O)N=C(O[Si](C(C)C)(C(C)C)C(C)C)c2ccc(CL)nc21
+CHEM   : R1S03P
+MOL FOR: C25 H33 CL1 N4 O2 Si1 
+MOL WT : 485.11
+------------------------------ EPI SUMMARY (v4.10) --------------------------
+ Physical Property Inputs:
+    Water Solubility (mg/L):   ------
+    Vapor Pressure (mm Hg) :   ------
+    Henry LC (atm-m3/mole) :   ------
+    Log Kow (octanol-water):   ------
+    Boiling Point (deg C)  :   ------
+    Melting Point (deg C)  :   ------
+
+ Log Octanol-Water Partition Coef (SRC):
+    Log Kow (KOWWIN v1.69 estimate) =  8.44
+
+ Boiling Pt, Melting Pt, Vapor Pressure Estimations (MPBPWIN v1.43):
+    Boiling Pt (deg C):  537.67  (Adapted Stein & Brown method)
+    Melting Pt (deg C):  230.20  (Mean or Weighted MP)
+    VP(mm Hg,25 deg C):  1.88E-011  (Modified Grain method)
+    VP (Pa, 25 deg C) :  2.51E-009  (Modified Grain method)
+    Subcooled liquid VP: 3.02E-009 mm Hg (25 deg C, Mod-Grain method)
+                       : 4.02E-007 Pa (25 deg C, Mod-Grain method)
+
+ Water Solubility Estimate from Log Kow (WSKOW v1.42):
+    Water Solubility at 25 deg C (mg/L):  5.564e-005
+       log Kow used: 8.44 (estimated)
+       no-melting pt equation used
+
+ Water Sol Estimate from Fragments:
+    Wat Sol (v1.01 est) =  0.0084232 mg/L
+
+ ECOSAR Class Program (ECOSAR v1.11):
+    Class(es) found:
+       Alkoxy Silanes
+       Halopyrdines 
+
+ Henrys Law Constant (25 deg C) [HENRYWIN v3.20]:
+   Bond Method :   7.05E-011  atm-m3/mole  (7.14E-006 Pa-m3/mole)
+   Group Method:   Incomplete
+ For Henry LC Comparison Purposes:
+   User-Entered Henry LC:  not entered
+   Henrys LC [via VP/WSol estimate using User-Entered or Estimated values]:
+      HLC:  2.157E-007 atm-m3/mole  (2.185E-002 Pa-m3/mole)
+      VP:   1.88E-011 mm Hg (source: MPBPVP)
+      WS:   5.56E-005 mg/L (source: WSKOWWIN)
+
+ Log Octanol-Air Partition Coefficient (25 deg C) [KOAWIN v1.10]:
+  Log Kow used:  8.44  (KowWin est)
+  Log Kaw used:  -8.540  (HenryWin est)
+      Log Koa (KOAWIN v1.10 estimate):  16.980
+      Log Koa (experimental database):  None
+
+ Probability of Rapid Biodegradation (BIOWIN v4.10):
+   Biowin1 (Linear Model)         :   0.0797
+   Biowin2 (Non-Linear Model)     :   0.0002
+ Expert Survey Biodegradation Results:
+   Biowin3 (Ultimate Survey Model):   1.4174  (recalcitrant)
+   Biowin4 (Primary Survey Model) :   2.8765  (weeks       )
+ MITI Biodegradation Probability:
+   Biowin5 (MITI Linear Model)    :  -0.1848
+   Biowin6 (MITI Non-Linear Model):   0.0007
+ Anaerobic Biodegradation Probability:
+   Biowin7 (Anaerobic Linear Model): -0.2392
+ Ready Biodegradability Prediction:   NO
+
+Hydrocarbon Biodegradation (BioHCwin v1.01):
+    Structure incompatible with current estimation method!
+
+ Sorption to aerosols (25 Dec C)[AEROWIN v1.00]:
+  Vapor pressure (liquid/subcooled):  4.03E-007 Pa (3.02E-009 mm Hg)
+  Log Koa (Koawin est  ): 16.980
+   Kp (particle/gas partition coef. (m3/ug)):
+       Mackay model           :  7.45 
+       Octanol/air (Koa) model:  2.34E+004 
+   Fraction sorbed to airborne particulates (phi):
+       Junge-Pankow model     :  0.996 
+       Mackay model           :  0.998 
+       Octanol/air (Koa) model:  1 
+
+ Atmospheric Oxidation (25 deg C) [AopWin v1.92]:
+   Hydroxyl Radicals Reaction:
+      OVERALL OH Rate Constant =  66.1194 E-12 cm3/molecule-sec
+      Half-Life =     0.162 Days (12-hr day; 1.5E6 OH/cm3)
+      Half-Life =     1.941 Hrs
+   Ozone Reaction:
+      OVERALL Ozone Rate Constant =    13.650000 E-17 cm3/molecule-sec
+      Half-Life =     0.084 Days (at 7E11 mol/cm3)
+      Half-Life =      2.015 Hrs
+   Fraction sorbed to airborne particulates (phi):
+      0.997 (Junge-Pankow, Mackay avg)
+      1 (Koa method)
+    Note: the sorbed fraction may be resistant to atmospheric oxidation
+
+ Soil Adsorption Coefficient (KOCWIN v2.00):
+      Koc    :  9.389E+006  L/kg (MCI method)
+      Log Koc:  6.973       (MCI method)
+      Koc    :  7.999E+005  L/kg (Kow method)
+      Log Koc:  5.903       (Kow method)
+
+ Aqueous Base/Acid-Catalyzed Hydrolysis (25 deg C) [HYDROWIN v2.00]:
+    Rate constants can NOT be estimated for this structure!
+
+ Bioaccumulation Estimates (BCFBAF v3.01):
+   Log BCF from regression-based method = 3.420 (BCF = 2631 L/kg wet-wt)
+   Log Biotransformation Half-life (HL) = -0.3034 days (HL = 0.4972 days)
+   Log BCF Arnot-Gobas method (upper trophic) = 0.648 (BCF = 4.448)
+   Log BAF Arnot-Gobas method (upper trophic) = 0.787 (BAF = 6.127)
+       log Kow used: 8.44 (estimated)
+
+ Volatilization from Water:
+    Henry LC:  7.05E-011 atm-m3/mole  (estimated by Bond SAR Method)
+    Half-Life from Model River: 1.829E+007  hours   (7.621E+005 days)
+    Half-Life from Model Lake : 1.995E+008  hours   (8.314E+006 days)
+
+ Removal In Wastewater Treatment:
+    Total removal:              94.03  percent
+    Total biodegradation:        0.78  percent
+    Total sludge adsorption:    93.25  percent
+    Total to Air:                0.00  percent
+      (using 10000 hr Bio P,A,S)
+
+ Level III Fugacity Model: (MCI Method)
+  ** Note: When the Log Kow is > 7, the model may be underestimating
+  the mass of material in sediment and overestimating the mass of
+  material in the water column (biota). Consider using the results
+  of the default EQC model. **
+
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       0.00516         1.33         1000       
+   Water     1.22            4.32e+003    1000       
+   Soil      47.3            8.64e+003    1000       
+   Sediment  51.5            3.89e+004    0          
+     Persistence Time: 1.01e+004 hr
+
+ Level III Fugacity Model: (MCI Method with Water percents)
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       0.00516         1.33         1000       
+   Water     1.22            4.32e+003    1000       
+     water     (0.0423) 
+     biota     (0.582) 
+     suspended sediment (0.595) 
+   Soil      47.3            8.64e+003    1000       
+   Sediment  51.5            3.89e+004    0          
+     Persistence Time: 1.01e+004 hr
+
+ Level III Fugacity Model: (EQC Default)
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       0.0046          1.33         1000       
+   Water     0.718           4.32e+003    1000       
+     water     (0.0039) 
+     biota     (0.0537) 
+     suspended sediment (0.661) 
+   Soil      42.1            8.64e+003    1000       
+   Sediment  57.1            3.89e+004    0          
+     Persistence Time: 1.13e+004 hr
+
+
+
+========================
+
+
+SMILES : CC(=O)CL
+CHEM   : R1S03R1
+MOL FOR: C2 H3 CL1 O1 
+MOL WT : 78.50
+------------------------------ EPI SUMMARY (v4.10) --------------------------
+ Physical Property Inputs:
+    Water Solubility (mg/L):   ------
+    Vapor Pressure (mm Hg) :   ------
+    Henry LC (atm-m3/mole) :   ------
+    Log Kow (octanol-water):   ------
+    Boiling Point (deg C)  :   ------
+    Melting Point (deg C)  :   ------
+
+ Log Octanol-Water Partition Coef (SRC):
+    Log Kow (KOWWIN v1.69 estimate) =  -0.47
+
+ Boiling Pt, Melting Pt, Vapor Pressure Estimations (MPBPWIN v1.43):
+    Boiling Pt (deg C):  57.68  (Adapted Stein & Brown method)
+    Melting Pt (deg C):  -80.50  (Mean or Weighted MP)
+    VP(mm Hg,25 deg C):  229  (Mean VP of Antoine & Grain methods)
+    VP (Pa, 25 deg C) :  3.06E+004  (Mean VP of Antoine & Grain methods)
+
+ Water Solubility Estimate from Log Kow (WSKOW v1.42):
+    Water Solubility at 25 deg C (mg/L):  3.331e+005
+       log Kow used: -0.47 (estimated)
+       no-melting pt equation used
+
+ Water Sol Estimate from Fragments:
+    Wat Sol (v1.01 est) =  3.9109e+005 mg/L
+
+ ECOSAR Class Program (ECOSAR v1.11):
+    Class(es) found:
+       Acid Halides
+
+ Henrys Law Constant (25 deg C) [HENRYWIN v3.20]:
+   Bond Method :   6.65E-004  atm-m3/mole  (6.74E+001 Pa-m3/mole)
+   Group Method:   Incomplete
+ For Henry LC Comparison Purposes:
+   User-Entered Henry LC:  not entered
+   Henrys LC [via VP/WSol estimate using User-Entered or Estimated values]:
+      HLC:  7.101E-005 atm-m3/mole  (7.195E+000 Pa-m3/mole)
+      VP:   229 mm Hg (source: MPBPVP)
+      WS:   3.33E+005 mg/L (source: WSKOWWIN)
+
+ Log Octanol-Air Partition Coefficient (25 deg C) [KOAWIN v1.10]:
+  Log Kow used:  -0.47  (KowWin est)
+  Log Kaw used:  -1.566  (HenryWin est)
+      Log Koa (KOAWIN v1.10 estimate):  1.096
+      Log Koa (experimental database):  None
+
+ Probability of Rapid Biodegradation (BIOWIN v4.10):
+   Biowin1 (Linear Model)         :   0.7102
+   Biowin2 (Non-Linear Model)     :   0.8692
+ Expert Survey Biodegradation Results:
+   Biowin3 (Ultimate Survey Model):   3.0257  (weeks       )
+   Biowin4 (Primary Survey Model) :   3.7345  (days-weeks  )
+ MITI Biodegradation Probability:
+   Biowin5 (MITI Linear Model)    :   0.4705
+   Biowin6 (MITI Non-Linear Model):   0.6317
+ Anaerobic Biodegradation Probability:
+   Biowin7 (Anaerobic Linear Model):  0.7565
+ Ready Biodegradability Prediction:   NO
+
+Hydrocarbon Biodegradation (BioHCwin v1.01):
+    Structure incompatible with current estimation method!
+
+ Sorption to aerosols (25 Dec C)[AEROWIN v1.00]:
+  Vapor pressure (liquid/subcooled):  3.01E+004 Pa (226 mm Hg)
+  Log Koa (Koawin est  ): 1.096
+   Kp (particle/gas partition coef. (m3/ug)):
+       Mackay model           :  9.96E-011 
+       Octanol/air (Koa) model:  3.06E-012 
+   Fraction sorbed to airborne particulates (phi):
+       Junge-Pankow model     :  3.6E-009 
+       Mackay model           :  7.96E-009 
+       Octanol/air (Koa) model:  2.45E-010 
+
+ Atmospheric Oxidation (25 deg C) [AopWin v1.92]:
+   Hydroxyl Radicals Reaction:
+      OVERALL OH Rate Constant =   0.0091 E-12 cm3/molecule-sec
+      Half-Life =  1173.835 Days (12-hr day; 1.5E6 OH/cm3)
+   Ozone Reaction:
+      No Ozone Reaction Estimation
+   Fraction sorbed to airborne particulates (phi):
+      5.78E-009 (Junge-Pankow, Mackay avg)
+      2.45E-010 (Koa method)
+    Note: the sorbed fraction may be resistant to atmospheric oxidation
+
+ Soil Adsorption Coefficient (KOCWIN v2.00):
+      Koc    :  1  L/kg (MCI method)
+      Log Koc:  0.000       (MCI method)
+      Koc    :  2.728  L/kg (Kow method)
+      Log Koc:  0.436       (Kow method)
+
+ Aqueous Base/Acid-Catalyzed Hydrolysis (25 deg C) [HYDROWIN v2.00]:
+    Rate constants can NOT be estimated for this structure!
+
+ Bioaccumulation Estimates (BCFBAF v3.01):
+   Log BCF from regression-based method = 0.500 (BCF = 3.162 L/kg wet-wt)
+   Log Biotransformation Half-life (HL) = -1.6384 days (HL = 0.023 days)
+   Log BCF Arnot-Gobas method (upper trophic) = -0.041 (BCF = 0.9103)
+   Log BAF Arnot-Gobas method (upper trophic) = -0.041 (BAF = 0.9103)
+       log Kow used: -0.47 (estimated)
+
+ Volatilization from Water:
+    Henry LC:  0.000665 atm-m3/mole  (estimated by Bond SAR Method)
+    Half-Life from Model River:      1.684  hours
+    Half-Life from Model Lake :      92.66  hours   (3.861 days)
+
+ Removal In Wastewater Treatment:
+    Total removal:              23.72  percent
+    Total biodegradation:        0.08  percent
+    Total sludge adsorption:     1.42  percent
+    Total to Air:               22.23  percent
+      (using 10000 hr Bio P,A,S)
+
+ Level III Fugacity Model: (MCI Method)
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       40              2.82e+004    1000       
+   Water     42              360          1000       
+   Soil      17.9            720          1000       
+   Sediment  0.0785          3.24e+003    0          
+     Persistence Time: 185 hr
+
+ Level III Fugacity Model: (MCI Method with Water percents)
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       40              2.82e+004    1000       
+   Water     42              360          1000       
+     water     (42) 
+     biota     (7.11e-007) 
+     suspended sediment (6.29e-005) 
+   Soil      17.9            720          1000       
+   Sediment  0.0785          3.24e+003    0          
+     Persistence Time: 185 hr
+
+ Level III Fugacity Model: (EQC Default)
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       40.5            2.82e+004    1000       
+   Water     42.4            360          1000       
+     water     (42.4) 
+     biota     (7.18e-007) 
+     suspended sediment (8.83e-006) 
+   Soil      17.1            720          1000       
+   Sediment  0.0777          3.24e+003    0          
+     Persistence Time: 183 hr
+
+
+
+========================
+
+
+SMILES : Cc3ccnc(C(C)C)c3N1C(=O)N=C(O[Si](C(C)C)(C(C)C)C(C)C)c2ccc(CL)nc21
+CHEM   : R1S04P
+MOL FOR: C25 H35 CL1 N4 O2 Si1 
+MOL WT : 487.12
+------------------------------ EPI SUMMARY (v4.10) --------------------------
+ Physical Property Inputs:
+    Water Solubility (mg/L):   ------
+    Vapor Pressure (mm Hg) :   ------
+    Henry LC (atm-m3/mole) :   ------
+    Log Kow (octanol-water):   ------
+    Boiling Point (deg C)  :   ------
+    Melting Point (deg C)  :   ------
+
+ Log Octanol-Water Partition Coef (SRC):
+    Log Kow (KOWWIN v1.69 estimate) =  8.44
+
+ Boiling Pt, Melting Pt, Vapor Pressure Estimations (MPBPWIN v1.43):
+    Boiling Pt (deg C):  534.71  (Adapted Stein & Brown method)
+    Melting Pt (deg C):  228.81  (Mean or Weighted MP)
+    VP(mm Hg,25 deg C):  2.32E-011  (Modified Grain method)
+    VP (Pa, 25 deg C) :  3.1E-009  (Modified Grain method)
+    Subcooled liquid VP: 3.59E-009 mm Hg (25 deg C, Mod-Grain method)
+                       : 4.79E-007 Pa (25 deg C, Mod-Grain method)
+
+ Water Solubility Estimate from Log Kow (WSKOW v1.42):
+    Water Solubility at 25 deg C (mg/L):  5.331e-005
+       log Kow used: 8.44 (estimated)
+       no-melting pt equation used
+
+ Water Sol Estimate from Fragments:
+    Wat Sol (v1.01 est) =  0.0083362 mg/L
+
+ ECOSAR Class Program (ECOSAR v1.11):
+    Class(es) found:
+       Alkoxy Silanes
+       Halopyrdines 
+
+ Henrys Law Constant (25 deg C) [HENRYWIN v3.20]:
+   Bond Method :   1.70E-010  atm-m3/mole  (1.73E-005 Pa-m3/mole)
+   Group Method:   Incomplete
+ For Henry LC Comparison Purposes:
+   User-Entered Henry LC:  not entered
+   Henrys LC [via VP/WSol estimate using User-Entered or Estimated values]:
+      HLC:  2.789E-007 atm-m3/mole  (2.826E-002 Pa-m3/mole)
+      VP:   2.32E-011 mm Hg (source: MPBPVP)
+      WS:   5.33E-005 mg/L (source: WSKOWWIN)
+
+ Log Octanol-Air Partition Coefficient (25 deg C) [KOAWIN v1.10]:
+  Log Kow used:  8.44  (KowWin est)
+  Log Kaw used:  -8.158  (HenryWin est)
+      Log Koa (KOAWIN v1.10 estimate):  16.598
+      Log Koa (experimental database):  None
+
+ Probability of Rapid Biodegradation (BIOWIN v4.10):
+   Biowin1 (Linear Model)         :   0.1334
+   Biowin2 (Non-Linear Model)     :   0.0003
+ Expert Survey Biodegradation Results:
+   Biowin3 (Ultimate Survey Model):   1.3381  (recalcitrant)
+   Biowin4 (Primary Survey Model) :   2.8051  (weeks       )
+ MITI Biodegradation Probability:
+   Biowin5 (MITI Linear Model)    :  -0.2657
+   Biowin6 (MITI Non-Linear Model):   0.0006
+ Anaerobic Biodegradation Probability:
+   Biowin7 (Anaerobic Linear Model): -0.2530
+ Ready Biodegradability Prediction:   NO
+
+Hydrocarbon Biodegradation (BioHCwin v1.01):
+    Structure incompatible with current estimation method!
+
+ Sorption to aerosols (25 Dec C)[AEROWIN v1.00]:
+  Vapor pressure (liquid/subcooled):  4.79E-007 Pa (3.59E-009 mm Hg)
+  Log Koa (Koawin est  ): 16.598
+   Kp (particle/gas partition coef. (m3/ug)):
+       Mackay model           :  6.27 
+       Octanol/air (Koa) model:  9.73E+003 
+   Fraction sorbed to airborne particulates (phi):
+       Junge-Pankow model     :  0.996 
+       Mackay model           :  0.998 
+       Octanol/air (Koa) model:  1 
+
+ Atmospheric Oxidation (25 deg C) [AopWin v1.92]:
+   Hydroxyl Radicals Reaction:
+      OVERALL OH Rate Constant =  17.9490 E-12 cm3/molecule-sec
+      Half-Life =     0.596 Days (12-hr day; 1.5E6 OH/cm3)
+      Half-Life =     7.151 Hrs
+   Ozone Reaction:
+      No Ozone Reaction Estimation
+   Fraction sorbed to airborne particulates (phi):
+      0.997 (Junge-Pankow, Mackay avg)
+      1 (Koa method)
+    Note: the sorbed fraction may be resistant to atmospheric oxidation
+
+ Soil Adsorption Coefficient (KOCWIN v2.00):
+      Koc    :  9.389E+006  L/kg (MCI method)
+      Log Koc:  6.973       (MCI method)
+      Koc    :  7.999E+005  L/kg (Kow method)
+      Log Koc:  5.903       (Kow method)
+
+ Aqueous Base/Acid-Catalyzed Hydrolysis (25 deg C) [HYDROWIN v2.00]:
+    Rate constants can NOT be estimated for this structure!
+
+ Bioaccumulation Estimates (BCFBAF v3.01):
+   Log BCF from regression-based method = 3.417 (BCF = 2611 L/kg wet-wt)
+   Log Biotransformation Half-life (HL) = -0.5440 days (HL = 0.2858 days)
+   Log BCF Arnot-Gobas method (upper trophic) = 0.463 (BCF = 2.907)
+   Log BAF Arnot-Gobas method (upper trophic) = 0.508 (BAF = 3.224)
+       log Kow used: 8.44 (estimated)
+
+ Volatilization from Water:
+    Henry LC:  1.7E-010 atm-m3/mole  (estimated by Bond SAR Method)
+    Half-Life from Model River: 7.601E+006  hours   (3.167E+005 days)
+    Half-Life from Model Lake : 8.292E+007  hours   (3.455E+006 days)
+
+ Removal In Wastewater Treatment:
+    Total removal:              94.03  percent
+    Total biodegradation:        0.78  percent
+    Total sludge adsorption:    93.25  percent
+    Total to Air:                0.00  percent
+      (using 10000 hr Bio P,A,S)
+
+ Level III Fugacity Model: (MCI Method)
+  ** Note: When the Log Kow is > 7, the model may be underestimating
+  the mass of material in sediment and overestimating the mass of
+  material in the water column (biota). Consider using the results
+  of the default EQC model. **
+
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       0.0225          14.3         1000       
+   Water     1.09            4.32e+003    1000       
+   Soil      52.8            8.64e+003    1000       
+   Sediment  46.1            3.89e+004    0          
+     Persistence Time: 1.17e+004 hr
+
+ Level III Fugacity Model: (MCI Method with Water percents)
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       0.0225          14.3         1000       
+   Water     1.09            4.32e+003    1000       
+     water     (0.0379) 
+     biota     (0.522) 
+     suspended sediment (0.533) 
+   Soil      52.8            8.64e+003    1000       
+   Sediment  46.1            3.89e+004    0          
+     Persistence Time: 1.17e+004 hr
+
+ Level III Fugacity Model: (EQC Default)
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       0.0203          14.3         1000       
+   Water     0.651           4.32e+003    1000       
+     water     (0.00354) 
+     biota     (0.0487) 
+     suspended sediment (0.599) 
+   Soil      47.5            8.64e+003    1000       
+   Sediment  51.8            3.89e+004    0          
+     Persistence Time: 1.3e+004 hr
+
+
+
+========================
+
+
+SMILES : Cc3ccnc(C(C)C)c3N1C(=O)N=C(O[Si](C(C)C)(C(C)C)C(C)C)c2cc(F)c(CL)nc21
+CHEM   : R1S05P
+MOL FOR: C25 H34 CL1 F1 N4 O2 Si1 
+MOL WT : 505.11
+------------------------------ EPI SUMMARY (v4.10) --------------------------
+ Physical Property Inputs:
+    Water Solubility (mg/L):   ------
+    Vapor Pressure (mm Hg) :   ------
+    Henry LC (atm-m3/mole) :   ------
+    Log Kow (octanol-water):   ------
+    Boiling Point (deg C)  :   ------
+    Melting Point (deg C)  :   ------
+
+ Log Octanol-Water Partition Coef (SRC):
+    Log Kow (KOWWIN v1.69 estimate) =  8.64
+
+ Boiling Pt, Melting Pt, Vapor Pressure Estimations (MPBPWIN v1.43):
+    Boiling Pt (deg C):  532.04  (Adapted Stein & Brown method)
+    Melting Pt (deg C):  227.56  (Mean or Weighted MP)
+    VP(mm Hg,25 deg C):  2.82E-011  (Modified Grain method)
+    VP (Pa, 25 deg C) :  3.76E-009  (Modified Grain method)
+    Subcooled liquid VP: 4.21E-009 mm Hg (25 deg C, Mod-Grain method)
+                       : 5.61E-007 Pa (25 deg C, Mod-Grain method)
+
+ Water Solubility Estimate from Log Kow (WSKOW v1.42):
+    Water Solubility at 25 deg C (mg/L):  2.757e-005
+       log Kow used: 8.64 (estimated)
+       no-melting pt equation used
+
+ Water Sol Estimate from Fragments:
+    Wat Sol (v1.01 est) =  0.0075073 mg/L
+
+ ECOSAR Class Program (ECOSAR v1.11):
+    Class(es) found:
+       Alkoxy Silanes
+       Halopyrdines 
+
+ Henrys Law Constant (25 deg C) [HENRYWIN v3.20]:
+   Bond Method :   1.99E-010  atm-m3/mole  (2.02E-005 Pa-m3/mole)
+   Group Method:   Incomplete
+ For Henry LC Comparison Purposes:
+   User-Entered Henry LC:  not entered
+   Henrys LC [via VP/WSol estimate using User-Entered or Estimated values]:
+      HLC:  6.798E-007 atm-m3/mole  (6.888E-002 Pa-m3/mole)
+      VP:   2.82E-011 mm Hg (source: MPBPVP)
+      WS:   2.76E-005 mg/L (source: WSKOWWIN)
+
+ Log Octanol-Air Partition Coefficient (25 deg C) [KOAWIN v1.10]:
+  Log Kow used:  8.64  (KowWin est)
+  Log Kaw used:  -8.090  (HenryWin est)
+      Log Koa (KOAWIN v1.10 estimate):  16.730
+      Log Koa (experimental database):  None
+
+ Probability of Rapid Biodegradation (BIOWIN v4.10):
+   Biowin1 (Linear Model)         :  -0.6851
+   Biowin2 (Non-Linear Model)     :   0.0000
+ Expert Survey Biodegradation Results:
+   Biowin3 (Ultimate Survey Model):   0.8914  (recalcitrant)
+   Biowin4 (Primary Survey Model) :   2.7926  (weeks       )
+ MITI Biodegradation Probability:
+   Biowin5 (MITI Linear Model)    :  -0.2398
+   Biowin6 (MITI Non-Linear Model):   0.0000
+ Anaerobic Biodegradation Probability:
+   Biowin7 (Anaerobic Linear Model): -0.1576
+ Ready Biodegradability Prediction:   NO
+
+Hydrocarbon Biodegradation (BioHCwin v1.01):
+    Structure incompatible with current estimation method!
+
+ Sorption to aerosols (25 Dec C)[AEROWIN v1.00]:
+  Vapor pressure (liquid/subcooled):  5.61E-007 Pa (4.21E-009 mm Hg)
+  Log Koa (Koawin est  ): 16.730
+   Kp (particle/gas partition coef. (m3/ug)):
+       Mackay model           :  5.34 
+       Octanol/air (Koa) model:  1.32E+004 
+   Fraction sorbed to airborne particulates (phi):
+       Junge-Pankow model     :  0.995 
+       Mackay model           :  0.998 
+       Octanol/air (Koa) model:  1 
+
+ Atmospheric Oxidation (25 deg C) [AopWin v1.92]:
+   Hydroxyl Radicals Reaction:
+      OVERALL OH Rate Constant =  15.3192 E-12 cm3/molecule-sec
+      Half-Life =     0.698 Days (12-hr day; 1.5E6 OH/cm3)
+      Half-Life =     8.378 Hrs
+   Ozone Reaction:
+      No Ozone Reaction Estimation
+   Fraction sorbed to airborne particulates (phi):
+      0.996 (Junge-Pankow, Mackay avg)
+      1 (Koa method)
+    Note: the sorbed fraction may be resistant to atmospheric oxidation
+
+ Soil Adsorption Coefficient (KOCWIN v2.00):
+      Koc    :  1.537E+007  L/kg (MCI method)
+      Log Koc:  7.187       (MCI method)
+      Koc    :  1.032E+006  L/kg (Kow method)
+      Log Koc:  6.014       (Kow method)
+
+ Aqueous Base/Acid-Catalyzed Hydrolysis (25 deg C) [HYDROWIN v2.00]:
+    Rate constants can NOT be estimated for this structure!
+
+ Bioaccumulation Estimates (BCFBAF v3.01):
+   Log BCF from regression-based method = 3.319 (BCF = 2083 L/kg wet-wt)
+   Log Biotransformation Half-life (HL) = -0.5191 days (HL = 0.3026 days)
+   Log BCF Arnot-Gobas method (upper trophic) = 0.351 (BCF = 2.246)
+   Log BAF Arnot-Gobas method (upper trophic) = 0.397 (BAF = 2.497)
+       log Kow used: 8.64 (estimated)
+
+ Volatilization from Water:
+    Henry LC:  1.99E-010 atm-m3/mole  (estimated by Bond SAR Method)
+    Half-Life from Model River: 6.612E+006  hours   (2.755E+005 days)
+    Half-Life from Model Lake : 7.213E+007  hours   (3.006E+006 days)
+
+ Removal In Wastewater Treatment:
+    Total removal:              94.03  percent
+    Total biodegradation:        0.78  percent
+    Total sludge adsorption:    93.25  percent
+    Total to Air:                0.00  percent
+      (using 10000 hr Bio P,A,S)
+
+ Level III Fugacity Model: (MCI Method)
+  ** Note: When the Log Kow is > 7, the model may be underestimating
+  the mass of material in sediment and overestimating the mass of
+  material in the water column (biota). Consider using the results
+  of the default EQC model. **
+
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       0.0234          16.8         1000       
+   Water     1.06            4.32e+003    1000       
+   Soil      52.9            8.64e+003    1000       
+   Sediment  46              3.89e+004    0          
+     Persistence Time: 1.19e+004 hr
+
+ Level III Fugacity Model: (MCI Method with Water percents)
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       0.0234          16.8         1000       
+   Water     1.06            4.32e+003    1000       
+     water     (0.0231) 
+     biota     (0.504) 
+     suspended sediment (0.532) 
+   Soil      52.9            8.64e+003    1000       
+   Sediment  46              3.89e+004    0          
+     Persistence Time: 1.19e+004 hr
+
+ Level III Fugacity Model: (EQC Default)
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       0.0212          16.8         1000       
+   Water     0.645           4.32e+003    1000       
+     water     (0.00221) 
+     biota     (0.0483) 
+     suspended sediment (0.594) 
+   Soil      47.9            8.64e+003    1000       
+   Sediment  51.4            3.89e+004    0          
+     Persistence Time: 1.31e+004 hr
+
+
+
+========================
+
+
+SMILES : FN12(H)CCN(H)(CCL)(CC1)CC2
+CHEM   : R1S05R1
+MOL FOR: C7 H16 CL1 F1 N2 
+MOL WT : 182.67
+------------------------------ EPI SUMMARY (v4.10) --------------------------
+ Physical Property Inputs:
+    Water Solubility (mg/L):   ------
+    Vapor Pressure (mm Hg) :   ------
+    Henry LC (atm-m3/mole) :   ------
+    Log Kow (octanol-water):   ------
+    Boiling Point (deg C)  :   ------
+    Melting Point (deg C)  :   ------
+
+ Log Octanol-Water Partition Coef (SRC):
+    Log Kow (KOWWIN v1.69 estimate) =  -0.62
+
+ Boiling Pt, Melting Pt, Vapor Pressure Estimations (MPBPWIN v1.43):
+    Boiling Pt (deg C):  547.95  (Adapted Stein & Brown method)
+    Melting Pt (deg C):  235.00  (Mean or Weighted MP)
+    VP(mm Hg,25 deg C):  8.96E-012  (Modified Grain method)
+    VP (Pa, 25 deg C) :  1.19E-009  (Modified Grain method)
+    Subcooled liquid VP: 1.64E-009 mm Hg (25 deg C, Mod-Grain method)
+                       : 2.19E-007 Pa (25 deg C, Mod-Grain method)
+
+ Water Solubility Estimate from Log Kow (WSKOW v1.42):
+    Water Solubility at 25 deg C (mg/L):  1.819e+005
+       log Kow used: -0.62 (estimated)
+       no-melting pt equation used
+
+ Water Sol Estimate from Fragments:
+    Wat Sol (v1.01 est) =  503.1 mg/L
+
+ ECOSAR Class Program (ECOSAR v1.11):
+    Class(es) found:
+       Neutral Organics
+
+ Henrys Law Constant (25 deg C) [HENRYWIN v3.20]:
+   Bond Method :   1.33E-018  atm-m3/mole  (1.35E-013 Pa-m3/mole)
+   Group Method:   Incomplete
+ For Henry LC Comparison Purposes:
+   User-Entered Henry LC:  not entered
+   Henrys LC [via VP/WSol estimate using User-Entered or Estimated values]:
+      HLC:  1.184E-017 atm-m3/mole  (1.200E-012 Pa-m3/mole)
+      VP:   8.96E-012 mm Hg (source: MPBPVP)
+      WS:   1.82E+005 mg/L (source: WSKOWWIN)
+
+ Log Octanol-Air Partition Coefficient (25 deg C) [KOAWIN v1.10]:
+  Log Kow used:  -0.62  (KowWin est)
+  Log Kaw used:  -16.265  (HenryWin est)
+      Log Koa (KOAWIN v1.10 estimate):  15.645
+      Log Koa (experimental database):  None
+
+ Probability of Rapid Biodegradation (BIOWIN v4.10):
+   Biowin1 (Linear Model)         :   0.5492
+   Biowin2 (Non-Linear Model)     :   0.1919
+ Expert Survey Biodegradation Results:
+   Biowin3 (Ultimate Survey Model):   2.6223  (weeks-months)
+   Biowin4 (Primary Survey Model) :   3.4836  (days-weeks  )
+ MITI Biodegradation Probability:
+   Biowin5 (MITI Linear Model)    :   0.3933
+   Biowin6 (MITI Non-Linear Model):   0.0012
+ Anaerobic Biodegradation Probability:
+   Biowin7 (Anaerobic Linear Model): -0.3104
+ Ready Biodegradability Prediction:   NO
+
+Hydrocarbon Biodegradation (BioHCwin v1.01):
+    Structure incompatible with current estimation method!
+
+ Sorption to aerosols (25 Dec C)[AEROWIN v1.00]:
+  Vapor pressure (liquid/subcooled):  2.19E-007 Pa (1.64E-009 mm Hg)
+  Log Koa (Koawin est  ): 15.645
+   Kp (particle/gas partition coef. (m3/ug)):
+       Mackay model           :  13.7 
+       Octanol/air (Koa) model:  1.08E+003 
+   Fraction sorbed to airborne particulates (phi):
+       Junge-Pankow model     :  0.998 
+       Mackay model           :  0.999 
+       Octanol/air (Koa) model:  1 
+
+ Atmospheric Oxidation (25 deg C) [AopWin v1.92]:
+   Hydroxyl Radicals Reaction:
+      OVERALL OH Rate Constant =  67.4049 E-12 cm3/molecule-sec
+      Half-Life =     0.159 Days (12-hr day; 1.5E6 OH/cm3)
+      Half-Life =     1.904 Hrs
+   Ozone Reaction:
+      No Ozone Reaction Estimation
+   Fraction sorbed to airborne particulates (phi):
+      0.999 (Junge-Pankow, Mackay avg)
+      1 (Koa method)
+    Note: the sorbed fraction may be resistant to atmospheric oxidation
+
+ Soil Adsorption Coefficient (KOCWIN v2.00):
+      Koc    :  64.87  L/kg (MCI method)
+      Log Koc:  1.812       (MCI method)
+      Koc    :  2.689  L/kg (Kow method)
+      Log Koc:  0.430       (Kow method)
+
+ Aqueous Base/Acid-Catalyzed Hydrolysis (25 deg C) [HYDROWIN v2.00]:
+    Rate constants can NOT be estimated for this structure!
+
+ Bioaccumulation Estimates (BCFBAF v3.01):
+   Log BCF from regression-based method = 0.500 (BCF = 3.162 L/kg wet-wt)
+   Log Biotransformation Half-life (HL) = -0.3110 days (HL = 0.4887 days)
+   Log BCF Arnot-Gobas method (upper trophic) = -0.038 (BCF = 0.9172)
+   Log BAF Arnot-Gobas method (upper trophic) = -0.038 (BAF = 0.9172)
+       log Kow used: -0.62 (estimated)
+
+ Volatilization from Water:
+    Henry LC:  1.33E-018 atm-m3/mole  (estimated by Bond SAR Method)
+    Half-Life from Model River:  5.95E+014  hours   (2.479E+013 days)
+    Half-Life from Model Lake : 6.491E+015  hours   (2.704E+014 days)
+
+ Removal In Wastewater Treatment:
+    Total removal:               1.85  percent
+    Total biodegradation:        0.09  percent
+    Total sludge adsorption:     1.76  percent
+    Total to Air:                0.00  percent
+      (using 10000 hr Bio P,A,S)
+
+ Level III Fugacity Model: (MCI Method)
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       1.01e-008       3.81         1000       
+   Water     19.7            900          1000       
+   Soil      80.2            1.8e+003     1000       
+   Sediment  0.0988          8.1e+003     0          
+     Persistence Time: 1.52e+003 hr
+
+ Level III Fugacity Model: (MCI Method with Water percents)
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       1.01e-008       3.81         1000       
+   Water     19.7            900          1000       
+     water     (19.7) 
+     biota     (2.37e-007) 
+     suspended sediment (0.00192) 
+   Soil      80.2            1.8e+003     1000       
+   Sediment  0.0988          8.1e+003     0          
+     Persistence Time: 1.52e+003 hr
+
+ Level III Fugacity Model: (EQC Default)
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       1.57e-008       3.81         1000       
+   Water     46.3            900          1000       
+     water     (46.3) 
+     biota     (5.55e-007) 
+     suspended sediment (6.83e-006) 
+   Soil      53.6            1.8e+003     1000       
+   Sediment  0.089           8.1e+003     0          
+     Persistence Time: 975 hr
+
+
+
+========================
+
+
+SMILES : Cc3ccnc(C(C)C)c3N1C(=O)N=C(O)c2cc(F)c(CL)nc21
+CHEM   : R1S06P
+MOL FOR: C16 H14 CL1 F1 N4 O2 
+MOL WT : 348.77
+------------------------------ EPI SUMMARY (v4.10) --------------------------
+ Physical Property Inputs:
+    Water Solubility (mg/L):   ------
+    Vapor Pressure (mm Hg) :   ------
+    Henry LC (atm-m3/mole) :   ------
+    Log Kow (octanol-water):   ------
+    Boiling Point (deg C)  :   ------
+    Melting Point (deg C)  :   ------
+
+ Log Octanol-Water Partition Coef (SRC):
+    Log Kow (KOWWIN v1.69 estimate) =  3.44
+
+ Boiling Pt, Melting Pt, Vapor Pressure Estimations (MPBPWIN v1.43):
+    Boiling Pt (deg C):  488.79  (Adapted Stein & Brown method)
+    Melting Pt (deg C):  207.36  (Mean or Weighted MP)
+    VP(mm Hg,25 deg C):  4.79E-012  (Modified Grain method)
+    VP (Pa, 25 deg C) :  6.38E-010  (Modified Grain method)
+    Subcooled liquid VP: 4.1E-010 mm Hg (25 deg C, Mod-Grain method)
+                       : 5.47E-008 Pa (25 deg C, Mod-Grain method)
+
+ Water Solubility Estimate from Log Kow (WSKOW v1.42):
+    Water Solubility at 25 deg C (mg/L):  7.221
+       log Kow used: 3.44 (estimated)
+       no-melting pt equation used
+
+ Water Sol Estimate from Fragments:
+    Wat Sol (v1.01 est) =  86.26 mg/L
+
+ ECOSAR Class Program (ECOSAR v1.11):
+    Class(es) found:
+       Halopyrdines 
+
+ Henrys Law Constant (25 deg C) [HENRYWIN v3.20]:
+   Bond Method :   1.78E-015  atm-m3/mole  (1.81E-010 Pa-m3/mole)
+   Group Method:   Incomplete
+ For Henry LC Comparison Purposes:
+   User-Entered Henry LC:  not entered
+   Henrys LC [via VP/WSol estimate using User-Entered or Estimated values]:
+      HLC:  3.044E-013 atm-m3/mole  (3.084E-008 Pa-m3/mole)
+      VP:   4.79E-012 mm Hg (source: MPBPVP)
+      WS:   7.22 mg/L (source: WSKOWWIN)
+
+ Log Octanol-Air Partition Coefficient (25 deg C) [KOAWIN v1.10]:
+  Log Kow used:  3.44  (KowWin est)
+  Log Kaw used:  -13.138  (HenryWin est)
+      Log Koa (KOAWIN v1.10 estimate):  16.578
+      Log Koa (experimental database):  None
+
+ Probability of Rapid Biodegradation (BIOWIN v4.10):
+   Biowin1 (Linear Model)         :  -0.6107
+   Biowin2 (Non-Linear Model)     :   0.0000
+ Expert Survey Biodegradation Results:
+   Biowin3 (Ultimate Survey Model):   1.2369  (recalcitrant)
+   Biowin4 (Primary Survey Model) :   3.0181  (weeks       )
+ MITI Biodegradation Probability:
+   Biowin5 (MITI Linear Model)    :  -0.0382
+   Biowin6 (MITI Non-Linear Model):   0.0000
+ Anaerobic Biodegradation Probability:
+   Biowin7 (Anaerobic Linear Model):  0.8174
+ Ready Biodegradability Prediction:   NO
+
+Hydrocarbon Biodegradation (BioHCwin v1.01):
+    Structure incompatible with current estimation method!
+
+ Sorption to aerosols (25 Dec C)[AEROWIN v1.00]:
+  Vapor pressure (liquid/subcooled):  5.47E-008 Pa (4.1E-010 mm Hg)
+  Log Koa (Koawin est  ): 16.578
+   Kp (particle/gas partition coef. (m3/ug)):
+       Mackay model           :  54.9 
+       Octanol/air (Koa) model:  9.29E+003 
+   Fraction sorbed to airborne particulates (phi):
+       Junge-Pankow model     :  0.999 
+       Mackay model           :  1 
+       Octanol/air (Koa) model:  1 
+
+ Atmospheric Oxidation (25 deg C) [AopWin v1.92]:
+   Hydroxyl Radicals Reaction:
+      OVERALL OH Rate Constant =   7.7625 E-12 cm3/molecule-sec
+      Half-Life =     1.378 Days (12-hr day; 1.5E6 OH/cm3)
+      Half-Life =    16.535 Hrs
+   Ozone Reaction:
+      No Ozone Reaction Estimation
+   Fraction sorbed to airborne particulates (phi):
+      1 (Junge-Pankow, Mackay avg)
+      1 (Koa method)
+    Note: the sorbed fraction may be resistant to atmospheric oxidation
+
+ Soil Adsorption Coefficient (KOCWIN v2.00):
+      Koc    :  3276  L/kg (MCI method)
+      Log Koc:  3.515       (MCI method)
+      Koc    :  532.1  L/kg (Kow method)
+      Log Koc:  2.726       (Kow method)
+
+ Aqueous Base/Acid-Catalyzed Hydrolysis (25 deg C) [HYDROWIN v2.00]:
+    Rate constants can NOT be estimated for this structure!
+
+ Bioaccumulation Estimates (BCFBAF v3.01):
+   Log BCF from regression-based method = 1.939 (BCF = 86.93 L/kg wet-wt)
+   Log Biotransformation Half-life (HL) = -2.6133 days (HL = 0.002436 days)
+   Log BCF Arnot-Gobas method (upper trophic) = 0.813 (BCF = 6.508)
+   Log BAF Arnot-Gobas method (upper trophic) = 0.813 (BAF = 6.508)
+       log Kow used: 3.44 (estimated)
+
+ Volatilization from Water:
+    Henry LC:  1.78E-015 atm-m3/mole  (estimated by Bond SAR Method)
+    Half-Life from Model River: 6.143E+011  hours   (2.559E+010 days)
+    Half-Life from Model Lake : 6.701E+012  hours   (2.792E+011 days)
+
+ Removal In Wastewater Treatment:
+    Total removal:              11.74  percent
+    Total biodegradation:        0.17  percent
+    Total sludge adsorption:    11.56  percent
+    Total to Air:                0.00  percent
+      (using 10000 hr Bio P,A,S)
+
+ Level III Fugacity Model: (MCI Method)
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       8.93e-006       33.1         1000       
+   Water     4.16            4.32e+003    1000       
+   Soil      94.5            8.64e+003    1000       
+   Sediment  1.37            3.89e+004    0          
+     Persistence Time: 8.03e+003 hr
+
+ Level III Fugacity Model: (MCI Method with Water percents)
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       8.93e-006       33.1         1000       
+   Water     4.16            4.32e+003    1000       
+     water     (4.13) 
+     biota     (0.000569) 
+     suspended sediment (0.0203) 
+   Soil      94.5            8.64e+003    1000       
+   Sediment  1.37            3.89e+004    0          
+     Persistence Time: 8.03e+003 hr
+
+ Level III Fugacity Model: (EQC Default)
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       9.58e-006       33.1         1000       
+   Water     4.96            4.32e+003    1000       
+     water     (4.95) 
+     biota     (0.000681) 
+     suspended sediment (0.00838) 
+   Soil      94.6            8.64e+003    1000       
+   Sediment  0.456           3.89e+004    0          
+     Persistence Time: 7.49e+003 hr
+
+
+
+========================
+
+
+SMILES : Cc3ccnc(C(C)C)c3N1C(=O)N=C(CL)c2cc(F)c(CL)nc21
+CHEM   : R1S07P
+MOL FOR: C16 H13 CL2 F1 N4 O1 
+MOL WT : 367.21
+------------------------------ EPI SUMMARY (v4.10) --------------------------
+ Physical Property Inputs:
+    Water Solubility (mg/L):   ------
+    Vapor Pressure (mm Hg) :   ------
+    Henry LC (atm-m3/mole) :   ------
+    Log Kow (octanol-water):   ------
+    Boiling Point (deg C)  :   ------
+    Melting Point (deg C)  :   ------
+
+ Log Octanol-Water Partition Coef (SRC):
+    Log Kow (KOWWIN v1.69 estimate) =  5.16
+
+ Boiling Pt, Melting Pt, Vapor Pressure Estimations (MPBPWIN v1.43):
+    Boiling Pt (deg C):  454.20  (Adapted Stein & Brown method)
+    Melting Pt (deg C):  191.21  (Mean or Weighted MP)
+    VP(mm Hg,25 deg C):  6.98E-009  (Modified Grain method)
+    VP (Pa, 25 deg C) :  9.31E-007  (Modified Grain method)
+    Subcooled liquid VP: 3.86E-007 mm Hg (25 deg C, Mod-Grain method)
+                       : 5.15E-005 Pa (25 deg C, Mod-Grain method)
+
+ Water Solubility Estimate from Log Kow (WSKOW v1.42):
+    Water Solubility at 25 deg C (mg/L):  0.19
+       log Kow used: 5.16 (estimated)
+       no-melting pt equation used
+
+ Water Sol Estimate from Fragments:
+    Wat Sol (v1.01 est) =  0.48799 mg/L
+
+ ECOSAR Class Program (ECOSAR v1.11):
+    Class(es) found:
+       Halopyrdines 
+
+ Henrys Law Constant (25 deg C) [HENRYWIN v3.20]:
+   Bond Method :   1.72E-011  atm-m3/mole  (1.74E-006 Pa-m3/mole)
+   Group Method:   Incomplete
+ For Henry LC Comparison Purposes:
+   User-Entered Henry LC:  not entered
+   Henrys LC [via VP/WSol estimate using User-Entered or Estimated values]:
+      HLC:  1.775E-008 atm-m3/mole  (1.799E-003 Pa-m3/mole)
+      VP:   6.98E-009 mm Hg (source: MPBPVP)
+      WS:   0.19 mg/L (source: WSKOWWIN)
+
+ Log Octanol-Air Partition Coefficient (25 deg C) [KOAWIN v1.10]:
+  Log Kow used:  5.16  (KowWin est)
+  Log Kaw used:  -9.153  (HenryWin est)
+      Log Koa (KOAWIN v1.10 estimate):  14.313
+      Log Koa (experimental database):  None
+
+ Probability of Rapid Biodegradation (BIOWIN v4.10):
+   Biowin1 (Linear Model)         :  -0.7309
+   Biowin2 (Non-Linear Model)     :   0.0000
+ Expert Survey Biodegradation Results:
+   Biowin3 (Ultimate Survey Model):   1.0229  (recalcitrant)
+   Biowin4 (Primary Survey Model) :   2.8909  (weeks       )
+ MITI Biodegradation Probability:
+   Biowin5 (MITI Linear Model)    :  -0.0499
+   Biowin6 (MITI Non-Linear Model):   0.0000
+ Anaerobic Biodegradation Probability:
+   Biowin7 (Anaerobic Linear Model):  0.8027
+ Ready Biodegradability Prediction:   NO
+
+Hydrocarbon Biodegradation (BioHCwin v1.01):
+    Structure incompatible with current estimation method!
+
+ Sorption to aerosols (25 Dec C)[AEROWIN v1.00]:
+  Vapor pressure (liquid/subcooled):  5.15E-005 Pa (3.86E-007 mm Hg)
+  Log Koa (Koawin est  ): 14.313
+   Kp (particle/gas partition coef. (m3/ug)):
+       Mackay model           :  0.0583 
+       Octanol/air (Koa) model:  50.5 
+   Fraction sorbed to airborne particulates (phi):
+       Junge-Pankow model     :  0.678 
+       Mackay model           :  0.823 
+       Octanol/air (Koa) model:  1 
+
+ Atmospheric Oxidation (25 deg C) [AopWin v1.92]:
+   Hydroxyl Radicals Reaction:
+      OVERALL OH Rate Constant =   7.6225 E-12 cm3/molecule-sec
+      Half-Life =     1.403 Days (12-hr day; 1.5E6 OH/cm3)
+      Half-Life =    16.838 Hrs
+   Ozone Reaction:
+      No Ozone Reaction Estimation
+   Fraction sorbed to airborne particulates (phi):
+      0.751 (Junge-Pankow, Mackay avg)
+      1 (Koa method)
+    Note: the sorbed fraction may be resistant to atmospheric oxidation
+
+ Soil Adsorption Coefficient (KOCWIN v2.00):
+      Koc    :  6.812E+004  L/kg (MCI method)
+      Log Koc:  4.833       (MCI method)
+      Koc    :  1.227E+004  L/kg (Kow method)
+      Log Koc:  4.089       (Kow method)
+
+ Aqueous Base/Acid-Catalyzed Hydrolysis (25 deg C) [HYDROWIN v2.00]:
+    Rate constants can NOT be estimated for this structure!
+
+ Bioaccumulation Estimates (BCFBAF v3.01):
+   Log BCF from regression-based method = 3.073 (BCF = 1184 L/kg wet-wt)
+   Log Biotransformation Half-life (HL) = -1.7715 days (HL = 0.01692 days)
+   Log BCF Arnot-Gobas method (upper trophic) = 1.093 (BCF = 12.38)
+   Log BAF Arnot-Gobas method (upper trophic) = 1.093 (BAF = 12.38)
+       log Kow used: 5.16 (estimated)
+
+ Volatilization from Water:
+    Henry LC:  1.72E-011 atm-m3/mole  (estimated by Bond SAR Method)
+    Half-Life from Model River: 6.523E+007  hours   (2.718E+006 days)
+    Half-Life from Model Lake : 7.116E+008  hours   (2.965E+007 days)
+
+ Removal In Wastewater Treatment:
+    Total removal:              82.17  percent
+    Total biodegradation:        0.71  percent
+    Total sludge adsorption:    81.46  percent
+    Total to Air:                0.00  percent
+      (using 10000 hr Bio P,A,S)
+
+ Level III Fugacity Model: (MCI Method)
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       9.11e-005       33.7         1000       
+   Water     2.5             4.32e+003    1000       
+   Soil      77.9            8.64e+003    1000       
+   Sediment  19.6            3.89e+004    0          
+     Persistence Time: 1.01e+004 hr
+
+ Level III Fugacity Model: (MCI Method with Water percents)
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       9.11e-005       33.7         1000       
+   Water     2.5             4.32e+003    1000       
+     water     (2.26) 
+     biota     (0.0163) 
+     suspended sediment (0.231) 
+   Soil      77.9            8.64e+003    1000       
+   Sediment  19.6            3.89e+004    0          
+     Persistence Time: 1.01e+004 hr
+
+ Level III Fugacity Model: (EQC Default)
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       9.29e-005       33.7         1000       
+   Water     2.62            4.32e+003    1000       
+     water     (2.39) 
+     biota     (0.0173) 
+     suspended sediment (0.212) 
+   Soil      79.4            8.64e+003    1000       
+   Sediment  18              3.89e+004    0          
+     Persistence Time: 9.91e+003 hr
+
+
+
+========================
+
+
+SMILES : O=P(CL)(CL)CL
+CHEM   : R1S07R1
+MOL FOR: CL3 O1 P1 
+MOL WT : 153.33
+------------------------------ EPI SUMMARY (v4.10) --------------------------
+ Physical Property Inputs:
+    Water Solubility (mg/L):   ------
+    Vapor Pressure (mm Hg) :   ------
+    Henry LC (atm-m3/mole) :   ------
+    Log Kow (octanol-water):   ------
+    Boiling Point (deg C)  :   ------
+    Melting Point (deg C)  :   ------
+
+ Log Octanol-Water Partition Coef (SRC):
+    *** WARNING: Inorganic Compound (Outside Estimation Domain)
+    Log Kow (KOWWIN v1.69 estimate) =  0.09
+
+ Boiling Pt, Melting Pt, Vapor Pressure Estimations (MPBPWIN v1.43):
+   *** WARNING: Inorganic Compound (Outside Estimate Domain) ***
+   *** WARNING: Estimations NOT VALID ***
+    Boiling Pt (deg C):  480.00  (Adapted Stein & Brown method)
+    Melting Pt (deg C):  90.27  (Mean or Weighted MP)
+    VP(mm Hg,25 deg C):  2.06E-008  (Modified Grain method)
+    VP (Pa, 25 deg C) :  2.74E-006  (Modified Grain method)
+    Subcooled liquid VP: 8.76E-008 mm Hg (25 deg C, Mod-Grain method)
+                       : 1.17E-005 Pa (25 deg C, Mod-Grain method)
+
+ Water Solubility Estimate from Log Kow (WSKOW v1.42):
+    *** WARNING: Inorganic Compound (Outside Estimation Domain)**
+    Water Solubility at 25 deg C (mg/L):  6.197e+004
+       log Kow used: 0.09 (estimated)
+       no-melting pt equation used
+
+ Water Sol Estimate from Fragments:
+    *** WARNING: Inorganic Compound (Outside Estimation Domain)***
+    *** WARNING: Wat Sol Estimation NOT Valid ***
+    Wat Sol (v1.01 est) =  1e+006 mg/L
+
+ ECOSAR Class Program (ECOSAR v1.11):
+    Class(es) found:
+       Acid Halides
+       Inorganic Compound
+
+ Henrys Law Constant (25 deg C) [HENRYWIN v3.20]:
+   *** WARNING: Inorganic Compound (Outside Estimation Domain) **
+   *** WARNING: Estimation NOT VALID **
+   Bond Method :   9.02E-006  atm-m3/mole  (9.14E-001 Pa-m3/mole)
+   Group Method:   Incomplete
+ For Henry LC Comparison Purposes:
+   User-Entered Henry LC:  not entered
+   Henrys LC [via VP/WSol estimate using User-Entered or Estimated values]:
+      HLC:  6.707E-014 atm-m3/mole  (6.795E-009 Pa-m3/mole)
+      VP:   2.06E-008 mm Hg (source: MPBPVP)
+      WS:   6.2E+004 mg/L (source: WSKOWWIN)
+
+ Log Octanol-Air Partition Coefficient (25 deg C) [KOAWIN v1.10]:
+   *** WARNING: Inorganic Compound (Outside Estimation Domain)**
+   *** WARNING: Estimation NOT VALID ***
+  Log Kow used:  0.09  (KowWin est)
+  Log Kaw used:  -3.433  (HenryWin est)
+      Log Koa (KOAWIN v1.10 estimate):  3.523
+      Log Koa (experimental database):  None
+
+ Probability of Rapid Biodegradation (BIOWIN v4.10):
+    *** WARNING: Inorganic Compound (Outside Estimation Domain)**
+    *** WARNING: Estimation NOT VALID ***
+   Biowin1 (Linear Model)         :   0.6745
+   Biowin2 (Non-Linear Model)     :   0.6966
+ Expert Survey Biodegradation Results:
+   Biowin3 (Ultimate Survey Model):   2.8603  (weeks       )
+   Biowin4 (Primary Survey Model) :   3.6265  (days-weeks  )
+ MITI Biodegradation Probability:
+   Biowin5 (MITI Linear Model)    :   0.3126
+   Biowin6 (MITI Non-Linear Model):   0.2708
+ Anaerobic Biodegradation Probability:
+   Biowin7 (Anaerobic Linear Model):  0.8361
+ Ready Biodegradability Prediction:   NO
+
+Hydrocarbon Biodegradation (BioHCwin v1.01):
+    Structure incompatible with current estimation method!
+
+ Sorption to aerosols (25 Dec C)[AEROWIN v1.00]:
+  Vapor pressure (liquid/subcooled):  1.17E-005 Pa (8.76E-008 mm Hg)
+  Log Koa (Koawin est  ): 3.523
+   Kp (particle/gas partition coef. (m3/ug)):
+       Mackay model           :  0.257 
+       Octanol/air (Koa) model:  8.18E-010 
+   Fraction sorbed to airborne particulates (phi):
+       Junge-Pankow model     :  0.903 
+       Mackay model           :  0.954 
+       Octanol/air (Koa) model:  6.55E-008 
+
+ Atmospheric Oxidation (25 deg C) [AopWin v1.92]:
+    *** WARNING: Inorganic Compound (Outside Estimation Domain)***
+   Hydroxyl Radicals Reaction:
+      OVERALL OH Rate Constant =   0.0000 E-12 cm3/molecule-sec
+      Half-Life =   -------
+   Ozone Reaction:
+      No Ozone Reaction Estimation
+   Fraction sorbed to airborne particulates (phi):
+      0.928 (Junge-Pankow, Mackay avg)
+      6.55E-008 (Koa method)
+    Note: the sorbed fraction may be resistant to atmospheric oxidation
+
+ Soil Adsorption Coefficient (KOCWIN v2.00):
+   *** WARNING: Inorganic Coumpound (Outside Estimation Domain) **
+   *** WARNING: Estimation NOT VALID **
+      Koc    :  1.407  L/kg (MCI method)
+      Log Koc:  0.148       (MCI method)
+      Koc    :  11.97  L/kg (Kow method)
+      Log Koc:  1.078       (Kow method)
+
+ Aqueous Base/Acid-Catalyzed Hydrolysis (25 deg C) [HYDROWIN v2.00]:
+    Rate constants can NOT be estimated for this structure!
+
+ Bioaccumulation Estimates (BCFBAF v3.01):
+   Log BCF from regression-based method = 0.500 (BCF = 3.162 L/kg wet-wt)
+   Log Biotransformation Half-life (HL) = -1.9039 days (HL = 0.01248 days)
+   Log BCF Arnot-Gobas method (upper trophic) = -0.029 (BCF = 0.936)
+   Log BAF Arnot-Gobas method (upper trophic) = -0.029 (BAF = 0.936)
+       log Kow used: 0.09 (estimated)
+
+ Volatilization from Water:
+    Henry LC:  9.02E-006 atm-m3/mole  (estimated by Bond SAR Method)
+    Half-Life from Model River:      81.64  hours   (3.402 days)
+    Half-Life from Model Lake :      994.4  hours   (41.43 days)
+
+ Removal In Wastewater Treatment:
+    Total removal:               2.35  percent
+    Total biodegradation:        0.09  percent
+    Total sludge adsorption:     1.75  percent
+    Total to Air:                0.50  percent
+      (using 10000 hr Bio P,A,S)
+
+ Level III Fugacity Model: (MCI Method)
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       2.21            1e+005       1000       
+   Water     38              360          1000       
+   Soil      59.8            720          1000       
+   Sediment  0.0717          3.24e+003    0          
+     Persistence Time: 525 hr
+
+ Level III Fugacity Model: (MCI Method with Water percents)
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       2.21            1e+005       1000       
+   Water     38              360          1000       
+     water     (38) 
+     biota     (2.33e-006) 
+     suspended sediment (8.01e-005) 
+   Soil      59.8            720          1000       
+   Sediment  0.0717          3.24e+003    0          
+     Persistence Time: 525 hr
+
+ Level III Fugacity Model: (EQC Default)
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       2.25            1e+005       1000       
+   Water     39              360          1000       
+     water     (39) 
+     biota     (2.4e-006) 
+     suspended sediment (2.95e-005) 
+   Soil      58.7            720          1000       
+   Sediment  0.0722          3.24e+003    0          
+     Persistence Time: 518 hr
+
+
+
+========================
+
+
+SMILES : C=CC(=O)N1CCNC(C)C1
+CHEM   : R1S08P
+MOL FOR: C8 H14 N2 O1 
+MOL WT : 154.21
+------------------------------ EPI SUMMARY (v4.10) --------------------------
+ Physical Property Inputs:
+    Water Solubility (mg/L):   ------
+    Vapor Pressure (mm Hg) :   ------
+    Henry LC (atm-m3/mole) :   ------
+    Log Kow (octanol-water):   ------
+    Boiling Point (deg C)  :   ------
+    Melting Point (deg C)  :   ------
+
+ Log Octanol-Water Partition Coef (SRC):
+    Log Kow (KOWWIN v1.69 estimate) =  -0.34
+
+ Boiling Pt, Melting Pt, Vapor Pressure Estimations (MPBPWIN v1.43):
+    Boiling Pt (deg C):  272.12  (Adapted Stein & Brown method)
+    Melting Pt (deg C):  67.75  (Mean or Weighted MP)
+    VP(mm Hg,25 deg C):  0.00336  (Modified Grain method)
+    VP (Pa, 25 deg C) :  0.448  (Modified Grain method)
+    Subcooled liquid VP: 0.00846 mm Hg (25 deg C, Mod-Grain method)
+                       : 1.13 Pa (25 deg C, Mod-Grain method)
+
+ Water Solubility Estimate from Log Kow (WSKOW v1.42):
+    Water Solubility at 25 deg C (mg/L):  6935
+       log Kow used: -0.34 (estimated)
+       no-melting pt equation used
+
+ Water Sol Estimate from Fragments:
+    Wat Sol (v1.01 est) =  1e+006 mg/L
+
+ ECOSAR Class Program (ECOSAR v1.11):
+    Class(es) found:
+       Aliphatic Amines
+       Acrylamides
+
+ Henrys Law Constant (25 deg C) [HENRYWIN v3.20]:
+   Bond Method :   4.99E-012  atm-m3/mole  (5.06E-007 Pa-m3/mole)
+   Group Method:   Incomplete
+ For Henry LC Comparison Purposes:
+   User-Entered Henry LC:  not entered
+   Henrys LC [via VP/WSol estimate using User-Entered or Estimated values]:
+      HLC:  9.831E-008 atm-m3/mole  (9.961E-003 Pa-m3/mole)
+      VP:   0.00336 mm Hg (source: MPBPVP)
+      WS:   6.94E+003 mg/L (source: WSKOWWIN)
+
+ Log Octanol-Air Partition Coefficient (25 deg C) [KOAWIN v1.10]:
+  Log Kow used:  -0.34  (KowWin est)
+  Log Kaw used:  -9.690  (HenryWin est)
+      Log Koa (KOAWIN v1.10 estimate):  9.350
+      Log Koa (experimental database):  None
+
+ Probability of Rapid Biodegradation (BIOWIN v4.10):
+   Biowin1 (Linear Model)         :   1.0381
+   Biowin2 (Non-Linear Model)     :   0.9902
+ Expert Survey Biodegradation Results:
+   Biowin3 (Ultimate Survey Model):   2.8286  (weeks       )
+   Biowin4 (Primary Survey Model) :   3.8740  (days        )
+ MITI Biodegradation Probability:
+   Biowin5 (MITI Linear Model)    :   0.3969
+   Biowin6 (MITI Non-Linear Model):   0.2537
+ Anaerobic Biodegradation Probability:
+   Biowin7 (Anaerobic Linear Model): -0.1752
+ Ready Biodegradability Prediction:   NO
+
+Hydrocarbon Biodegradation (BioHCwin v1.01):
+    Structure incompatible with current estimation method!
+
+ Sorption to aerosols (25 Dec C)[AEROWIN v1.00]:
+  Vapor pressure (liquid/subcooled):  1.13 Pa (0.00846 mm Hg)
+  Log Koa (Koawin est  ): 9.350
+   Kp (particle/gas partition coef. (m3/ug)):
+       Mackay model           :  2.66E-006 
+       Octanol/air (Koa) model:  0.00055 
+   Fraction sorbed to airborne particulates (phi):
+       Junge-Pankow model     :  9.61E-005 
+       Mackay model           :  0.000213 
+       Octanol/air (Koa) model:  0.0421 
+
+ Atmospheric Oxidation (25 deg C) [AopWin v1.92]:
+   Hydroxyl Radicals Reaction:
+      OVERALL OH Rate Constant = 129.6683 E-12 cm3/molecule-sec
+      Half-Life =     0.082 Days (12-hr day; 1.5E6 OH/cm3)
+      Half-Life =     0.990 Hrs
+   Ozone Reaction:
+      OVERALL Ozone Rate Constant =     0.175000 E-17 cm3/molecule-sec
+      Half-Life =     6.549 Days (at 7E11 mol/cm3)
+   Fraction sorbed to airborne particulates (phi):
+      0.000154 (Junge-Pankow, Mackay avg)
+      0.0421 (Koa method)
+    Note: the sorbed fraction may be resistant to atmospheric oxidation
+
+ Soil Adsorption Coefficient (KOCWIN v2.00):
+      Koc    :  28.24  L/kg (MCI method)
+      Log Koc:  1.451       (MCI method)
+      Koc    :  4.427  L/kg (Kow method)
+      Log Koc:  0.646       (Kow method)
+
+ Aqueous Base/Acid-Catalyzed Hydrolysis (25 deg C) [HYDROWIN v2.00]:
+    Rate constants can NOT be estimated for this structure!
+
+ Bioaccumulation Estimates (BCFBAF v3.01):
+   Log BCF from regression-based method = 0.500 (BCF = 3.162 L/kg wet-wt)
+   Log Biotransformation Half-life (HL) = -1.3822 days (HL = 0.04148 days)
+   Log BCF Arnot-Gobas method (upper trophic) = -0.035 (BCF = 0.9235)
+   Log BAF Arnot-Gobas method (upper trophic) = -0.035 (BAF = 0.9235)
+       log Kow used: -0.34 (estimated)
+
+ Volatilization from Water:
+    Henry LC:  4.99E-012 atm-m3/mole  (estimated by Bond SAR Method)
+    Half-Life from Model River: 1.457E+008  hours   (6.071E+006 days)
+    Half-Life from Model Lake : 1.589E+009  hours   (6.623E+007 days)
+
+ Removal In Wastewater Treatment:
+    Total removal:               1.85  percent
+    Total biodegradation:        0.09  percent
+    Total sludge adsorption:     1.76  percent
+    Total to Air:                0.00  percent
+      (using 10000 hr Bio P,A,S)
+
+ Level III Fugacity Model: (MCI Method)
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       9.85e-005       1.96         1000       
+   Water     24.7            360          1000       
+   Soil      75.2            720          1000       
+   Sediment  0.0744          3.24e+003    0          
+     Persistence Time: 691 hr
+
+ Level III Fugacity Model: (MCI Method with Water percents)
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       9.85e-005       1.96         1000       
+   Water     24.7            360          1000       
+     water     (24.7) 
+     biota     (5.65e-007) 
+     suspended sediment (0.00105) 
+   Soil      75.2            720          1000       
+   Sediment  0.0744          3.24e+003    0          
+     Persistence Time: 691 hr
+
+ Level III Fugacity Model: (EQC Default)
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       0.000117        1.96         1000       
+   Water     38.8            360          1000       
+     water     (38.8) 
+     biota     (8.86e-007) 
+     suspended sediment (1.09e-005) 
+   Soil      61.2            720          1000       
+   Sediment  0.0712          3.24e+003    0          
+     Persistence Time: 580 hr
+
+
+
+========================
+
+
+SMILES : C=CC(=O)CL
+CHEM   : R1S08R1
+MOL FOR: C3 H3 CL1 O1 
+MOL WT : 90.51
+------------------------------ EPI SUMMARY (v4.10) --------------------------
+ Physical Property Inputs:
+    Water Solubility (mg/L):   ------
+    Vapor Pressure (mm Hg) :   ------
+    Henry LC (atm-m3/mole) :   ------
+    Log Kow (octanol-water):   ------
+    Boiling Point (deg C)  :   ------
+    Melting Point (deg C)  :   ------
+
+ Log Octanol-Water Partition Coef (SRC):
+    Log Kow (KOWWIN v1.69 estimate) =  0.17
+
+ Boiling Pt, Melting Pt, Vapor Pressure Estimations (MPBPWIN v1.43):
+    Boiling Pt (deg C):  80.95  (Adapted Stein & Brown method)
+    Melting Pt (deg C):  -68.95  (Mean or Weighted MP)
+    VP(mm Hg,25 deg C):  93  (Mean VP of Antoine & Grain methods)
+    VP (Pa, 25 deg C) :  1.24E+004  (Mean VP of Antoine & Grain methods)
+
+ Water Solubility Estimate from Log Kow (WSKOW v1.42):
+    Water Solubility at 25 deg C (mg/L):  8.863e+004
+       log Kow used: 0.17 (estimated)
+       no-melting pt equation used
+
+ Water Sol Estimate from Fragments:
+    Wat Sol (v1.01 est) =  15331 mg/L
+
+ ECOSAR Class Program (ECOSAR v1.11):
+    Class(es) found:
+       Acid Halides
+
+ Henrys Law Constant (25 deg C) [HENRYWIN v3.20]:
+   Bond Method :   3.51E-004  atm-m3/mole  (3.55E+001 Pa-m3/mole)
+   Group Method:   Incomplete
+ For Henry LC Comparison Purposes:
+   User-Entered Henry LC:  not entered
+   Henrys LC [via VP/WSol estimate using User-Entered or Estimated values]:
+      HLC:  1.250E-004 atm-m3/mole  (1.266E+001 Pa-m3/mole)
+      VP:   93 mm Hg (source: MPBPVP)
+      WS:   8.86E+004 mg/L (source: WSKOWWIN)
+
+ Log Octanol-Air Partition Coefficient (25 deg C) [KOAWIN v1.10]:
+  Log Kow used:  0.17  (KowWin est)
+  Log Kaw used:  -1.843  (HenryWin est)
+      Log Koa (KOAWIN v1.10 estimate):  2.013
+      Log Koa (experimental database):  None
+
+ Probability of Rapid Biodegradation (BIOWIN v4.10):
+   Biowin1 (Linear Model)         :   0.7045
+   Biowin2 (Non-Linear Model)     :   0.8486
+ Expert Survey Biodegradation Results:
+   Biowin3 (Ultimate Survey Model):   2.9992  (weeks       )
+   Biowin4 (Primary Survey Model) :   3.7172  (days-weeks  )
+ MITI Biodegradation Probability:
+   Biowin5 (MITI Linear Model)    :   0.3941
+   Biowin6 (MITI Non-Linear Model):   0.4551
+ Anaerobic Biodegradation Probability:
+   Biowin7 (Anaerobic Linear Model):  0.6155
+ Ready Biodegradability Prediction:   NO
+
+Hydrocarbon Biodegradation (BioHCwin v1.01):
+    Structure incompatible with current estimation method!
+
+ Sorption to aerosols (25 Dec C)[AEROWIN v1.00]:
+  Vapor pressure (liquid/subcooled):  1.2E+004 Pa (90.1 mm Hg)
+  Log Koa (Koawin est  ): 2.013
+   Kp (particle/gas partition coef. (m3/ug)):
+       Mackay model           :  2.5E-010 
+       Octanol/air (Koa) model:  2.53E-011 
+   Fraction sorbed to airborne particulates (phi):
+       Junge-Pankow model     :  9.02E-009 
+       Mackay model           :  2E-008 
+       Octanol/air (Koa) model:  2.02E-009 
+
+ Atmospheric Oxidation (25 deg C) [AopWin v1.92]:
+   Hydroxyl Radicals Reaction:
+      OVERALL OH Rate Constant =   9.2050 E-12 cm3/molecule-sec
+      Half-Life =     1.162 Days (12-hr day; 1.5E6 OH/cm3)
+      Half-Life =    13.944 Hrs
+   Ozone Reaction:
+      OVERALL Ozone Rate Constant =     0.175000 E-17 cm3/molecule-sec
+      Half-Life =     6.549 Days (at 7E11 mol/cm3)
+   Fraction sorbed to airborne particulates (phi):
+      1.45E-008 (Junge-Pankow, Mackay avg)
+      2.02E-009 (Koa method)
+    Note: the sorbed fraction may be resistant to atmospheric oxidation
+
+ Soil Adsorption Coefficient (KOCWIN v2.00):
+      Koc    :  1.508  L/kg (MCI method)
+      Log Koc:  0.179       (MCI method)
+      Koc    :  6.164  L/kg (Kow method)
+      Log Koc:  0.790       (Kow method)
+
+ Aqueous Base/Acid-Catalyzed Hydrolysis (25 deg C) [HYDROWIN v2.00]:
+    Rate constants can NOT be estimated for this structure!
+
+ Bioaccumulation Estimates (BCFBAF v3.01):
+   Log BCF from regression-based method = 0.500 (BCF = 3.162 L/kg wet-wt)
+   Log Biotransformation Half-life (HL) = -1.4200 days (HL = 0.03802 days)
+   Log BCF Arnot-Gobas method (upper trophic) = -0.005 (BCF = 0.9882)
+   Log BAF Arnot-Gobas method (upper trophic) = -0.005 (BAF = 0.9882)
+       log Kow used: 0.17 (estimated)
+
+ Volatilization from Water:
+    Henry LC:  0.000351 atm-m3/mole  (estimated by Bond SAR Method)
+    Half-Life from Model River:      2.558  hours
+    Half-Life from Model Lake :      107.7  hours   (4.486 days)
+
+ Removal In Wastewater Treatment:
+    Total removal:              15.45  percent
+    Total biodegradation:        0.08  percent
+    Total sludge adsorption:     1.55  percent
+    Total to Air:               13.82  percent
+      (using 10000 hr Bio P,A,S)
+
+ Level III Fugacity Model: (MCI Method)
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       11.2            23.7         1000       
+   Water     54.1            360          1000       
+   Soil      34.7            720          1000       
+   Sediment  0.102           3.24e+003    0          
+     Persistence Time: 159 hr
+
+ Level III Fugacity Model: (MCI Method with Water percents)
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       11.2            23.7         1000       
+   Water     54.1            360          1000       
+     water     (54.1) 
+     biota     (4e-006) 
+     suspended sediment (0.000122) 
+   Soil      34.7            720          1000       
+   Sediment  0.102           3.24e+003    0          
+     Persistence Time: 159 hr
+
+ Level III Fugacity Model: (EQC Default)
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       11.4            23.7         1000       
+   Water     55.1            360          1000       
+     water     (55.1) 
+     biota     (4.08e-006) 
+     suspended sediment (5.01e-005) 
+   Soil      33.4            720          1000       
+   Sediment  0.102           3.24e+003    0          
+     Persistence Time: 156 hr
+
+
+
+========================
+
+
+SMILES : CC1CNCCN1
+CHEM   : R1S08R2
+MOL FOR: C5 H12 N2 
+MOL WT : 100.16
+------------------------------ EPI SUMMARY (v4.10) --------------------------
+ Physical Property Inputs:
+    Water Solubility (mg/L):   ------
+    Vapor Pressure (mm Hg) :   ------
+    Henry LC (atm-m3/mole) :   ------
+    Log Kow (octanol-water):   ------
+    Boiling Point (deg C)  :   ------
+    Melting Point (deg C)  :   ------
+
+ Log Octanol-Water Partition Coef (SRC):
+    Log Kow (KOWWIN v1.69 estimate) =  -0.38
+
+ Boiling Pt, Melting Pt, Vapor Pressure Estimations (MPBPWIN v1.43):
+    Boiling Pt (deg C):  178.78  (Adapted Stein & Brown method)
+    Melting Pt (deg C):  15.65  (Mean or Weighted MP)
+    VP(mm Hg,25 deg C):  1.02  (Mean VP of Antoine & Grain methods)
+    VP (Pa, 25 deg C) :  137  (Mean VP of Antoine & Grain methods)
+
+ Water Solubility Estimate from Log Kow (WSKOW v1.42):
+    Water Solubility at 25 deg C (mg/L):  1e+006
+       log Kow used: -0.38 (estimated)
+       no-melting pt equation used
+
+ Water Sol Estimate from Fragments:
+    Wat Sol (v1.01 est) =  1e+006 mg/L
+
+ ECOSAR Class Program (ECOSAR v1.11):
+    Class(es) found:
+       Aliphatic Amines
+
+ Henrys Law Constant (25 deg C) [HENRYWIN v3.20]:
+   Bond Method :   2.92E-009  atm-m3/mole  (2.96E-004 Pa-m3/mole)
+   Group Method:   Incomplete
+ For Henry LC Comparison Purposes:
+   User-Entered Henry LC:  not entered
+   Henrys LC [via VP/WSol estimate using User-Entered or Estimated values]:
+      HLC:  1.344E-007 atm-m3/mole  (1.362E-002 Pa-m3/mole)
+      VP:   1.02 mm Hg (source: MPBPVP)
+      WS:   1E+006 mg/L (source: WSKOWWIN)
+
+ Log Octanol-Air Partition Coefficient (25 deg C) [KOAWIN v1.10]:
+  Log Kow used:  -0.38  (KowWin est)
+  Log Kaw used:  -6.923  (HenryWin est)
+      Log Koa (KOAWIN v1.10 estimate):  6.543
+      Log Koa (experimental database):  None
+
+ Probability of Rapid Biodegradation (BIOWIN v4.10):
+   Biowin1 (Linear Model)         :   1.0075
+   Biowin2 (Non-Linear Model)     :   0.9783
+ Expert Survey Biodegradation Results:
+   Biowin3 (Ultimate Survey Model):   3.0267  (weeks       )
+   Biowin4 (Primary Survey Model) :   3.7898  (days        )
+ MITI Biodegradation Probability:
+   Biowin5 (MITI Linear Model)    :   0.4532
+   Biowin6 (MITI Non-Linear Model):   0.4073
+ Anaerobic Biodegradation Probability:
+   Biowin7 (Anaerobic Linear Model):  0.7905
+ Ready Biodegradability Prediction:   NO
+
+Hydrocarbon Biodegradation (BioHCwin v1.01):
+    Structure incompatible with current estimation method!
+
+ Sorption to aerosols (25 Dec C)[AEROWIN v1.00]:
+  Vapor pressure (liquid/subcooled):  124 Pa (0.93 mm Hg)
+  Log Koa (Koawin est  ): 6.543
+   Kp (particle/gas partition coef. (m3/ug)):
+       Mackay model           :  2.42E-008 
+       Octanol/air (Koa) model:  8.57E-007 
+   Fraction sorbed to airborne particulates (phi):
+       Junge-Pankow model     :  8.74E-007 
+       Mackay model           :  1.94E-006 
+       Octanol/air (Koa) model:  6.86E-005 
+
+ Atmospheric Oxidation (25 deg C) [AopWin v1.92]:
+   Hydroxyl Radicals Reaction:
+      OVERALL OH Rate Constant = 180.4110 E-12 cm3/molecule-sec
+      Half-Life =     0.059 Days (12-hr day; 1.5E6 OH/cm3)
+      Half-Life =     0.711 Hrs
+   Ozone Reaction:
+      No Ozone Reaction Estimation
+   Fraction sorbed to airborne particulates (phi):
+      1.4E-006 (Junge-Pankow, Mackay avg)
+      6.86E-005 (Koa method)
+    Note: the sorbed fraction may be resistant to atmospheric oxidation
+
+ Soil Adsorption Coefficient (KOCWIN v2.00):
+      Koc    :  32.97  L/kg (MCI method)
+      Log Koc:  1.518       (MCI method)
+      Koc    :  4.244  L/kg (Kow method)
+      Log Koc:  0.628       (Kow method)
+
+ Aqueous Base/Acid-Catalyzed Hydrolysis (25 deg C) [HYDROWIN v2.00]:
+    Rate constants can NOT be estimated for this structure!
+
+ Bioaccumulation Estimates (BCFBAF v3.01):
+   Log BCF from regression-based method = 0.500 (BCF = 3.162 L/kg wet-wt)
+   Log Biotransformation Half-life (HL) = -0.5512 days (HL = 0.2811 days)
+   Log BCF Arnot-Gobas method (upper trophic) = -0.030 (BCF = 0.9338)
+   Log BAF Arnot-Gobas method (upper trophic) = -0.030 (BAF = 0.9338)
+       log Kow used: -0.38 (estimated)
+
+ Volatilization from Water:
+    Henry LC:  2.92E-009 atm-m3/mole  (estimated by Bond SAR Method)
+    Half-Life from Model River: 2.007E+005  hours   (8361 days)
+    Half-Life from Model Lake : 2.189E+006  hours   (9.122E+004 days)
+
+ Removal In Wastewater Treatment:
+    Total removal:               1.85  percent
+    Total biodegradation:        0.09  percent
+    Total sludge adsorption:     1.76  percent
+    Total to Air:                0.00  percent
+      (using 10000 hr Bio P,A,S)
+
+ Level III Fugacity Model: (MCI Method)
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       0.0421          1.42         1000       
+   Water     26.2            360          1000       
+   Soil      73.7            720          1000       
+   Sediment  0.0838          3.24e+003    0          
+     Persistence Time: 594 hr
+
+ Level III Fugacity Model: (MCI Method with Water percents)
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       0.0421          1.42         1000       
+   Water     26.2            360          1000       
+     water     (26.2) 
+     biota     (5.46e-007) 
+     suspended sediment (0.00129) 
+   Soil      73.7            720          1000       
+   Sediment  0.0838          3.24e+003    0          
+     Persistence Time: 594 hr
+
+ Level III Fugacity Model: (EQC Default)
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       0.0507          1.42         1000       
+   Water     41              360          1000       
+     water     (41) 
+     biota     (8.54e-007) 
+     suspended sediment (1.05e-005) 
+   Soil      58.9            720          1000       
+   Sediment  0.0753          3.24e+003    0          
+     Persistence Time: 496 hr
+
+
+
+========================
+
+
+SMILES : C=CC(=O)N1CCN(C2=NC(=O)N(c4c(C)ccnc4C(C)C)c3nc(CL)c(F)cc23)C(C)C1
+CHEM   : R1S09P
+MOL FOR: C24 H26 CL1 F1 N6 O2 
+MOL WT : 484.96
+------------------------------ EPI SUMMARY (v4.10) --------------------------
+ Physical Property Inputs:
+    Water Solubility (mg/L):   ------
+    Vapor Pressure (mm Hg) :   ------
+    Henry LC (atm-m3/mole) :   ------
+    Log Kow (octanol-water):   ------
+    Boiling Point (deg C)  :   ------
+    Melting Point (deg C)  :   ------
+
+ Log Octanol-Water Partition Coef (SRC):
+    Log Kow (KOWWIN v1.69 estimate) =  3.95
+
+ Boiling Pt, Melting Pt, Vapor Pressure Estimations (MPBPWIN v1.43):
+    Boiling Pt (deg C):  602.15  (Adapted Stein & Brown method)
+    Melting Pt (deg C):  260.32  (Mean or Weighted MP)
+    VP(mm Hg,25 deg C):  1.73E-013  (Modified Grain method)
+    VP (Pa, 25 deg C) :  2.31E-011  (Modified Grain method)
+    Subcooled liquid VP: 6.48E-011 mm Hg (25 deg C, Mod-Grain method)
+                       : 8.64E-009 Pa (25 deg C, Mod-Grain method)
+
+ Water Solubility Estimate from Log Kow (WSKOW v1.42):
+    Water Solubility at 25 deg C (mg/L):  0.3797
+       log Kow used: 3.95 (estimated)
+       no-melting pt equation used
+
+ Water Sol Estimate from Fragments:
+    Wat Sol (v1.01 est) =  12.492 mg/L
+
+ ECOSAR Class Program (ECOSAR v1.11):
+    Class(es) found:
+       Aliphatic Amines
+       Acrylamides
+       Halopyrdines 
+
+ Henrys Law Constant (25 deg C) [HENRYWIN v3.20]:
+   Bond Method :   7.26E-021  atm-m3/mole  (7.36E-016 Pa-m3/mole)
+   Group Method:   Incomplete
+ For Henry LC Comparison Purposes:
+   User-Entered Henry LC:  not entered
+   Henrys LC [via VP/WSol estimate using User-Entered or Estimated values]:
+      HLC:  2.907E-013 atm-m3/mole  (2.946E-008 Pa-m3/mole)
+      VP:   1.73E-013 mm Hg (source: MPBPVP)
+      WS:   0.38 mg/L (source: WSKOWWIN)
+
+ Log Octanol-Air Partition Coefficient (25 deg C) [KOAWIN v1.10]:
+  Log Kow used:  3.95  (KowWin est)
+  Log Kaw used:  -18.528  (HenryWin est)
+      Log Koa (KOAWIN v1.10 estimate):  22.478
+      Log Koa (experimental database):  None
+
+ Probability of Rapid Biodegradation (BIOWIN v4.10):
+   Biowin1 (Linear Model)         :  -0.4654
+   Biowin2 (Non-Linear Model)     :   0.0000
+ Expert Survey Biodegradation Results:
+   Biowin3 (Ultimate Survey Model):   0.8817  (recalcitrant)
+   Biowin4 (Primary Survey Model) :   3.0271  (weeks       )
+ MITI Biodegradation Probability:
+   Biowin5 (MITI Linear Model)    :  -0.1506
+   Biowin6 (MITI Non-Linear Model):   0.0000
+ Anaerobic Biodegradation Probability:
+   Biowin7 (Anaerobic Linear Model): -0.3712
+ Ready Biodegradability Prediction:   NO
+
+Hydrocarbon Biodegradation (BioHCwin v1.01):
+    Structure incompatible with current estimation method!
+
+ Sorption to aerosols (25 Dec C)[AEROWIN v1.00]:
+  Vapor pressure (liquid/subcooled):  8.64E-009 Pa (6.48E-011 mm Hg)
+  Log Koa (Koawin est  ): 22.478
+   Kp (particle/gas partition coef. (m3/ug)):
+       Mackay model           :  347 
+       Octanol/air (Koa) model:  7.38E+009 
+   Fraction sorbed to airborne particulates (phi):
+       Junge-Pankow model     :  1 
+       Mackay model           :  1 
+       Octanol/air (Koa) model:  1 
+
+ Atmospheric Oxidation (25 deg C) [AopWin v1.92]:
+   Hydroxyl Radicals Reaction:
+      OVERALL OH Rate Constant = 140.2908 E-12 cm3/molecule-sec
+      Half-Life =     0.076 Days (12-hr day; 1.5E6 OH/cm3)
+      Half-Life =     0.915 Hrs
+   Ozone Reaction:
+      OVERALL Ozone Rate Constant =     0.175000 E-17 cm3/molecule-sec
+      Half-Life =     6.549 Days (at 7E11 mol/cm3)
+   Fraction sorbed to airborne particulates (phi):
+      1 (Junge-Pankow, Mackay avg)
+      1 (Koa method)
+    Note: the sorbed fraction may be resistant to atmospheric oxidation
+
+ Soil Adsorption Coefficient (KOCWIN v2.00):
+      Koc    :  1.809E+005  L/kg (MCI method)
+      Log Koc:  5.258       (MCI method)
+      Koc    :  2027  L/kg (Kow method)
+      Log Koc:  3.307       (Kow method)
+
+ Aqueous Base/Acid-Catalyzed Hydrolysis (25 deg C) [HYDROWIN v2.00]:
+    Rate constants can NOT be estimated for this structure!
+
+ Bioaccumulation Estimates (BCFBAF v3.01):
+   Log BCF from regression-based method = 2.272 (BCF = 187 L/kg wet-wt)
+   Log Biotransformation Half-life (HL) = -2.5597 days (HL = 0.002756 days)
+   Log BCF Arnot-Gobas method (upper trophic) = 0.827 (BCF = 6.712)
+   Log BAF Arnot-Gobas method (upper trophic) = 0.827 (BAF = 6.712)
+       log Kow used: 3.95 (estimated)
+
+ Volatilization from Water:
+    Henry LC:  7.26E-021 atm-m3/mole  (estimated by Bond SAR Method)
+    Half-Life from Model River: 1.776E+017  hours   (7.4E+015 days)
+    Half-Life from Model Lake : 1.937E+018  hours   (8.072E+016 days)
+
+ Removal In Wastewater Treatment:
+    Total removal:              27.83  percent
+    Total biodegradation:        0.30  percent
+    Total sludge adsorption:    27.53  percent
+    Total to Air:                0.00  percent
+      (using 10000 hr Bio P,A,S)
+
+ Level III Fugacity Model: (MCI Method)
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       2.07e-010       1.81         1000       
+   Water     1.69            4.32e+003    1000       
+   Soil      67.3            8.64e+003    1000       
+   Sediment  31.1            3.89e+004    0          
+     Persistence Time: 1.17e+004 hr
+
+ Level III Fugacity Model: (MCI Method with Water percents)
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       2.07e-010       1.81         1000       
+   Water     1.69            4.32e+003    1000       
+     water     (1.33) 
+     biota     (0.000593) 
+     suspended sediment (0.361) 
+   Soil      67.3            8.64e+003    1000       
+   Sediment  31.1            3.89e+004    0          
+     Persistence Time: 1.17e+004 hr
+
+ Level III Fugacity Model: (EQC Default)
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       3e-010          1.81         1000       
+   Water     4.1             4.32e+003    1000       
+     water     (4.08) 
+     biota     (0.00182) 
+     suspended sediment (0.0224) 
+   Soil      94.4            8.64e+003    1000       
+   Sediment  1.54            3.89e+004    0          
+     Persistence Time: 8.07e+003 hr
+
+
+
+========================
+
+
+SMILES : C=CC(=O)N1CCN(C2=NC(=O)N(c5c(C)ccnc5C(C)C)c3nc(c4c(O)cccc4F)c(F)cc23)
+         C(C)C1
+CHEM   : R1S10P
+MOL FOR: C30 H30 F2 N6 O3 
+MOL WT : 560.61
+------------------------------ EPI SUMMARY (v4.10) --------------------------
+ Physical Property Inputs:
+    Water Solubility (mg/L):   ------
+    Vapor Pressure (mm Hg) :   ------
+    Henry LC (atm-m3/mole) :   ------
+    Log Kow (octanol-water):   ------
+    Boiling Point (deg C)  :   ------
+    Melting Point (deg C)  :   ------
+
+ Log Octanol-Water Partition Coef (SRC):
+    Log Kow (KOWWIN v1.69 estimate) =  4.79
+
+ Boiling Pt, Melting Pt, Vapor Pressure Estimations (MPBPWIN v1.43):
+    Boiling Pt (deg C):  713.86  (Adapted Stein & Brown method)
+    Melting Pt (deg C):  312.49  (Mean or Weighted MP)
+    VP(mm Hg,25 deg C):  1.83E-018  (Modified Grain method)
+    VP (Pa, 25 deg C) :  2.44E-016  (Modified Grain method)
+    Subcooled liquid VP: 3.09E-015 mm Hg (25 deg C, Mod-Grain method)
+                       : 4.12E-013 Pa (25 deg C, Mod-Grain method)
+
+ Water Solubility Estimate from Log Kow (WSKOW v1.42):
+    Water Solubility at 25 deg C (mg/L):  0.09008
+       log Kow used: 4.79 (estimated)
+       no-melting pt equation used
+
+ Water Sol Estimate from Fragments:
+    Wat Sol (v1.01 est) =  0.068376 mg/L
+
+ ECOSAR Class Program (ECOSAR v1.11):
+    Class(es) found:
+       Aliphatic Amines
+       Phenols
+       Acrylamides
+       Phenol Amines 
+
+ Henrys Law Constant (25 deg C) [HENRYWIN v3.20]:
+   Bond Method :   1.45E-027  atm-m3/mole  (1.47E-022 Pa-m3/mole)
+   Group Method:   Incomplete
+ For Henry LC Comparison Purposes:
+   User-Entered Henry LC:  not entered
+   Henrys LC [via VP/WSol estimate using User-Entered or Estimated values]:
+      HLC:  1.499E-017 atm-m3/mole  (1.518E-012 Pa-m3/mole)
+      VP:   1.83E-018 mm Hg (source: MPBPVP)
+      WS:   0.0901 mg/L (source: WSKOWWIN)
+
+ Log Octanol-Air Partition Coefficient (25 deg C) [KOAWIN v1.10]:
+  Log Kow used:  4.79  (KowWin est)
+  Log Kaw used:  -25.227  (HenryWin est)
+      Log Koa (KOAWIN v1.10 estimate):  30.017
+      Log Koa (experimental database):  None
+
+ Probability of Rapid Biodegradation (BIOWIN v4.10):
+   Biowin1 (Linear Model)         :  -1.0132
+   Biowin2 (Non-Linear Model)     :   0.0000
+ Expert Survey Biodegradation Results:
+   Biowin3 (Ultimate Survey Model):   0.5705  (recalcitrant)
+   Biowin4 (Primary Survey Model) :   3.1364  (weeks       )
+ MITI Biodegradation Probability:
+   Biowin5 (MITI Linear Model)    :  -0.1366
+   Biowin6 (MITI Non-Linear Model):   0.0000
+ Anaerobic Biodegradation Probability:
+   Biowin7 (Anaerobic Linear Model): -0.1745
+ Ready Biodegradability Prediction:   NO
+
+Hydrocarbon Biodegradation (BioHCwin v1.01):
+    Structure incompatible with current estimation method!
+
+ Sorption to aerosols (25 Dec C)[AEROWIN v1.00]:
+  Vapor pressure (liquid/subcooled):  4.12E-013 Pa (3.09E-015 mm Hg)
+  Log Koa (Koawin est  ): 30.017
+   Kp (particle/gas partition coef. (m3/ug)):
+       Mackay model           :  7.28E+006 
+       Octanol/air (Koa) model:  2.55E+017 
+   Fraction sorbed to airborne particulates (phi):
+       Junge-Pankow model     :  1 
+       Mackay model           :  1 
+       Octanol/air (Koa) model:  1 
+
+ Atmospheric Oxidation (25 deg C) [AopWin v1.92]:
+   Hydroxyl Radicals Reaction:
+      OVERALL OH Rate Constant = 166.9693 E-12 cm3/molecule-sec
+      Half-Life =     0.064 Days (12-hr day; 1.5E6 OH/cm3)
+      Half-Life =     0.769 Hrs
+   Ozone Reaction:
+      OVERALL Ozone Rate Constant =     0.175000 E-17 cm3/molecule-sec
+      Half-Life =     6.549 Days (at 7E11 mol/cm3)
+   Reaction With Nitrate Radicals May Be Important!
+   Fraction sorbed to airborne particulates (phi):
+      1 (Junge-Pankow, Mackay avg)
+      1 (Koa method)
+    Note: the sorbed fraction may be resistant to atmospheric oxidation
+
+ Soil Adsorption Coefficient (KOCWIN v2.00):
+      Koc    :  8.514E+006  L/kg (MCI method)
+      Log Koc:  6.930       (MCI method)
+      Koc    :  8675  L/kg (Kow method)
+      Log Koc:  3.938       (Kow method)
+
+ Aqueous Base/Acid-Catalyzed Hydrolysis (25 deg C) [HYDROWIN v2.00]:
+    Rate constants can NOT be estimated for this structure!
+
+ Bioaccumulation Estimates (BCFBAF v3.01):
+   Log BCF from regression-based method = 2.826 (BCF = 669.9 L/kg wet-wt)
+   Log Biotransformation Half-life (HL) = -2.6989 days (HL = 0.002 days)
+   Log BCF Arnot-Gobas method (upper trophic) = 1.099 (BCF = 12.56)
+   Log BAF Arnot-Gobas method (upper trophic) = 1.099 (BAF = 12.56)
+       log Kow used: 4.79 (estimated)
+
+ Volatilization from Water:
+    Henry LC:  1.45E-027 atm-m3/mole  (estimated by Bond SAR Method)
+    Half-Life from Model River:  9.56E+023  hours   (3.984E+022 days)
+    Half-Life from Model Lake : 1.043E+025  hours   (4.346E+023 days)
+
+ Removal In Wastewater Treatment:
+    Total removal:              69.95  percent
+    Total biodegradation:        0.62  percent
+    Total sludge adsorption:    69.33  percent
+    Total to Air:                0.00  percent
+      (using 10000 hr Bio P,A,S)
+
+ Level III Fugacity Model: (MCI Method)
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       9.3e-013        1.52         1000       
+   Water     0.584           4.32e+003    1000       
+   Soil      52.6            8.64e+003    1000       
+   Sediment  46.8            3.89e+004    0          
+     Persistence Time: 1.5e+004 hr
+
+ Level III Fugacity Model: (MCI Method with Water percents)
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       9.3e-013        1.52         1000       
+   Water     0.584           4.32e+003    1000       
+     water     (0.0424) 
+     biota     (0.000131) 
+     suspended sediment (0.542) 
+   Soil      52.6            8.64e+003    1000       
+   Sediment  46.8            3.89e+004    0          
+     Persistence Time: 1.5e+004 hr
+
+ Level III Fugacity Model: (EQC Default)
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       1.55e-012       1.52         1000       
+   Water     3.23            4.32e+003    1000       
+     water     (3.1) 
+     biota     (0.00955) 
+     suspended sediment (0.118) 
+   Soil      87              8.64e+003    1000       
+   Sediment  9.74            3.89e+004    0          
+     Persistence Time: 9.02e+003 hr
+
+
+
+========================
+
+
+SMILES : CC1(C)OB(c2c(O)cccc2F)OC1(C)C
+CHEM   : R1S10R1
+MOL FOR: C12 H16 F1 O3 B1 
+MOL WT : 238.07
+------------------------------ EPI SUMMARY (v4.10) --------------------------
+ Physical Property Inputs:
+    Water Solubility (mg/L):   ------
+    Vapor Pressure (mm Hg) :   ------
+    Henry LC (atm-m3/mole) :   ------
+    Log Kow (octanol-water):   ------
+    Boiling Point (deg C)  :   ------
+    Melting Point (deg C)  :   ------
+
+ Log Octanol-Water Partition Coef (SRC):
+    Log Kow (KOWWIN v1.69 estimate) =  1.92
+
+ Boiling Pt, Melting Pt, Vapor Pressure Estimations (MPBPWIN v1.43):
+    Boiling Pt (deg C):  299.07  (Adapted Stein & Brown method)
+    Melting Pt (deg C):  96.44  (Mean or Weighted MP)
+    VP(mm Hg,25 deg C):  0.00014  (Modified Grain method)
+    VP (Pa, 25 deg C) :  0.0187  (Modified Grain method)
+    Subcooled liquid VP: 0.00069 mm Hg (25 deg C, Mod-Grain method)
+                       : 0.092 Pa (25 deg C, Mod-Grain method)
+
+ Water Solubility Estimate from Log Kow (WSKOW v1.42):
+    Water Solubility at 25 deg C (mg/L):  2378
+       log Kow used: 1.92 (estimated)
+       no-melting pt equation used
+
+ Water Sol Estimate from Fragments:
+    Wat Sol (v1.01 est) =  81008 mg/L
+
+ ECOSAR Class Program (ECOSAR v1.11):
+    Class(es) found:
+       Phenols
+
+ Henrys Law Constant (25 deg C) [HENRYWIN v3.20]:
+   Bond Method :   Incomplete
+   Group Method:   Incomplete
+ For Henry LC Comparison Purposes:
+   User-Entered Henry LC:  not entered
+   Henrys LC [via VP/WSol estimate using User-Entered or Estimated values]:
+      HLC:  1.844E-008 atm-m3/mole  (1.869E-003 Pa-m3/mole)
+      VP:   0.00014 mm Hg (source: MPBPVP)
+      WS:   2.38E+003 mg/L (source: WSKOWWIN)
+
+ Log Octanol-Air Partition Coefficient (25 deg C) [KOAWIN v1.10]:
+  Can Not Estimate (can not calculate HenryLC)
+
+ Probability of Rapid Biodegradation (BIOWIN v4.10):
+   Biowin1 (Linear Model)         :  -0.4278
+   Biowin2 (Non-Linear Model)     :   0.0000
+ Expert Survey Biodegradation Results:
+   Biowin3 (Ultimate Survey Model):   1.8983  (months      )
+   Biowin4 (Primary Survey Model) :   3.2505  (days-weeks  )
+ MITI Biodegradation Probability:
+   Biowin5 (MITI Linear Model)    :   0.1926
+   Biowin6 (MITI Non-Linear Model):   0.0001
+ Anaerobic Biodegradation Probability:
+   Biowin7 (Anaerobic Linear Model): -0.3562
+ Ready Biodegradability Prediction:   NO
+
+Hydrocarbon Biodegradation (BioHCwin v1.01):
+    Structure incompatible with current estimation method!
+
+ Sorption to aerosols (25 Dec C)[AEROWIN v1.00]:
+  Vapor pressure (liquid/subcooled):  0.092 Pa (0.00069 mm Hg)
+  Log Koa (): not available
+   Kp (particle/gas partition coef. (m3/ug)):
+       Mackay model           :  3.26E-005 
+       Octanol/air (Koa) model:  not available
+   Fraction sorbed to airborne particulates (phi):
+       Junge-Pankow model     :  0.00118 
+       Mackay model           :  0.0026 
+       Octanol/air (Koa) model:  not available
+
+ Atmospheric Oxidation (25 deg C) [AopWin v1.92]:
+   Hydroxyl Radicals Reaction:
+      OVERALL OH Rate Constant =  43.7905 E-12 cm3/molecule-sec
+      Half-Life =     0.244 Days (12-hr day; 1.5E6 OH/cm3)
+      Half-Life =     2.931 Hrs
+   Ozone Reaction:
+      No Ozone Reaction Estimation
+   Reaction With Nitrate Radicals May Be Important!
+   Fraction sorbed to airborne particulates (phi):
+      0.00189 (Junge-Pankow, Mackay avg)
+      not available (Koa method)
+    Note: the sorbed fraction may be resistant to atmospheric oxidation
+
+ Soil Adsorption Coefficient (KOCWIN v2.00):
+      Koc    :  3.472E+004  L/kg (MCI method)
+      Log Koc:  4.541       (MCI method)
+      Koc    :  142.5  L/kg (Kow method)
+      Log Koc:  2.154       (Kow method)
+
+ Aqueous Base/Acid-Catalyzed Hydrolysis (25 deg C) [HYDROWIN v2.00]:
+    Rate constants can NOT be estimated for this structure!
+
+ Bioaccumulation Estimates (BCFBAF v3.01):
+   Log BCF from regression-based method = 0.937 (BCF = 8.644 L/kg wet-wt)
+   Log Biotransformation Half-life (HL) = -0.9980 days (HL = 0.1005 days)
+   Log BCF Arnot-Gobas method (upper trophic) = 0.849 (BCF = 7.057)
+   Log BAF Arnot-Gobas method (upper trophic) = 0.849 (BAF = 7.057)
+       log Kow used: 1.92 (estimated)
+
+ Volatilization from Water:
+    Henry LC:  1.84E-008 atm-m3/mole  (calculated from VP/WS)
+    Half-Life from Model River: 4.899E+004  hours   (2041 days)
+    Half-Life from Model Lake : 5.345E+005  hours   (2.227E+004 days)
+
+ Removal In Wastewater Treatment:
+    Total removal:               2.18  percent
+    Total biodegradation:        0.09  percent
+    Total sludge adsorption:     2.08  percent
+    Total to Air:                0.00  percent
+      (using 10000 hr Bio P,A,S)
+
+ Level III Fugacity Model: (MCI Method)
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       0.0453          5.86         1000       
+   Water     7.54            1.44e+003    1000       
+   Soil      72.7            2.88e+003    1000       
+   Sediment  19.7            1.3e+004     0          
+     Persistence Time: 2.78e+003 hr
+
+ Level III Fugacity Model: (MCI Method with Water percents)
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       0.0453          5.86         1000       
+   Water     7.54            1.44e+003    1000       
+     water     (7.17) 
+     biota     (2.98e-005) 
+     suspended sediment (0.373) 
+   Soil      72.7            2.88e+003    1000       
+   Sediment  19.7            1.3e+004     0          
+     Persistence Time: 2.78e+003 hr
+
+ Level III Fugacity Model: (EQC Default)
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       0.0914          5.86         1000       
+   Water     27.5            1.44e+003    1000       
+     water     (27.5) 
+     biota     (0.000114) 
+     suspended sediment (0.00141) 
+   Soil      72.3            2.88e+003    1000       
+   Sediment  0.0991          1.3e+004     0          
+     Persistence Time: 1.43e+003 hr
+
+
+
+========================
+
+
+SMILES : CC2CN(C(=O)C(F)(F)F)CCN2Cc1ccccc1
+CHEM   : R6S06P
+MOL FOR: C14 H17 F3 N2 O1 
+MOL WT : 286.30
+------------------------------ EPI SUMMARY (v4.10) --------------------------
+ Physical Property Inputs:
+    Water Solubility (mg/L):   ------
+    Vapor Pressure (mm Hg) :   ------
+    Henry LC (atm-m3/mole) :   ------
+    Log Kow (octanol-water):   ------
+    Boiling Point (deg C)  :   ------
+    Melting Point (deg C)  :   ------
+
+ Log Octanol-Water Partition Coef (SRC):
+    Log Kow (KOWWIN v1.69 estimate) =  2.28
+
+ Boiling Pt, Melting Pt, Vapor Pressure Estimations (MPBPWIN v1.43):
+    Boiling Pt (deg C):  344.46  (Adapted Stein & Brown method)
+    Melting Pt (deg C):  116.20  (Mean or Weighted MP)
+    VP(mm Hg,25 deg C):  2.24E-005  (Modified Grain method)
+    VP (Pa, 25 deg C) :  0.00299  (Modified Grain method)
+    Subcooled liquid VP: 0.000179 mm Hg (25 deg C, Mod-Grain method)
+                       : 0.0238 Pa (25 deg C, Mod-Grain method)
+
+ Water Solubility Estimate from Log Kow (WSKOW v1.42):
+    Water Solubility at 25 deg C (mg/L):  167.4
+       log Kow used: 2.28 (estimated)
+       no-melting pt equation used
+
+ Water Sol Estimate from Fragments:
+    Wat Sol (v1.01 est) =  1852.8 mg/L
+
+ ECOSAR Class Program (ECOSAR v1.11):
+    Class(es) found:
+       Aliphatic Amines
+
+ Henrys Law Constant (25 deg C) [HENRYWIN v3.20]:
+   Bond Method :   1.32E-011  atm-m3/mole  (1.34E-006 Pa-m3/mole)
+   Group Method:   Incomplete
+ For Henry LC Comparison Purposes:
+   User-Entered Henry LC:  not entered
+   Henrys LC [via VP/WSol estimate using User-Entered or Estimated values]:
+      HLC:  5.041E-008 atm-m3/mole  (5.108E-003 Pa-m3/mole)
+      VP:   2.24E-005 mm Hg (source: MPBPVP)
+      WS:   167 mg/L (source: WSKOWWIN)
+
+ Log Octanol-Air Partition Coefficient (25 deg C) [KOAWIN v1.10]:
+  Log Kow used:  2.28  (KowWin est)
+  Log Kaw used:  -9.268  (HenryWin est)
+      Log Koa (KOAWIN v1.10 estimate):  11.548
+      Log Koa (experimental database):  None
+
+ Probability of Rapid Biodegradation (BIOWIN v4.10):
+   Biowin1 (Linear Model)         :   0.2238
+   Biowin2 (Non-Linear Model)     :   0.0114
+ Expert Survey Biodegradation Results:
+   Biowin3 (Ultimate Survey Model):   1.7665  (months      )
+   Biowin4 (Primary Survey Model) :   3.0826  (weeks       )
+ MITI Biodegradation Probability:
+   Biowin5 (MITI Linear Model)    :   0.2446
+   Biowin6 (MITI Non-Linear Model):   0.0000
+ Anaerobic Biodegradation Probability:
+   Biowin7 (Anaerobic Linear Model): -1.4731
+ Ready Biodegradability Prediction:   NO
+
+Hydrocarbon Biodegradation (BioHCwin v1.01):
+    Structure incompatible with current estimation method!
+
+ Sorption to aerosols (25 Dec C)[AEROWIN v1.00]:
+  Vapor pressure (liquid/subcooled):  0.0239 Pa (0.000179 mm Hg)
+  Log Koa (Koawin est  ): 11.548
+   Kp (particle/gas partition coef. (m3/ug)):
+       Mackay model           :  0.000126 
+       Octanol/air (Koa) model:  0.0867 
+   Fraction sorbed to airborne particulates (phi):
+       Junge-Pankow model     :  0.00452 
+       Mackay model           :  0.00996 
+       Octanol/air (Koa) model:  0.874 
+
+ Atmospheric Oxidation (25 deg C) [AopWin v1.92]:
+   Hydroxyl Radicals Reaction:
+      OVERALL OH Rate Constant =  55.9946 E-12 cm3/molecule-sec
+      Half-Life =     0.191 Days (12-hr day; 1.5E6 OH/cm3)
+      Half-Life =     2.292 Hrs
+   Ozone Reaction:
+      No Ozone Reaction Estimation
+   Fraction sorbed to airborne particulates (phi):
+      0.00724 (Junge-Pankow, Mackay avg)
+      0.874 (Koa method)
+    Note: the sorbed fraction may be resistant to atmospheric oxidation
+
+ Soil Adsorption Coefficient (KOCWIN v2.00):
+      Koc    :  2490  L/kg (MCI method)
+      Log Koc:  3.396       (MCI method)
+      Koc    :  118.4  L/kg (Kow method)
+      Log Koc:  2.074       (Kow method)
+
+ Aqueous Base/Acid-Catalyzed Hydrolysis (25 deg C) [HYDROWIN v2.00]:
+    Rate constants can NOT be estimated for this structure!
+
+ Bioaccumulation Estimates (BCFBAF v3.01):
+   Log BCF from regression-based method = 1.170 (BCF = 14.78 L/kg wet-wt)
+   Log Biotransformation Half-life (HL) = -1.7991 days (HL = 0.01588 days)
+   Log BCF Arnot-Gobas method (upper trophic) = 0.657 (BCF = 4.541)
+   Log BAF Arnot-Gobas method (upper trophic) = 0.657 (BAF = 4.541)
+       log Kow used: 2.28 (estimated)
+
+ Volatilization from Water:
+    Henry LC:  1.32E-011 atm-m3/mole  (estimated by Bond SAR Method)
+    Half-Life from Model River: 7.505E+007  hours   (3.127E+006 days)
+    Half-Life from Model Lake : 8.187E+008  hours   (3.411E+007 days)
+
+ Removal In Wastewater Treatment:
+    Total removal:               2.60  percent
+    Total biodegradation:        0.10  percent
+    Total sludge adsorption:     2.51  percent
+    Total to Air:                0.00  percent
+      (using 10000 hr Bio P,A,S)
+
+ Level III Fugacity Model: (MCI Method)
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       6.27e-005       4.58         1000       
+   Water     8.77            1.44e+003    1000       
+   Soil      89.7            2.88e+003    1000       
+   Sediment  1.54            1.3e+004     0          
+     Persistence Time: 2.88e+003 hr
+
+ Level III Fugacity Model: (MCI Method with Water percents)
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       6.27e-005       4.58         1000       
+   Water     8.77            1.44e+003    1000       
+     water     (8.74) 
+     biota     (8.32e-005) 
+     suspended sediment (0.0326) 
+   Soil      89.7            2.88e+003    1000       
+   Sediment  1.54            1.3e+004     0          
+     Persistence Time: 2.88e+003 hr
+
+ Level III Fugacity Model: (EQC Default)
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       8.34e-005       4.58         1000       
+   Water     17.8            1.44e+003    1000       
+     water     (17.8) 
+     biota     (0.000169) 
+     suspended sediment (0.00208) 
+   Soil      82.1            2.88e+003    1000       
+   Sediment  0.104           1.3e+004     0          
+     Persistence Time: 2.17e+003 hr
+
+
+
+========================
+
+
+SMILES : CC2CNCCN2Cc1ccccc1
+CHEM   : R6S06R1
+MOL FOR: C12 H18 N2 
+MOL WT : 190.29
+------------------------------ EPI SUMMARY (v4.10) --------------------------
+ Physical Property Inputs:
+    Water Solubility (mg/L):   ------
+    Vapor Pressure (mm Hg) :   ------
+    Henry LC (atm-m3/mole) :   ------
+    Log Kow (octanol-water):   ------
+    Boiling Point (deg C)  :   ------
+    Melting Point (deg C)  :   ------
+
+ Log Octanol-Water Partition Coef (SRC):
+    Log Kow (KOWWIN v1.69 estimate) =  1.54
+
+ Boiling Pt, Melting Pt, Vapor Pressure Estimations (MPBPWIN v1.43):
+    Boiling Pt (deg C):  299.80  (Adapted Stein & Brown method)
+    Melting Pt (deg C):  86.75  (Mean or Weighted MP)
+    VP(mm Hg,25 deg C):  0.000504  (Modified Grain method)
+    VP (Pa, 25 deg C) :  0.0671  (Modified Grain method)
+    Subcooled liquid VP: 0.00197 mm Hg (25 deg C, Mod-Grain method)
+                       : 0.263 Pa (25 deg C, Mod-Grain method)
+
+ Water Solubility Estimate from Log Kow (WSKOW v1.42):
+    Water Solubility at 25 deg C (mg/L):  2.427e+004
+       log Kow used: 1.54 (estimated)
+       no-melting pt equation used
+
+ Water Sol Estimate from Fragments:
+    Wat Sol (v1.01 est) =  1.0717e+005 mg/L
+
+ ECOSAR Class Program (ECOSAR v1.11):
+    Class(es) found:
+       Aliphatic Amines
+
+ Henrys Law Constant (25 deg C) [HENRYWIN v3.20]:
+   Bond Method :   5.17E-010  atm-m3/mole  (5.24E-005 Pa-m3/mole)
+   Group Method:   Incomplete
+ For Henry LC Comparison Purposes:
+   User-Entered Henry LC:  not entered
+   Henrys LC [via VP/WSol estimate using User-Entered or Estimated values]:
+      HLC:  5.200E-009 atm-m3/mole  (5.268E-004 Pa-m3/mole)
+      VP:   0.000504 mm Hg (source: MPBPVP)
+      WS:   2.43E+004 mg/L (source: WSKOWWIN)
+
+ Log Octanol-Air Partition Coefficient (25 deg C) [KOAWIN v1.10]:
+  Log Kow used:  1.54  (KowWin est)
+  Log Kaw used:  -7.675  (HenryWin est)
+      Log Koa (KOAWIN v1.10 estimate):  9.215
+      Log Koa (experimental database):  None
+
+ Probability of Rapid Biodegradation (BIOWIN v4.10):
+   Biowin1 (Linear Model)         :   0.7336
+   Biowin2 (Non-Linear Model)     :   0.7296
+ Expert Survey Biodegradation Results:
+   Biowin3 (Ultimate Survey Model):   2.5703  (weeks-months)
+   Biowin4 (Primary Survey Model) :   3.3334  (days-weeks  )
+ MITI Biodegradation Probability:
+   Biowin5 (MITI Linear Model)    :   0.1855
+   Biowin6 (MITI Non-Linear Model):   0.0476
+ Anaerobic Biodegradation Probability:
+   Biowin7 (Anaerobic Linear Model): -0.7279
+ Ready Biodegradability Prediction:   NO
+
+Hydrocarbon Biodegradation (BioHCwin v1.01):
+    Structure incompatible with current estimation method!
+
+ Sorption to aerosols (25 Dec C)[AEROWIN v1.00]:
+  Vapor pressure (liquid/subcooled):  0.263 Pa (0.00197 mm Hg)
+  Log Koa (Koawin est  ): 9.215
+   Kp (particle/gas partition coef. (m3/ug)):
+       Mackay model           :  1.14E-005 
+       Octanol/air (Koa) model:  0.000403 
+   Fraction sorbed to airborne particulates (phi):
+       Junge-Pankow model     :  0.000412 
+       Mackay model           :  0.000913 
+       Octanol/air (Koa) model:  0.0312 
+
+ Atmospheric Oxidation (25 deg C) [AopWin v1.92]:
+   Hydroxyl Radicals Reaction:
+      OVERALL OH Rate Constant = 196.9423 E-12 cm3/molecule-sec
+      Half-Life =     0.054 Days (12-hr day; 1.5E6 OH/cm3)
+      Half-Life =     0.652 Hrs
+   Ozone Reaction:
+      No Ozone Reaction Estimation
+   Fraction sorbed to airborne particulates (phi):
+      0.000663 (Junge-Pankow, Mackay avg)
+      0.0312 (Koa method)
+    Note: the sorbed fraction may be resistant to atmospheric oxidation
+
+ Soil Adsorption Coefficient (KOCWIN v2.00):
+      Koc    :  1295  L/kg (MCI method)
+      Log Koc:  3.112       (MCI method)
+      Koc    :  46.56  L/kg (Kow method)
+      Log Koc:  1.668       (Kow method)
+
+ Aqueous Base/Acid-Catalyzed Hydrolysis (25 deg C) [HYDROWIN v2.00]:
+    Rate constants can NOT be estimated for this structure!
+
+ Bioaccumulation Estimates (BCFBAF v3.01):
+   Log BCF from regression-based method = 0.682 (BCF = 4.803 L/kg wet-wt)
+   Log Biotransformation Half-life (HL) = -1.4177 days (HL = 0.03822 days)
+   Log BCF Arnot-Gobas method (upper trophic) = 0.456 (BCF = 2.855)
+   Log BAF Arnot-Gobas method (upper trophic) = 0.456 (BAF = 2.855)
+       log Kow used: 1.54 (estimated)
+
+ Volatilization from Water:
+    Henry LC:  5.17E-010 atm-m3/mole  (estimated by Bond SAR Method)
+    Half-Life from Model River: 1.562E+006  hours   (6.509E+004 days)
+    Half-Life from Model Lake : 1.704E+007  hours   (7.101E+005 days)
+
+ Removal In Wastewater Treatment:
+    Total removal:               1.99  percent
+    Total biodegradation:        0.09  percent
+    Total sludge adsorption:     1.89  percent
+    Total to Air:                0.00  percent
+      (using 10000 hr Bio P,A,S)
+
+ Level III Fugacity Model: (MCI Method)
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       0.0036          1.3          1000       
+   Water     12              900          1000       
+   Soil      87.1            1.8e+003     1000       
+   Sediment  0.869           8.1e+003     0          
+     Persistence Time: 1.76e+003 hr
+
+ Level III Fugacity Model: (MCI Method with Water percents)
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       0.0036          1.3          1000       
+   Water     12              900          1000       
+     water     (12) 
+     biota     (2.08e-005) 
+     suspended sediment (0.0233) 
+   Soil      87.1            1.8e+003     1000       
+   Sediment  0.869           8.1e+003     0          
+     Persistence Time: 1.76e+003 hr
+
+ Level III Fugacity Model: (EQC Default)
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       0.00549         1.3          1000       
+   Water     32.6            900          1000       
+     water     (32.6) 
+     biota     (5.65e-005) 
+     suspended sediment (0.000695) 
+   Soil      67.3            1.8e+003     1000       
+   Sediment  0.0843          8.1e+003     0          
+     Persistence Time: 1.15e+003 hr
+
+
+
+========================
+
+
+SMILES : O=C(OC(=O)C(F)(F)F)C(F)(F)F
+CHEM   : R6S06R2
+MOL FOR: C4 F6 O3 
+MOL WT : 210.03
+------------------------------ EPI SUMMARY (v4.10) --------------------------
+ Physical Property Inputs:
+    Water Solubility (mg/L):   ------
+    Vapor Pressure (mm Hg) :   ------
+    Henry LC (atm-m3/mole) :   ------
+    Log Kow (octanol-water):   ------
+    Boiling Point (deg C)  :   ------
+    Melting Point (deg C)  :   ------
+
+ Log Octanol-Water Partition Coef (SRC):
+    Log Kow (KOWWIN v1.69 estimate) =  0.25
+
+ Boiling Pt, Melting Pt, Vapor Pressure Estimations (MPBPWIN v1.43):
+    Boiling Pt (deg C):  15.38  (Adapted Stein & Brown method)
+    Melting Pt (deg C):  -101.78  (Mean or Weighted MP)
+    VP(mm Hg,25 deg C):  1.08E+003  (Mean VP of Antoine & Grain methods)
+    VP (Pa, 25 deg C) :  1.44E+005  (Mean VP of Antoine & Grain methods)
+
+ Water Solubility Estimate from Log Kow (WSKOW v1.42):
+    Water Solubility at 25 deg C (mg/L):  2.357e+004
+       log Kow used: 0.25 (estimated)
+       no-melting pt equation used
+
+ Water Sol Estimate from Fragments:
+    Wat Sol (v1.01 est) =  4696 mg/L
+
+ ECOSAR Class Program (ECOSAR v1.11):
+    Class(es) found:
+       Neutral Organics
+
+ Henrys Law Constant (25 deg C) [HENRYWIN v3.20]:
+   Bond Method :   2.21E-003  atm-m3/mole  (2.24E+002 Pa-m3/mole)
+   Group Method:   Incomplete
+ For Henry LC Comparison Purposes:
+   User-Entered Henry LC:  not entered
+   Henrys LC [via VP/WSol estimate using User-Entered or Estimated values]:
+      HLC:  8.911E-003 atm-m3/mole  (9.029E+002 Pa-m3/mole)
+      VP:   1.08E+003 mm Hg (source: MPBPVP)
+      WS:   2.36E+004 mg/L (source: WSKOWWIN)
+
+ Log Octanol-Air Partition Coefficient (25 deg C) [KOAWIN v1.10]:
+  Log Kow used:  0.25  (KowWin est)
+  Log Kaw used:  -1.044  (HenryWin est)
+      Log Koa (KOAWIN v1.10 estimate):  1.294
+      Log Koa (experimental database):  None
+
+ Probability of Rapid Biodegradation (BIOWIN v4.10):
+   Biowin1 (Linear Model)         :  -0.3933
+   Biowin2 (Non-Linear Model)     :   0.0000
+ Expert Survey Biodegradation Results:
+   Biowin3 (Ultimate Survey Model):   1.7091  (recalcitrant)
+   Biowin4 (Primary Survey Model) :   2.9959  (weeks       )
+ MITI Biodegradation Probability:
+   Biowin5 (MITI Linear Model)    :   0.5514
+   Biowin6 (MITI Non-Linear Model):   0.0000
+ Anaerobic Biodegradation Probability:
+   Biowin7 (Anaerobic Linear Model):  0.8361
+ Ready Biodegradability Prediction:   NO
+
+Hydrocarbon Biodegradation (BioHCwin v1.01):
+    Structure incompatible with current estimation method!
+
+ Sorption to aerosols (25 Dec C)[AEROWIN v1.00]:
+  Vapor pressure (liquid/subcooled):  1.44E+005 Pa (1.08E+003 mm Hg)
+  Log Koa (Koawin est  ): 1.294
+   Kp (particle/gas partition coef. (m3/ug)):
+       Mackay model           :  2.08E-011 
+       Octanol/air (Koa) model:  4.83E-012 
+   Fraction sorbed to airborne particulates (phi):
+       Junge-Pankow model     :  7.53E-010 
+       Mackay model           :  1.67E-009 
+       Octanol/air (Koa) model:  3.86E-010 
+
+ Atmospheric Oxidation (25 deg C) [AopWin v1.92]:
+   Hydroxyl Radicals Reaction:
+      OVERALL OH Rate Constant =   0.0000 E-12 cm3/molecule-sec
+      Half-Life =   -------
+   Ozone Reaction:
+      No Ozone Reaction Estimation
+   Fraction sorbed to airborne particulates (phi):
+      1.21E-009 (Junge-Pankow, Mackay avg)
+      3.86E-010 (Koa method)
+    Note: the sorbed fraction may be resistant to atmospheric oxidation
+
+ Soil Adsorption Coefficient (KOCWIN v2.00):
+      Koc    :  10  L/kg (MCI method)
+      Log Koc:  1.000       (MCI method)
+      Koc    :  4.026  L/kg (Kow method)
+      Log Koc:  0.605       (Kow method)
+
+ Aqueous Base/Acid-Catalyzed Hydrolysis (25 deg C) [HYDROWIN v2.00]:
+  Total Kb for pH > 8 at 25 deg C :  4.751E+012  L/mol-sec
+  Kb Half-Life at pH 8:       0.000  seconds
+  Kb Half-Life at pH 7:       0.000  seconds
+    (Total Kb applies only to esters, carbmates, alkyl halides)
+
+ Bioaccumulation Estimates (BCFBAF v3.01):
+   Log BCF from regression-based method = 0.500 (BCF = 3.162 L/kg wet-wt)
+   Log Biotransformation Half-life (HL) = -0.7187 days (HL = 0.1911 days)
+   Log BCF Arnot-Gobas method (upper trophic) = 0.026 (BCF = 1.062)
+   Log BAF Arnot-Gobas method (upper trophic) = 0.026 (BAF = 1.062)
+       log Kow used: 0.25 (estimated)
+
+ Volatilization from Water:
+    Henry LC:  0.00221 atm-m3/mole  (estimated by Bond SAR Method)
+    Half-Life from Model River:      1.863  hours
+    Half-Life from Model Lake :      141.8  hours   (5.91 days)
+
+ Removal In Wastewater Treatment:
+    Total removal:              47.82  percent
+    Total biodegradation:        0.06  percent
+    Total sludge adsorption:     1.05  percent
+    Total to Air:               46.71  percent
+      (using 10000 hr Bio P,A,S)
+
+ Level III Fugacity Model: (MCI Method)
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       41.9            1e+005       1000       
+   Water     48.4            4.32e+003    1000       
+   Soil      9.53            8.64e+003    1000       
+   Sediment  0.119           3.89e+004    0          
+     Persistence Time: 210 hr
+
+ Level III Fugacity Model: (MCI Method with Water percents)
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       41.9            1e+005       1000       
+   Water     48.4            4.32e+003    1000       
+     water     (48.4) 
+     biota     (4.31e-006) 
+     suspended sediment (0.000726) 
+   Soil      9.53            8.64e+003    1000       
+   Sediment  0.119           3.89e+004    0          
+     Persistence Time: 210 hr
+
+ Level III Fugacity Model: (EQC Default)
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       43.6            1e+005       1000       
+   Water     50.3            4.32e+003    1000       
+     water     (50.3) 
+     biota     (4.47e-006) 
+     suspended sediment (5.5e-005) 
+   Soil      5.96            8.64e+003    1000       
+   Sediment  0.101           3.89e+004    0          
+     Persistence Time: 202 hr
+
+
+
+========================
+
+
+SMILES : CC1CN(C(=O)C(F)(F)F)CCN1
+CHEM   : R6S08P
+MOL FOR: C7 H11 F3 N2 O1 
+MOL WT : 196.17
+------------------------------ EPI SUMMARY (v4.10) --------------------------
+ Physical Property Inputs:
+    Water Solubility (mg/L):   ------
+    Vapor Pressure (mm Hg) :   ------
+    Henry LC (atm-m3/mole) :   ------
+    Log Kow (octanol-water):   ------
+    Boiling Point (deg C)  :   ------
+    Melting Point (deg C)  :   ------
+
+ Log Octanol-Water Partition Coef (SRC):
+    Log Kow (KOWWIN v1.69 estimate) =  0.36
+
+ Boiling Pt, Melting Pt, Vapor Pressure Estimations (MPBPWIN v1.43):
+    Boiling Pt (deg C):  244.32  (Adapted Stein & Brown method)
+    Melting Pt (deg C):  54.24  (Mean or Weighted MP)
+    VP(mm Hg,25 deg C):  0.0191  (Modified Grain method)
+    VP (Pa, 25 deg C) :  2.55  (Modified Grain method)
+    Subcooled liquid VP: 0.0356 mm Hg (25 deg C, Mod-Grain method)
+                       : 4.74 Pa (25 deg C, Mod-Grain method)
+
+ Water Solubility Estimate from Log Kow (WSKOW v1.42):
+    Water Solubility at 25 deg C (mg/L):  2.262e+004
+       log Kow used: 0.36 (estimated)
+       no-melting pt equation used
+
+ Water Sol Estimate from Fragments:
+    Wat Sol (v1.01 est) =  1e+006 mg/L
+
+ ECOSAR Class Program (ECOSAR v1.11):
+    Class(es) found:
+       Aliphatic Amines
+
+ Henrys Law Constant (25 deg C) [HENRYWIN v3.20]:
+   Bond Method :   7.45E-011  atm-m3/mole  (7.55E-006 Pa-m3/mole)
+   Group Method:   Incomplete
+ For Henry LC Comparison Purposes:
+   User-Entered Henry LC:  not entered
+   Henrys LC [via VP/WSol estimate using User-Entered or Estimated values]:
+      HLC:  2.180E-007 atm-m3/mole  (2.208E-002 Pa-m3/mole)
+      VP:   0.0191 mm Hg (source: MPBPVP)
+      WS:   2.26E+004 mg/L (source: WSKOWWIN)
+
+ Log Octanol-Air Partition Coefficient (25 deg C) [KOAWIN v1.10]:
+  Log Kow used:  0.36  (KowWin est)
+  Log Kaw used:  -8.516  (HenryWin est)
+      Log Koa (KOAWIN v1.10 estimate):  8.876
+      Log Koa (experimental database):  None
+
+ Probability of Rapid Biodegradation (BIOWIN v4.10):
+   Biowin1 (Linear Model)         :   0.4977
+   Biowin2 (Non-Linear Model)     :   0.1617
+ Expert Survey Biodegradation Results:
+   Biowin3 (Ultimate Survey Model):   2.2229  (months      )
+   Biowin4 (Primary Survey Model) :   3.5390  (days-weeks  )
+ MITI Biodegradation Probability:
+   Biowin5 (MITI Linear Model)    :   0.5124
+   Biowin6 (MITI Non-Linear Model):   0.0000
+ Anaerobic Biodegradation Probability:
+   Biowin7 (Anaerobic Linear Model):  0.0453
+ Ready Biodegradability Prediction:   NO
+
+Hydrocarbon Biodegradation (BioHCwin v1.01):
+    Structure incompatible with current estimation method!
+
+ Sorption to aerosols (25 Dec C)[AEROWIN v1.00]:
+  Vapor pressure (liquid/subcooled):  4.75 Pa (0.0356 mm Hg)
+  Log Koa (Koawin est  ): 8.876
+   Kp (particle/gas partition coef. (m3/ug)):
+       Mackay model           :  6.32E-007 
+       Octanol/air (Koa) model:  0.000185 
+   Fraction sorbed to airborne particulates (phi):
+       Junge-Pankow model     :  2.28E-005 
+       Mackay model           :  5.06E-005 
+       Octanol/air (Koa) model:  0.0145 
+
+ Atmospheric Oxidation (25 deg C) [AopWin v1.92]:
+   Hydroxyl Radicals Reaction:
+      OVERALL OH Rate Constant =  42.4633 E-12 cm3/molecule-sec
+      Half-Life =     0.252 Days (12-hr day; 1.5E6 OH/cm3)
+      Half-Life =     3.023 Hrs
+   Ozone Reaction:
+      No Ozone Reaction Estimation
+   Fraction sorbed to airborne particulates (phi):
+      3.67E-005 (Junge-Pankow, Mackay avg)
+      0.0145 (Koa method)
+    Note: the sorbed fraction may be resistant to atmospheric oxidation
+
+ Soil Adsorption Coefficient (KOCWIN v2.00):
+      Koc    :  63.37  L/kg (MCI method)
+      Log Koc:  1.802       (MCI method)
+      Koc    :  10.8  L/kg (Kow method)
+      Log Koc:  1.033       (Kow method)
+
+ Aqueous Base/Acid-Catalyzed Hydrolysis (25 deg C) [HYDROWIN v2.00]:
+    Rate constants can NOT be estimated for this structure!
+
+ Bioaccumulation Estimates (BCFBAF v3.01):
+   Log BCF from regression-based method = 0.500 (BCF = 3.162 L/kg wet-wt)
+   Log Biotransformation Half-life (HL) = -0.9325 days (HL = 0.1168 days)
+   Log BCF Arnot-Gobas method (upper trophic) = 0.039 (BCF = 1.093)
+   Log BAF Arnot-Gobas method (upper trophic) = 0.039 (BAF = 1.093)
+       log Kow used: 0.36 (estimated)
+
+ Volatilization from Water:
+    Henry LC:  7.45E-011 atm-m3/mole  (estimated by Bond SAR Method)
+    Half-Life from Model River: 1.101E+007  hours   (4.586E+005 days)
+    Half-Life from Model Lake : 1.201E+008  hours   (5.003E+006 days)
+
+ Removal In Wastewater Treatment:
+    Total removal:               1.86  percent
+    Total biodegradation:        0.09  percent
+    Total sludge adsorption:     1.76  percent
+    Total to Air:                0.00  percent
+      (using 10000 hr Bio P,A,S)
+
+ Level III Fugacity Model: (MCI Method)
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       0.000488        6.05         1000       
+   Water     19.4            1.44e+003    1000       
+   Soil      80.5            2.88e+003    1000       
+   Sediment  0.0985          1.3e+004     0          
+     Persistence Time: 2.08e+003 hr
+
+ Level III Fugacity Model: (MCI Method with Water percents)
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       0.000488        6.05         1000       
+   Water     19.4            1.44e+003    1000       
+     water     (19.4) 
+     biota     (2.22e-006) 
+     suspended sediment (0.00184) 
+   Soil      80.5            2.88e+003    1000       
+   Sediment  0.0985          1.3e+004     0          
+     Persistence Time: 2.08e+003 hr
+
+ Level III Fugacity Model: (EQC Default)
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       0.000846        6.05         1000       
+   Water     47.9            1.44e+003    1000       
+     water     (47.9) 
+     biota     (5.49e-006) 
+     suspended sediment (6.75e-005) 
+   Soil      52              2.88e+003    1000       
+   Sediment  0.0952          1.3e+004     0          
+     Persistence Time: 1.2e+003 hr
+
+
+
+========================
+
+
+SMILES : Cc3ccnc(C(C)C)c3N1C(=O)N=C(N4CCN(C(=O)C(F)(F)F)CC4C)c2cc(F)c(CL)nc21
+CHEM   : R6S09P
+MOL FOR: C23 H23 CL1 F4 N6 O2 
+MOL WT : 526.92
+------------------------------ EPI SUMMARY (v4.10) --------------------------
+ Physical Property Inputs:
+    Water Solubility (mg/L):   ------
+    Vapor Pressure (mm Hg) :   ------
+    Henry LC (atm-m3/mole) :   ------
+    Log Kow (octanol-water):   ------
+    Boiling Point (deg C)  :   ------
+    Melting Point (deg C)  :   ------
+
+ Log Octanol-Water Partition Coef (SRC):
+    Log Kow (KOWWIN v1.69 estimate) =  4.65
+
+ Boiling Pt, Melting Pt, Vapor Pressure Estimations (MPBPWIN v1.43):
+    Boiling Pt (deg C):  583.23  (Adapted Stein & Brown method)
+    Melting Pt (deg C):  251.48  (Mean or Weighted MP)
+    VP(mm Hg,25 deg C):  6.92E-013  (Modified Grain method)
+    VP (Pa, 25 deg C) :  9.22E-011  (Modified Grain method)
+    Subcooled liquid VP: 2.02E-010 mm Hg (25 deg C, Mod-Grain method)
+                       : 2.69E-008 Pa (25 deg C, Mod-Grain method)
+
+ Water Solubility Estimate from Log Kow (WSKOW v1.42):
+    Water Solubility at 25 deg C (mg/L):  0.05181
+       log Kow used: 4.65 (estimated)
+       no-melting pt equation used
+
+ Water Sol Estimate from Fragments:
+    Wat Sol (v1.01 est) =  2.8218 mg/L
+
+ ECOSAR Class Program (ECOSAR v1.11):
+    Class(es) found:
+       Aliphatic Amines
+       Halopyrdines 
+
+ Henrys Law Constant (25 deg C) [HENRYWIN v3.20]:
+   Bond Method :   1.08E-019  atm-m3/mole  (1.10E-014 Pa-m3/mole)
+   Group Method:   Incomplete
+ For Henry LC Comparison Purposes:
+   User-Entered Henry LC:  not entered
+   Henrys LC [via VP/WSol estimate using User-Entered or Estimated values]:
+      HLC:  9.260E-012 atm-m3/mole  (9.383E-007 Pa-m3/mole)
+      VP:   6.92E-013 mm Hg (source: MPBPVP)
+      WS:   0.0518 mg/L (source: WSKOWWIN)
+
+ Log Octanol-Air Partition Coefficient (25 deg C) [KOAWIN v1.10]:
+  Log Kow used:  4.65  (KowWin est)
+  Log Kaw used:  -17.355  (HenryWin est)
+      Log Koa (KOAWIN v1.10 estimate):  22.005
+      Log Koa (experimental database):  None
+
+ Probability of Rapid Biodegradation (BIOWIN v4.10):
+   Biowin1 (Linear Model)         :  -1.0058
+   Biowin2 (Non-Linear Model)     :   0.0000
+ Expert Survey Biodegradation Results:
+   Biowin3 (Ultimate Survey Model):   0.2760  (recalcitrant)
+   Biowin4 (Primary Survey Model) :   2.6921  (weeks-months)
+ MITI Biodegradation Probability:
+   Biowin5 (MITI Linear Model)    :  -0.0352
+   Biowin6 (MITI Non-Linear Model):   0.0000
+ Anaerobic Biodegradation Probability:
+   Biowin7 (Anaerobic Linear Model): -0.1507
+ Ready Biodegradability Prediction:   NO
+
+Hydrocarbon Biodegradation (BioHCwin v1.01):
+    Structure incompatible with current estimation method!
+
+ Sorption to aerosols (25 Dec C)[AEROWIN v1.00]:
+  Vapor pressure (liquid/subcooled):  2.69E-008 Pa (2.02E-010 mm Hg)
+  Log Koa (Koawin est  ): 22.005
+   Kp (particle/gas partition coef. (m3/ug)):
+       Mackay model           :  111 
+       Octanol/air (Koa) model:  2.48E+009 
+   Fraction sorbed to airborne particulates (phi):
+       Junge-Pankow model     :  1 
+       Mackay model           :  1 
+       Octanol/air (Koa) model:  1 
+
+ Atmospheric Oxidation (25 deg C) [AopWin v1.92]:
+   Hydroxyl Radicals Reaction:
+      OVERALL OH Rate Constant =  50.0858 E-12 cm3/molecule-sec
+      Half-Life =     0.214 Days (12-hr day; 1.5E6 OH/cm3)
+      Half-Life =     2.563 Hrs
+   Ozone Reaction:
+      No Ozone Reaction Estimation
+   Fraction sorbed to airborne particulates (phi):
+      1 (Junge-Pankow, Mackay avg)
+      1 (Koa method)
+    Note: the sorbed fraction may be resistant to atmospheric oxidation
+
+ Soil Adsorption Coefficient (KOCWIN v2.00):
+      Koc    :  4.06E+005  L/kg (MCI method)
+      Log Koc:  5.609       (MCI method)
+      Koc    :  4943  L/kg (Kow method)
+      Log Koc:  3.694       (Kow method)
+
+ Aqueous Base/Acid-Catalyzed Hydrolysis (25 deg C) [HYDROWIN v2.00]:
+    Rate constants can NOT be estimated for this structure!
+
+ Bioaccumulation Estimates (BCFBAF v3.01):
+   Log BCF from regression-based method = 2.732 (BCF = 539.7 L/kg wet-wt)
+   Log Biotransformation Half-life (HL) = -2.1100 days (HL = 0.007762 days)
+   Log BCF Arnot-Gobas method (upper trophic) = 1.100 (BCF = 12.59)
+   Log BAF Arnot-Gobas method (upper trophic) = 1.100 (BAF = 12.59)
+       log Kow used: 4.65 (estimated)
+
+ Volatilization from Water:
+    Henry LC:  1.08E-019 atm-m3/mole  (estimated by Bond SAR Method)
+    Half-Life from Model River: 1.244E+016  hours   (5.185E+014 days)
+    Half-Life from Model Lake : 1.358E+017  hours   (5.656E+015 days)
+
+ Removal In Wastewater Treatment:
+    Total removal:              63.62  percent
+    Total biodegradation:        0.58  percent
+    Total sludge adsorption:    63.05  percent
+    Total to Air:                0.00  percent
+      (using 10000 hr Bio P,A,S)
+
+ Level III Fugacity Model: (MCI Method)
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       8.46e-010       5.13         1000       
+   Water     1.18            4.32e+003    1000       
+   Soil      60.4            8.64e+003    1000       
+   Sediment  38.4            3.89e+004    0          
+     Persistence Time: 1.3e+004 hr
+
+ Level III Fugacity Model: (MCI Method with Water percents)
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       8.46e-010       5.13         1000       
+   Water     1.18            4.32e+003    1000       
+     water     (0.731) 
+     biota     (0.00163) 
+     suspended sediment (0.445) 
+   Soil      60.4            8.64e+003    1000       
+   Sediment  38.4            3.89e+004    0          
+     Persistence Time: 1.3e+004 hr
+
+ Level III Fugacity Model: (EQC Default)
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       1.26e-009       5.13         1000       
+   Water     3.41            4.32e+003    1000       
+     water     (3.31) 
+     biota     (0.00739) 
+     suspended sediment (0.0909) 
+   Soil      89.2            8.64e+003    1000       
+   Sediment  7.42            3.89e+004    0          
+     Persistence Time: 8.78e+003 hr
+
+
+
+========================
+
+
+SMILES : Cc3ccnc(C(C)C)c3N1C(=O)N=C(N4CCNCC4C)c2cc(F)c(CL)nc21
+CHEM   : R6S10P
+MOL FOR: C21 H24 CL1 F1 N6 O1 
+MOL WT : 430.92
+------------------------------ EPI SUMMARY (v4.10) --------------------------
+ Physical Property Inputs:
+    Water Solubility (mg/L):   ------
+    Vapor Pressure (mm Hg) :   ------
+    Henry LC (atm-m3/mole) :   ------
+    Log Kow (octanol-water):   ------
+    Boiling Point (deg C)  :   ------
+    Melting Point (deg C)  :   ------
+
+ Log Octanol-Water Partition Coef (SRC):
+    Log Kow (KOWWIN v1.69 estimate) =  3.91
+
+ Boiling Pt, Melting Pt, Vapor Pressure Estimations (MPBPWIN v1.43):
+    Boiling Pt (deg C):  543.87  (Adapted Stein & Brown method)
+    Melting Pt (deg C):  233.09  (Mean or Weighted MP)
+    VP(mm Hg,25 deg C):  1.2E-011  (Modified Grain method)
+    VP (Pa, 25 deg C) :  1.6E-009  (Modified Grain method)
+    Subcooled liquid VP: 2.09E-009 mm Hg (25 deg C, Mod-Grain method)
+                       : 2.79E-007 Pa (25 deg C, Mod-Grain method)
+
+ Water Solubility Estimate from Log Kow (WSKOW v1.42):
+    Water Solubility at 25 deg C (mg/L):  0.9073
+       log Kow used: 3.91 (estimated)
+       no-melting pt equation used
+
+ Water Sol Estimate from Fragments:
+    Wat Sol (v1.01 est) =  200.82 mg/L
+
+ ECOSAR Class Program (ECOSAR v1.11):
+    Class(es) found:
+       Aliphatic Amines
+       Halopyrdines 
+
+ Henrys Law Constant (25 deg C) [HENRYWIN v3.20]:
+   Bond Method :   4.25E-018  atm-m3/mole  (4.30E-013 Pa-m3/mole)
+   Group Method:   Incomplete
+ For Henry LC Comparison Purposes:
+   User-Entered Henry LC:  not entered
+   Henrys LC [via VP/WSol estimate using User-Entered or Estimated values]:
+      HLC:  7.499E-012 atm-m3/mole  (7.599E-007 Pa-m3/mole)
+      VP:   1.2E-011 mm Hg (source: MPBPVP)
+      WS:   0.907 mg/L (source: WSKOWWIN)
+
+ Log Octanol-Air Partition Coefficient (25 deg C) [KOAWIN v1.10]:
+  Log Kow used:  3.91  (KowWin est)
+  Log Kaw used:  -15.760  (HenryWin est)
+      Log Koa (KOAWIN v1.10 estimate):  19.670
+      Log Koa (experimental database):  None
+
+ Probability of Rapid Biodegradation (BIOWIN v4.10):
+   Biowin1 (Linear Model)         :  -0.4960
+   Biowin2 (Non-Linear Model)     :   0.0000
+ Expert Survey Biodegradation Results:
+   Biowin3 (Ultimate Survey Model):   1.0798  (recalcitrant)
+   Biowin4 (Primary Survey Model) :   2.9429  (weeks       )
+ MITI Biodegradation Probability:
+   Biowin5 (MITI Linear Model)    :  -0.0943
+   Biowin6 (MITI Non-Linear Model):   0.0000
+ Anaerobic Biodegradation Probability:
+   Biowin7 (Anaerobic Linear Model):  0.5945
+ Ready Biodegradability Prediction:   NO
+
+Hydrocarbon Biodegradation (BioHCwin v1.01):
+    Structure incompatible with current estimation method!
+
+ Sorption to aerosols (25 Dec C)[AEROWIN v1.00]:
+  Vapor pressure (liquid/subcooled):  2.79E-007 Pa (2.09E-009 mm Hg)
+  Log Koa (Koawin est  ): 19.670
+   Kp (particle/gas partition coef. (m3/ug)):
+       Mackay model           :  10.8 
+       Octanol/air (Koa) model:  1.15E+007 
+   Fraction sorbed to airborne particulates (phi):
+       Junge-Pankow model     :  0.997 
+       Mackay model           :  0.999 
+       Octanol/air (Koa) model:  1 
+
+ Atmospheric Oxidation (25 deg C) [AopWin v1.92]:
+   Hydroxyl Radicals Reaction:
+      OVERALL OH Rate Constant = 191.0336 E-12 cm3/molecule-sec
+      Half-Life =     0.056 Days (12-hr day; 1.5E6 OH/cm3)
+      Half-Life =     0.672 Hrs
+   Ozone Reaction:
+      No Ozone Reaction Estimation
+   Fraction sorbed to airborne particulates (phi):
+      0.998 (Junge-Pankow, Mackay avg)
+      1 (Koa method)
+    Note: the sorbed fraction may be resistant to atmospheric oxidation
+
+ Soil Adsorption Coefficient (KOCWIN v2.00):
+      Koc    :  2.112E+005  L/kg (MCI method)
+      Log Koc:  5.325       (MCI method)
+      Koc    :  1943  L/kg (Kow method)
+      Log Koc:  3.288       (Kow method)
+
+ Aqueous Base/Acid-Catalyzed Hydrolysis (25 deg C) [HYDROWIN v2.00]:
+    Rate constants can NOT be estimated for this structure!
+
+ Bioaccumulation Estimates (BCFBAF v3.01):
+   Log BCF from regression-based method = 2.244 (BCF = 175.4 L/kg wet-wt)
+   Log Biotransformation Half-life (HL) = -1.7287 days (HL = 0.01868 days)
+   Log BCF Arnot-Gobas method (upper trophic) = 0.940 (BCF = 8.702)
+   Log BAF Arnot-Gobas method (upper trophic) = 0.940 (BAF = 8.702)
+       log Kow used: 3.91 (estimated)
+
+ Volatilization from Water:
+    Henry LC:  4.25E-018 atm-m3/mole  (estimated by Bond SAR Method)
+    Half-Life from Model River:  2.86E+014  hours   (1.192E+013 days)
+    Half-Life from Model Lake :  3.12E+015  hours   (1.3E+014 days)
+
+ Removal In Wastewater Treatment:
+    Total removal:              26.13  percent
+    Total biodegradation:        0.29  percent
+    Total sludge adsorption:    25.84  percent
+    Total to Air:                0.00  percent
+      (using 10000 hr Bio P,A,S)
+
+ Level III Fugacity Model: (MCI Method)
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       3.18e-009       1.34         1000       
+   Water     1.58            4.32e+003    1000       
+   Soil      65.7            8.64e+003    1000       
+   Sediment  32.7            3.89e+004    0          
+     Persistence Time: 1.2e+004 hr
+
+ Level III Fugacity Model: (MCI Method with Water percents)
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       3.18e-009       1.34         1000       
+   Water     1.58            4.32e+003    1000       
+     water     (1.2) 
+     biota     (0.000487) 
+     suspended sediment (0.38) 
+   Soil      65.7            8.64e+003    1000       
+   Sediment  32.7            3.89e+004    0          
+     Persistence Time: 1.2e+004 hr
+
+ Level III Fugacity Model: (EQC Default)
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       4.74e-009       1.34         1000       
+   Water     4.15            4.32e+003    1000       
+     water     (4.12) 
+     biota     (0.00168) 
+     suspended sediment (0.0206) 
+   Soil      94.5            8.64e+003    1000       
+   Sediment  1.4             3.89e+004    0          
+     Persistence Time: 8.04e+003 hr
+
+
+
+========================
+
+
+SMILES : C=CC(=O)O
+CHEM   : R6S11R1
+MOL FOR: C3 H4 O2 
+MOL WT : 72.06
+------------------------------ EPI SUMMARY (v4.10) --------------------------
+ Physical Property Inputs:
+    Water Solubility (mg/L):   ------
+    Vapor Pressure (mm Hg) :   ------
+    Henry LC (atm-m3/mole) :   ------
+    Log Kow (octanol-water):   ------
+    Boiling Point (deg C)  :   ------
+    Melting Point (deg C)  :   ------
+
+ Log Octanol-Water Partition Coef (SRC):
+    Log Kow (KOWWIN v1.69 estimate) =  0.44
+
+ Boiling Pt, Melting Pt, Vapor Pressure Estimations (MPBPWIN v1.43):
+    Boiling Pt (deg C):  143.35  (Adapted Stein & Brown method)
+    Melting Pt (deg C):  -10.35  (Mean or Weighted MP)
+    VP(mm Hg,25 deg C):  5.45  (Mean VP of Antoine & Grain methods)
+    VP (Pa, 25 deg C) :  727  (Mean VP of Antoine & Grain methods)
+
+ Water Solubility Estimate from Log Kow (WSKOW v1.42):
+    Water Solubility at 25 deg C (mg/L):  1.403e+005
+       log Kow used: 0.44 (estimated)
+       no-melting pt equation used
+
+ Water Sol Estimate from Fragments:
+    Wat Sol (v1.01 est) =  53468 mg/L
+
+ ECOSAR Class Program (ECOSAR v1.11):
+    Class(es) found:
+       Neutral Organics-acid
+
+ Henrys Law Constant (25 deg C) [HENRYWIN v3.20]:
+   Bond Method :   2.89E-007  atm-m3/mole  (2.93E-002 Pa-m3/mole)
+   Group Method:   1.17E-007  atm-m3/mole  (1.19E-002 Pa-m3/mole)
+ For Henry LC Comparison Purposes:
+   User-Entered Henry LC:  not entered
+   Henrys LC [via VP/WSol estimate using User-Entered or Estimated values]:
+      HLC:  3.683E-006 atm-m3/mole  (3.732E-001 Pa-m3/mole)
+      VP:   5.45 mm Hg (source: MPBPVP)
+      WS:   1.4E+005 mg/L (source: WSKOWWIN)
+
+ Log Octanol-Air Partition Coefficient (25 deg C) [KOAWIN v1.10]:
+  Log Kow used:  0.35  (exp database)
+  Log Kaw used:  -4.928  (HenryWin est)
+      Log Koa (KOAWIN v1.10 estimate):  5.278
+      Log Koa (experimental database):  None
+
+ Probability of Rapid Biodegradation (BIOWIN v4.10):
+   Biowin1 (Linear Model)         :   0.7859
+   Biowin2 (Non-Linear Model)     :   0.9327
+ Expert Survey Biodegradation Results:
+   Biowin3 (Ultimate Survey Model):   3.4045  (days-weeks  )
+   Biowin4 (Primary Survey Model) :   4.1293  (days        )
+ MITI Biodegradation Probability:
+   Biowin5 (MITI Linear Model)    :   0.7393
+   Biowin6 (MITI Non-Linear Model):   0.9028
+ Anaerobic Biodegradation Probability:
+   Biowin7 (Anaerobic Linear Model):  0.8023
+ Ready Biodegradability Prediction:   YES
+
+Hydrocarbon Biodegradation (BioHCwin v1.01):
+    Structure incompatible with current estimation method!
+
+ Sorption to aerosols (25 Dec C)[AEROWIN v1.00]:
+  Vapor pressure (liquid/subcooled):  667 Pa (5 mm Hg)
+  Log Koa (Koawin est  ): 5.278
+   Kp (particle/gas partition coef. (m3/ug)):
+       Mackay model           :  4.5E-009 
+       Octanol/air (Koa) model:  4.66E-008 
+   Fraction sorbed to airborne particulates (phi):
+       Junge-Pankow model     :  1.63E-007 
+       Mackay model           :  3.6E-007 
+       Octanol/air (Koa) model:  3.72E-006 
+
+ Atmospheric Oxidation (25 deg C) [AopWin v1.92]:
+   Hydroxyl Radicals Reaction:
+      OVERALL OH Rate Constant =   9.7250 E-12 cm3/molecule-sec
+      Half-Life =     1.100 Days (12-hr day; 1.5E6 OH/cm3)
+      Half-Life =    13.198 Hrs
+   Ozone Reaction:
+      OVERALL Ozone Rate Constant =     0.175000 E-17 cm3/molecule-sec
+      Half-Life =     6.549 Days (at 7E11 mol/cm3)
+   Fraction sorbed to airborne particulates (phi):
+      2.61E-007 (Junge-Pankow, Mackay avg)
+      3.72E-006 (Koa method)
+    Note: the sorbed fraction may be resistant to atmospheric oxidation
+
+ Soil Adsorption Coefficient (KOCWIN v2.00):
+      Koc    :  1.44  L/kg (MCI method)
+      Log Koc:  0.158       (MCI method)
+      Koc    :  2.235  L/kg (Kow method)
+      Log Koc:  0.349       (Kow method)
+
+ Aqueous Base/Acid-Catalyzed Hydrolysis (25 deg C) [HYDROWIN v2.00]:
+    Rate constants can NOT be estimated for this structure!
+
+ Bioaccumulation Estimates (BCFBAF v3.01):
+   Log BCF from regression-based method = 0.500 (BCF = 3.162 L/kg wet-wt)
+   Log Biotransformation Half-life (HL) = -0.9093 days (HL = 0.1232 days)
+   Log BCF Arnot-Gobas method (upper trophic) = 0.056 (BCF = 1.138)
+   Log BAF Arnot-Gobas method (upper trophic) = 0.056 (BAF = 1.138)
+       log Kow used: 0.44 (estimated)
+
+ Volatilization from Water:
+    Henry LC:  1.17E-007 atm-m3/mole  (estimated by Group SAR Method)
+    Half-Life from Model River:       4249  hours   (177 days)
+    Half-Life from Model Lake : 4.642E+004  hours   (1934 days)
+
+ Removal In Wastewater Treatment:
+    Total removal:               1.86  percent
+    Total biodegradation:        0.09  percent
+    Total sludge adsorption:     1.77  percent
+    Total to Air:                0.01  percent
+      (using 10000 hr Bio P,A,S)
+
+ Level III Fugacity Model: (MCI Method)
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       1.9             22.6         1000       
+   Water     37.8            208          1000       
+   Soil      60.3            416          1000       
+   Sediment  0.0674          1.87e+003    0          
+     Persistence Time: 293 hr
+
+ Level III Fugacity Model: (MCI Method with Water percents)
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       1.9             22.6         1000       
+   Water     37.8            208          1000       
+     water     (37.8) 
+     biota     (5.2e-006) 
+     suspended sediment (8.16e-005) 
+   Soil      60.3            416          1000       
+   Sediment  0.0674          1.87e+003    0          
+     Persistence Time: 293 hr
+
+ Level III Fugacity Model: (EQC Default)
+           Mass Amount    Half-Life    Emissions
+            (percent)        (hr)       (kg/hr)
+   Air       1.9             22.6         1000       
+   Water     38              208          1000       
+     water     (38) 
+     biota     (5.24e-006) 
+     suspended sediment (6.44e-005) 
+   Soil      60              416          1000       
+   Sediment  0.0674          1.87e+003    0          
+     Persistence Time: 292 hr
+
+
+
+========================
+

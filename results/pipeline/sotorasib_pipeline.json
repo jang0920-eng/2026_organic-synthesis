@@ -1,5 +1,5 @@
 {
-  "target": "Sotorasib (AMG 510)",
+  "target": "소토라십(Sotorasib, AMG 510)",
   "target_smiles": "C[C@H]1CN(CCN1C2=NC(=O)N(C3=NC(=C(C=C32)F)C4=C(C=CC=C4F)O)C5=C(C=CN=C5C(C)C)C)C(=O)C=C",
   "pubchem_cid": 137278711,
   "route_source": "results/sotorasib_trees_v4.json",

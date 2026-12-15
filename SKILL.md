@@ -388,10 +388,31 @@ gdown "https://drive.google.com/uc?id=1gFV2KdVKaLCTeb3nrzopyYHXbM0G_cr_" -O outp
      `MPBPNT.exe`다. .NET Framework 3.5가 필요하다.
    - 2017 업데이트는 파일을 덮어쓰는 방식이다. 설치 뒤에 적용한다.
    - **배치 실행에 명령줄 스위치가 없다.** 입력 파일 생성과 결과 파싱만 스크립트로
-     하고, 실행은 GUI에서 `Batch` → `SMILES`로 입력 파일을 고른 뒤
-     `Proceed With Batch Operation`을 누른다. 입력 형식은 `SMILES 이름` 한 줄씩이다.
+     하고, 실행은 GUI에서 한다. 입력 형식은 `SMILES 이름` 한 줄씩이다.
+
+   GUI 배치 절차는 다음 순서다.
+
+   1. `Output` → `Generate Tabout.txt File`을 켠다. 체크 상자를 켜고 `Close`.
+      이것을 켜야 탭 구분 결과 파일이 나와서 파싱할 수 있다.
+   2. `ShowStructure` → `Do Not Show Structure Window with Results`.
+      구조 창이 구조마다 뜨면 배치가 느려진다.
+   3. `BatchMode` → `Batch File Input using SMILES Strings` (F5).
+   4. 형식은 **StringFormat**을 고른다 (`SMILES 이름` 형식이다).
+   5. 입력 파일로 `results/epi/smile_inp.txt`를 고른다.
+   6. `Batch Run Message`에서 파일 경로를 확인하고 `Continue`.
+   7. `Mark Batch Options`에서 `Summary Output`이 켜진 것을 확인하고 `Start Batch`.
+
+   - **출력은 EPI Suite 설치 폴더가 아니라 프로세스의 작업 디렉터리에 떨어진다.**
+     `EPIBAT01.OUT`(원문)과 `tabout.txt`(탭 구분)를 `results/epi/`로 옮긴 뒤
+     `python scripts/parse_epi_output.py`로 `epi_summary.json`을 만든다.
+     같은 폴더에 `summary`, `vpbpmp`, `xsmiles` 같은 중간 파일도 함께 생기는데
+     전부 지워도 된다.
+   - 배치가 도는 동안 창이 응답하지 않는다. 계산이 UI 스레드에서 돌기 때문이고
+     멈춘 것이 아니다. 구조 27개가 약 1분이다.
    - 값을 쓸 때는 7.4절의 사용 범위를 지킨다. ESTIMATED와 EXPERIMENTAL을 구분하고
-     어느 모델로 계산했는지 모델명까지 적는다.
+     어느 모델로 계산했는지 모델명까지 적는다. `tabout.txt`의 `Measured` 열이
+     비어 있으면 그 구조는 PhysProp 데이터베이스에 없는 것이고, 추정값을 맞춰 볼
+     실험값이 없다는 뜻이다. 그 사실을 함께 적는다.
    - EPA는 다운로드판 v4.11의 실행 문제를 공지하고 웹 버전을 안내한다. 다만 설치된
      프로그램은 창 제목에 스스로를 `EPI v4.10`으로 표시한다. 버전을 적을 때는
      배포 파일 기준(4.11)과 프로그램 표시(4.10)가 다르다는 것을 함께 밝힌다.

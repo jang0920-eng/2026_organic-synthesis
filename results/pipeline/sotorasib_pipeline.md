@@ -1,6 +1,6 @@
 # 소토라십 — 경로·조건·수율 통합 결과
 
-대상: Sotorasib (AMG 510) (PubChem CID 137278711)
+대상: 소토라십(Sotorasib, AMG 510) (PubChem CID 137278711)
 
 경로는 AiZynthFinder v4, 조건은 Parrot과 ASKCOS, 수율은 Yield-BERT와 DRFP다.
 **온도는 ASKCOS만 낸다.** `!` 표시는 예측 온도가 용매 끓는점을 넘어
