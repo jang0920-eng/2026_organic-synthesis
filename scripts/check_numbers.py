@@ -7,9 +7,14 @@
 
 
 출처
-    수업에서 배포된 후처리 스크립트를 그대로 썼다. 폴더 구조에 의존하지 않고
+    수업에서 배포된 후처리 스크립트를 바탕으로 한다. 폴더 구조에 의존하지 않고
     --dir 아래의 json·csv·md를 전부 훑으므로 이 프로젝트의 results/ 구성에
-    수정 없이 쓸 수 있다.
+    그대로 쓸 수 있다. 두 가지를 더했다.
+
+    1. 콘솔 출력을 UTF-8로 재설정한다. cp949 콘솔에서는 결과가 깨져 나왔다.
+    2. 조립되지 않은 보고서를 거른다. 이 검사는 "적힌 수치에 근거가 있는가"만
+       보므로, 본문이 비어 있으면 검사할 수치가 없어 항상 통과한다. 재현성
+       시험에서 제목 한 줄짜리 보고서가 이 검사를 통과한 적이 있다.
 
 사용: python check_numbers.py --report report/report.md --dir results/propranolol
 """
@@ -17,6 +22,11 @@ import argparse
 import re
 import sys
 from pathlib import Path
+
+sys.stdout.reconfigure(encoding="utf-8")
+
+# 장이 이보다 적으면 보고서가 조립되지 않은 것으로 본다.
+MIN_CHAPTERS = 5
 
 DECIMAL = re.compile(r"(?<![\w.])[-−–]?(\d+\.\d+)(?![\w.])")
 INTEGER = re.compile(r"(?<![\w.-])(\d{2,})(?![\w.])")
@@ -50,8 +60,10 @@ def main():
 
     decimals, integers = source_numbers(args.dir)
     rounded = {}
-    bad, checked = [], 0
+    bad, checked, chapters = [], 0, 0
     for no, raw in enumerate(args.report.read_text(encoding="utf-8").splitlines(), 1):
+        if raw.startswith("## "):
+            chapters += 1
         line = clean(raw)
         for m in DECIMAL.finditer(line):
             token = m.group(1)
@@ -69,6 +81,12 @@ def main():
                 if token not in integers:
                     bad.append((no, token, raw.strip()))
     print("확인한 수치 %d개, 근거를 찾지 못한 수치 %d개" % (checked, len(bad)))
+    if chapters < MIN_CHAPTERS:
+        print("검사 무효 — 보고서에 장(`## `)이 %d개뿐이다 (최소 %d개)."
+              % (chapters, MIN_CHAPTERS))
+        print("  본문이 없으면 검사할 수치가 없어 이 검사는 늘 통과한다.")
+        print("  먼저 python scripts/generate_report.py 로 장을 생성한다.")
+        sys.exit(1)
     for no, token, text in bad:
         print("  %d줄  %s  ← %s" % (no, token, text[:90]))
     sys.exit(1 if bad else 0)

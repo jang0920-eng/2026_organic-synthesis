@@ -979,12 +979,22 @@ def assemble():
             continue  # 선택 항목
         else:
             missing.append(no)
+    # 장 파일이 없는데도 조립이 성공으로 끝나던 때가 있었다. 그러면 제목 한 줄짜리
+    # 파일이 report_v1.md 자리에 덮어써지고, 그 뒤 docx 변환과 수치 검산까지
+    # 전부 통과한다 (적힌 수치가 없으면 근거를 찾지 못한 수치도 없다).
+    # 빠진 장이 있으면 쓰지 않고 멈춘다.
+    if missing:
+        print(f"\n조립 중단 — 장 파일이 없다: {missing}")
+        print(f"  찾은 위치: {CHAPTER_DIR}")
+        print("  먼저 해당 장을 생성한다: "
+              f"python scripts/generate_report.py --chapter {' '.join(map(str, missing))}")
+        print("  기존 report_v1.md는 건드리지 않았다.")
+        sys.exit(1)
+
     out = OUTDIR / "report_v1.md"
     out.write_text("\n".join(parts), encoding="utf-8")
     words = len(out.read_text(encoding="utf-8"))
     print(f"\n보고서 조립 완료: {out} ({words:,}자)")
-    if missing:
-        print(f"  빠진 장: {missing}")
     if ragged:
         print(f"  잘린 표: {ragged}건 — 위 경고의 장을 다시 생성한다.")
 

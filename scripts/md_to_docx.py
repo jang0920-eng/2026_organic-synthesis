@@ -190,9 +190,24 @@ def split_row(line):
     return [c.strip() for c in line.strip().strip("|").split("|")]
 
 
+#  장이 하나도 없는 마크다운도 그대로 docx로 바꾸던 때가 있었다. 제목 한 줄짜리
+#  파일이 제출용 docx가 되어도 아무도 멈추지 않았다. 변환 전에 본문이 있는지 본다.
+MIN_CHAPTERS = 5
+
+
+def guard(md_path, lines):
+    chapters = [l for l in lines if l.startswith("## ")]
+    if len(chapters) < MIN_CHAPTERS:
+        raise SystemExit(
+            f"변환 중단 — {md_path}에 장(`## `)이 {len(chapters)}개뿐이다 "
+            f"(최소 {MIN_CHAPTERS}개). 보고서가 조립되지 않았다.\n"
+            "  먼저 python scripts/generate_report.py 로 장을 생성한다.")
+
+
 def convert(md_path, out_path):
     base = Path(md_path).parent
     lines = Path(md_path).read_text(encoding="utf-8").splitlines()
+    guard(md_path, lines)
     doc = Document()
     setup(doc)
     i, buf = 0, []

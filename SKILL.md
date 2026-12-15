@@ -321,6 +321,10 @@ gdown "https://drive.google.com/uc?id=1gFV2KdVKaLCTeb3nrzopyYHXbM0G_cr_" -O outp
    - `results/steps/route_*.json`, `results/images/route_*/`가 없다.
    - 9절의 `check_numbers.py`가 근거를 찾지 못한 수치를 보고한다
      (종료 코드 1). 보고서를 고쳐 맞추지 않고 `results/`에서 값을 다시 가져온다.
+   - 9절의 `check_repro.py`가 불일치를 보고한다 (종료 코드 1). `results/`의 핵심
+     수치가 보고서에 빠진 것이므로, 빠진 장을 다시 생성한다.
+   - `results/report/chapters/`에 장 파일이 없다. **`--assemble`만 돌려서는
+     보고서가 만들어지지 않는다.** 조립은 이미 생성된 장을 합치는 명령이다.
    - 수치를 파일에서 확인할 수 없다. 추정값이나 기억으로 채우지 않는다.
    - `UPSTAGE_API_KEY`가 없다. 키 없이 본문을 직접 쓰지 않는다.
    - 작업 폴더 밖의 파일이 필요해진다. 경로는 모두 작업 폴더 기준 상대경로로 쓴다.
@@ -498,16 +502,21 @@ gdown "https://drive.google.com/uc?id=1gFV2KdVKaLCTeb3nrzopyYHXbM0G_cr_" -O outp
 
 ## 9. 보고서 수치 검증
 
-보고서를 조립한 뒤 다음 두 가지를 돌린다.
+보고서를 조립한 뒤 다음 세 가지를 돌린다. 셋 다 종료 코드 0이어야 한다.
 
 ```powershell
 python scripts/check_numbers.py --report results/report/report_v1.md --dir results
+python scripts/check_repro.py   --report results/report/report_v1.md
 python scripts/md_to_docx.py results/report/report_v1.md results/report/report_v1.docx
 ```
 
 - `check_numbers.py`는 보고서의 모든 수치가 `results/` 아래 파일에 있는 값인지
   확인한다. 근거를 찾지 못한 수치가 나오면 보고서를 고치지 않고 `results/`에서
   값을 다시 가져온다.
+- `check_repro.py`는 반대 방향을 본다 — `results/`의 핵심 수치·개수·ID가 보고서에
+  들어 있는지 확인한다. `check_numbers.py`만으로는 본문이 비어 있어도 통과하므로
+  (적힌 수치가 없으면 근거 없는 수치도 없다) 둘을 함께 돌린다. 기대값은 전부
+  `results/`에서 읽으므로 다른 분자에도 그대로 동작한다.
 - 표가 잘렸는지는 `python scripts/generate_report.py --assemble`이 조립할 때
   확인한다. 경고가 나오면 그 장의 `tokens`를 올리고 해당 장만 다시 생성한다.
 - `md_to_docx.py`는 제출용 docx를 만든다. `pip install python-docx`가 필요하다.

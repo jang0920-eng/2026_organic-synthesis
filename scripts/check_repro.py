@@ -39,10 +39,19 @@ def load(rel):
 
 
 def norm(text):
-    """쉼표·공백을 지우고 음수 기호를 통일한다. 보고서는 유니코드 빼기(U+2212)를
-    쓰고 JSON은 ASCII 하이픈을 쓰므로, 통일하지 않으면 -107.997이 어긋난다."""
+    """음수 기호를 통일하고 자릿수 구분 쉼표만 지운다. 보고서는 유니코드
+    빼기(U+2212)를 쓰고 JSON은 ASCII 하이픈을 쓰므로, 통일하지 않으면
+    -107.997이 어긋난다. 공백은 지우지 않는다 — 지우면 숫자의 경계가 사라져
+    "AMG 510"이 10과 0을 품은 것으로 읽힌다."""
     text = text.replace("\u2212", "-").replace("\u2013", "-").replace("\uff0d", "-")
-    return re.sub(r"[,\s]", "", text)
+    return re.sub(r"(?<=\d),(?=\d\d\d)", "", text)
+
+
+def has_number(text, token):
+    """숫자가 독립된 수로 나오는지 본다. 앞뒤에 숫자가 붙어 있으면 다른 수다.
+    부분 문자열로 찾았더니 제목의 "AMG 510"에 route_1의 단계 수 10과 보고 가능
+    단계 수 0이 걸려, 본문이 통째로 빈 보고서가 세 항목이나 통과했다."""
+    return re.search(r"(?<![\d.])" + re.escape(str(token)) + r"(?![\d])", text) is not None
 
 
 def num_in(text, value, decimals=None):
@@ -57,7 +66,7 @@ def num_in(text, value, decimals=None):
     for c in list(cands):
         if "." in c:
             cands.add(c.rstrip("0").rstrip("."))
-    return any(norm(c) in text for c in cands)
+    return any(has_number(text, c) for c in cands)
 
 
 def collect():
@@ -70,14 +79,14 @@ def collect():
 
     src = "results/pipeline/sotorasib_pipeline.json"
     items.append(("목표 물질 CID", src, pipe["pubchem_cid"],
-                  lambda t, v: norm(str(v)) in t))
+                  lambda t, v: has_number(t, v)))
     items.append(("목표 물질 SMILES", src, pipe["target_smiles"],
                   lambda t, v: norm(v) in norm(t)))
 
     over = top1_over = total_cond = 0
     for key, r in pipe["routes"].items():
         items.append((f"{key} 단계 수", src, r["n_steps"],
-                      lambda t, v: norm(str(v)) in t))
+                      lambda t, v: has_number(t, v)))
         sc = r.get("scores", {}).get("state score")
         if sc is not None:
             items.append((f"{key} state score", src, round(sc, 4),
@@ -99,15 +108,15 @@ def collect():
         reportable = sum(1 for s in r["steps"]
                          if (s["yield"] or {}).get("reported_yield_pct") is not None)
         items.append((f"{key} 학습범위 안 단계 수", src, in_dom,
-                      lambda t, v: norm(str(v)) in t))
+                      lambda t, v: has_number(t, v)))
         items.append((f"{key} 보고 가능 단계 수", src, reportable,
-                      lambda t, v: norm(str(v)) in t))
+                      lambda t, v: has_number(t, v)))
 
     items.append(("ASKCOS 조건 총 개수", src, total_cond,
-                  lambda t, v: norm(str(v)) in t))
-    items.append(("끓는점 초과 건수", src, over, lambda t, v: norm(str(v)) in t))
+                  lambda t, v: has_number(t, v)))
+    items.append(("끓는점 초과 건수", src, over, lambda t, v: has_number(t, v)))
     items.append(("끓는점 초과 (top-1)", src, top1_over,
-                  lambda t, v: norm(str(v)) in t))
+                  lambda t, v: has_number(t, v)))
 
     mop = load("results/mopac/summary.json")
     if mop:
