@@ -312,12 +312,14 @@ gdown "https://drive.google.com/uc?id=1gFV2KdVKaLCTeb3nrzopyYHXbM0G_cr_" -O outp
    - 장마다 따로 부르는 이유는 두 가지다. 20쪽을 한 번에 요청하면 토큰 한도에
      걸리고, 한 장만 고칠 때 그 장만 다시 생성할 수 있다.
    - 목차와 각 장의 내용 규칙은 5절, 문체 규칙은 6절에 있다.
-   - 생성이 끝나면 9절의 검증을 돌린다.
+   - 생성이 끝나면 9절의 검증을 돌리고, **10절로 제출본(docx·pdf)을 저장하고
+     쪽수를 확인한다.** 9절까지만 하면 제출본이 없다.
 
    **중단 조건** — 아래에 걸리면 보고서를 만들지 말고 무엇이 문제인지 보고한다.
 
-   - `results/pipeline/sotorasib_pipeline.json`이 없거나 비어 있다. 이 파일이
-     모든 수치의 정본이므로, 없으면 7번(결과 취합)부터 다시 한다.
+   - `results/pipeline/*_pipeline.json`이 없거나 비어 있다. 이 파일이 모든
+     수치의 정본이므로, 없으면 7번(결과 취합)부터 다시 한다. 둘 이상 있으면
+     어느 것이 정본인지 알 수 없으므로 멈추고 보고한다.
    - `results/steps/route_*.json`, `results/images/route_*/`가 없다.
    - 9절의 `check_numbers.py`가 근거를 찾지 못한 수치를 보고한다
      (종료 코드 1). 보고서를 고쳐 맞추지 않고 `results/`에서 값을 다시 가져온다.
@@ -546,3 +548,49 @@ python scripts/md_to_docx.py results/report/report_v1.md results/report/report_v
 - 표가 잘렸는지는 `python scripts/generate_report.py --assemble`이 조립할 때
   확인한다. 경고가 나오면 그 장의 `tokens`를 올리고 해당 장만 다시 생성한다.
 - `md_to_docx.py`는 제출용 docx를 만든다. `pip install python-docx`가 필요하다.
+
+## 10. 제출본 저장과 쪽수 확인
+
+docx를 만든 것으로 끝이 아니다. **분량 상한이 20쪽이므로 쪽수를 세고, PDF까지
+내보내야 제출본이 완성된다.** 쪽수는 마크다운 글자 수로는 알 수 없다. Word가
+실제로 쪽을 나눠 봐야 나온다.
+
+```powershell
+$md  = "results\report\report_v1.md"
+$doc = (Resolve-Path "results\report").Path + "\report_v1.docx"
+$pdf = (Resolve-Path "results\report").Path + "\report_v1.pdf"
+
+python scripts/md_to_docx.py $md results/report/report_v1.docx
+
+# PDF를 연 프로그램이 파일을 잡고 있으면 내보내기가 실패한다. 먼저 닫는다.
+Get-Process Hpdf,AcroRd32,Acrobat,WINWORD -ErrorAction SilentlyContinue |
+    Stop-Process -Force -ErrorAction SilentlyContinue
+Start-Sleep -Seconds 2
+
+$w = New-Object -ComObject Word.Application
+$w.Visible = $false
+$d = $w.Documents.Open($doc)
+$d.Repaginate()
+"쪽수: $($d.ComputeStatistics(2))"
+$d.ExportAsFixedFormat($pdf, 17)
+$d.Close(0); $w.Quit()
+[System.Runtime.InteropServices.Marshal]::ReleaseComObject($w) | Out-Null
+```
+
+- `ComputeStatistics(2)`가 쪽수, `ExportAsFixedFormat(..., 17)`이 PDF 내보내기다.
+  `Documents.Open`에는 **절대 경로**를 넘긴다. 상대 경로는 Word의 작업
+  디렉터리에서 찾으므로 실패한다. `ReadOnly=$true`로 열면 내보내기가 막힌다.
+- **쪽수가 20을 넘으면 본문을 깎기 전에 레이아웃부터 조정한다.** 순서는 다음과
+  같다. 내용을 지우는 것이 가장 손해가 크기 때문이다.
+  1. `md_to_docx.py`의 `DEFAULT_IMG_CM`을 줄인다. 그림이 16개라 0.5 cm만 줄여도
+     반 쪽 가까이 준다. 본문 폭이 17.4 cm이므로 10 cm 아래로는 내리지 않는다.
+  2. 같은 파일의 문단 뒤 여백(`space_after`)을 1 pt 줄인다.
+  3. 그래도 넘치면 가장 긴 장의 `tokens`를 `generate_report.py`에서 줄이고
+     그 장만 다시 생성한다. **필수 평가 항목인 한계점 장(8장)은 줄이지 않는다.**
+- 쪽수를 줄이려고 `.docx`를 열어 직접 고치지 않는다. 다음 생성 때 사라진다.
+
+### 중단 조건
+
+- 쪽수가 20을 넘은 채로 제출본을 확정하지 않는다.
+- `Word.Application` COM이 없는 기기에서는 쪽수를 셀 수 없다. 그때는 쪽수를
+  확인하지 못했다는 사실을 밝히고, 추정한 쪽수를 제출본의 쪽수로 적지 않는다.
