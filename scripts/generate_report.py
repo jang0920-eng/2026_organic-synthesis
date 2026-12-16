@@ -39,6 +39,24 @@ for _stream in (sys.stdout, sys.stderr):
 
 API_URL = "https://api.upstage.ai/v1/chat/completions"
 MODEL = "solar-pro4"
+
+# --- Solar 설정 ---------------------------------------------------------
+# 서버 기본값에 맡기지 않고 못 박는다. 기본값은 공지 없이 바뀔 수 있고,
+# 그러면 같은 자료로 돌려도 다른 보고서가 나와 재현성이 깨진다.
+#
+# 2026-12-17 API 실측 (`GET /v1/models`, 오류 응답, 토큰 사용량):
+#   - reasoning_effort 허용 값: none, minimal, low, medium, high, xhigh, max
+#   - 지정하지 않으면 추론 토큰이 0이다. none·minimal과 같게 동작한다
+#   - max_tokens는 추론 토큰과 본문이 **나눠 쓰는 하나의 예산**이다.
+#     low 이상에서 추론이 수준과 거의 무관하게 3,000~4,400 토큰을 먹으므로,
+#     장별 예산에 REASONING_HEADROOM을 더하지 않으면 추론이 예산을 전부
+#     소진하고 본문이 0자로 돌아온다 (finish_reason="length")
+#   - 컨텍스트 한도는 두 모델 모두 524,288 토큰, solar-pro4의 최대 출력은
+#     131,072 토큰이다. 이 보고서는 장당 입력 수천 토큰이라 한도와 무관하다
+REASONING_EFFORT = "max"
+REASONING_HEADROOM = 6000
+TEMPERATURE = 0.2
+
 OUTDIR = pathlib.Path("results/report")
 CHAPTER_DIR = OUTDIR / "chapters"
 
@@ -961,14 +979,20 @@ def call_solar(system, user, max_tokens, retries=3):
     if not key:
         sys.exit("UPSTAGE_API_KEY 환경변수가 없다.")
 
+    # 추론을 켜면 추론 토큰이 같은 예산에서 빠져나가므로 그만큼 더 준다.
+    budget = max_tokens
+    if REASONING_EFFORT not in ("none", "minimal"):
+        budget += REASONING_HEADROOM
+
     payload = {
         "model": MODEL,
         "messages": [
             {"role": "system", "content": system},
             {"role": "user", "content": user},
         ],
-        "max_tokens": max_tokens,
-        "temperature": 0.2,
+        "max_tokens": budget,
+        "temperature": TEMPERATURE,
+        "reasoning_effort": REASONING_EFFORT,
     }
     # 한글이 깨지지 않도록 UTF-8 바이트로 직접 보낸다
     data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
@@ -982,12 +1006,32 @@ def call_solar(system, user, max_tokens, retries=3):
             },
         )
         try:
-            with urllib.request.urlopen(req, timeout=300) as resp:
+            with urllib.request.urlopen(req, timeout=600) as resp:
                 body = json.loads(resp.read().decode("utf-8"))
-            return (
-                body["choices"][0]["message"]["content"],
-                body.get("usage", {}),
-            )
+
+            choice = body["choices"][0]
+            content = choice["message"].get("content") or ""
+            usage = body.get("usage", {})
+            detail = usage.get("completion_tokens_details") or {}
+            rtok = detail.get("reasoning_tokens", 0)
+
+            # 추론이 예산을 다 먹으면 본문이 빈 채로 200 OK가 돌아온다.
+            # 걸러내지 않으면 빈 장이 그대로 조립돼 버린다.
+            if not content.strip():
+                sys.exit(
+                    "본문이 비어서 돌아왔다.\n"
+                    f"  reasoning_effort={REASONING_EFFORT} "
+                    f"max_tokens={budget} 추론토큰={rtok} "
+                    f"finish_reason={choice.get('finish_reason')}\n"
+                    "  추론이 예산을 전부 소진했다. REASONING_HEADROOM을 올리거나 "
+                    "REASONING_EFFORT를 낮춘다."
+                )
+            if choice.get("finish_reason") == "length":
+                print(
+                    f"    경고: 예산 {budget} 토큰을 다 써서 잘렸다 "
+                    f"(추론 {rtok}). REASONING_HEADROOM을 올릴 것."
+                )
+            return content, usage
         except urllib.error.HTTPError as e:
             detail = e.read().decode("utf-8", "replace")[:300]
             if attempt == retries:

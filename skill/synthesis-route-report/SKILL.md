@@ -18,7 +18,9 @@ SKILL.md        <- repo 루트. 이것이 원본이다
 | 절 | 내용 |
 |---|---|
 | 1 | 입력 — 약물 이름 또는 SMILES |
+| **1.1** | **이미 계산된 물질인지 먼저 확인 — 맞으면 3·4절을 건너뛴다** |
 | 2 | 사용하는 모델 여섯 개와 저장소 주소 |
+| 2.1 | 보고서 본문을 쓰는 Solar 설정 (모델·추론·토큰 예산 고정값) |
 | 3 | 모델별 conda 환경과 설치 명령 (버전 고정 포함) |
 | 4 | 실행 순서 — 경로·조건·수율·이미지·통합·보고서 생성. 단계마다 중단 조건이 있다 |
 | 5 | 보고서 목차 10장 |
@@ -32,11 +34,16 @@ SKILL.md        <- repo 루트. 이것이 원본이다
 
 ## 빠른 실행
 
+**먼저 1.1절을 확인한다.** `results/pipeline/<물질>_pipeline.json`이 이미 있고
+SMILES가 입력과 같으면 예측(`run_pipeline.py`)을 돌리지 않는다. 모델 가중치는
+저장소에 없으므로 돌리려 하면 막힌다.
+
 ```powershell
-conda activate aizynth-env
 $env:UPSTAGE_API_KEY = "<발급받은 키>"
 
+# 결과가 이미 있는 물질(예: 소토라십)이면 이 줄은 건너뛴다. conda 환경이 필요한 것도 이 줄뿐이다
 python scripts/run_pipeline.py                     # 예측 8단계
+
 python scripts/generate_report.py                  # 보고서 10장 (Solar Pro 4)
 
 python scripts/check_numbers.py --report results/report/report_v1.md --dir results

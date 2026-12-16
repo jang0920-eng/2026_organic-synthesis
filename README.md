@@ -58,7 +58,9 @@ C[C@H]1CN(CCN1C2=NC(=O)N(C3=NC(=C(C=C32)F)C4=C(C=CC=C4F)O)C5=C(C=CN=C5C(C)C)C)C(
 | `results/images/` | RDKit 반응식·구조식, MOPAC 스캔 곡선 |
 | `results/mopac/` | MOPAC 아트로프 축 회전 장벽·pKa (보고서 9장) |
 | `results/synthex/` | SynthEx 도입 시도 기록과 미사용 사유 |
-| `results/epi/` | EPI Suite 배치 입력 (준비만, 보고서에는 쓰지 않음) |
+| `results/epi/` | EPI Suite 물성 추정 — 끓는점·녹는점·log Kow·물 용해도 (보고서 9장) |
+| `results/harness/` | 하네스(Claude Code · OpenCode)별 결과물 차이 비교 (보고서 9장) |
+| `results/repro/` | 재현성 시험 기록과 대조표·통과 기준 |
 | `results/pipeline/` | 통합 결과 json |
 | `results/report/` | 생성된 보고서 (md · docx · pdf) |
 
@@ -72,12 +74,38 @@ C[C@H]1CN(CCN1C2=NC(=O)N(C3=NC(=C(C=C32)F)C4=C(C=CC=C4F)O)C5=C(C=CN=C5C(C)C)C)C(
 | 결과·보고서 읽기 | clone만 | 바로 |
 | 통합 결과 다시 만들기 (`--only merge`) | `aizynth-env` | 수 초 |
 | 반응식 이미지 다시 그리기 (`--only images`) | `aizynth-env` | 수 초 |
-| 보고서 다시 생성 | `aizynth-env` + `UPSTAGE_API_KEY` | 약 3분 |
+| 보고서 다시 생성 | 파이썬 3 + `python-docx` + `UPSTAGE_API_KEY` | 약 10분 |
 | 조건·수율 모델 다시 돌리기 | 환경 3개 + 모델 가중치 | 설치 반나절, 실행 1시간 |
 | 경로 탐색부터 전부 | 위 + AiZynthFinder 모델 파일 | 추가 수십 분 |
 
 `results/`에 단계별 반응 SMILES, 조건, 수율, 통합 json이 모두 들어 있어
 **모델을 설치하지 않아도 보고서 생성까지는 재현된다.**
+
+### 보고서만 다시 생성하기
+
+가장 많이 쓰는 경로다. **conda 환경도 모델 가중치도 필요 없다.** 보고서 생성과
+검산 스크립트는 표준 라이브러리만 쓰고, docx 변환만 `python-docx`를 쓴다.
+
+```powershell
+pip install python-docx
+$env:UPSTAGE_API_KEY = "<발급받은 키>"     # https://console.upstage.ai
+
+python scripts/generate_report.py              # 10개 장을 Solar Pro 4로 생성
+python scripts/generate_report.py --assemble   # 하나로 조립
+python scripts/check_numbers.py --report results/report/report_v1.md --dir results
+python scripts/check_repro.py   --report results/report/report_v1.md
+python scripts/md_to_docx.py results/report/report_v1.md results/report/report_v1.docx
+```
+
+PDF와 쪽수는 Word가 필요하다. 절차는 `SKILL.md` 10절에 있다.
+
+본문을 쓰는 Solar 설정(`solar-pro4`, `temperature` 0.2, `reasoning_effort` `max`,
+토큰 예산)은 `generate_report.py` 머리에 상수로 박아 두었다. 서버 기본값에
+맡기면 같은 자료로도 다른 보고서가 나온다. 측정값과 이유는 `SKILL.md` 2.1절에
+있다.
+
+**소토라십처럼 `results/`에 이미 결과가 있는 물질은 예측 단계를 건너뛴다.**
+모델 가중치는 저장소에 없으므로 계산을 다시 돌릴 수 없다 (`SKILL.md` 1.1절).
 
 ### 1. 외부 저장소 받기
 

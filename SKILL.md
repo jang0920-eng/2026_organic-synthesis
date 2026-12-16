@@ -16,6 +16,32 @@ description: 약물 이름 또는 SMILES가 주어지면 AI 모델로 합성 경
 
 이름만 주어지면 PubChem에서 canonical SMILES를 찾아 사용하고, 사용한 SMILES를 보고서에 적는다.
 
+### 1.1 이미 계산된 물질인지 먼저 확인한다
+
+**3절(환경 설치)로 가기 전에 반드시 이것부터 본다.**
+
+```bash
+python scripts/status.py          # 없으면 아래를 직접 확인한다
+ls results/pipeline/*_pipeline.json
+```
+
+`results/pipeline/` 아래에 `<물질>_pipeline.json`이 있고 그 안의 SMILES가 입력과 같으면,
+**그 물질의 예측은 이미 끝나 있다.** 이때는 3절과 4절 1~7번(환경 설치와 모델 실행)을
+**건너뛰고 4절 8번(보고서 생성)부터 시작한다.**
+
+| 상황 | 할 일 |
+|---|---|
+| `results/pipeline/<물질>_pipeline.json`이 있고 SMILES가 일치 | 3절·4절 1~7번을 건너뛴다. 9절 검산 → 4절 8번 → 10절 |
+| 그런 파일이 없다 | 3절부터 순서대로 한다 |
+| 파일은 있는데 SMILES가 다르다 | 다른 물질이다. 3절부터 한다. 기존 결과를 덮어쓰지 않는다 |
+
+**이 저장소에는 모델 가중치가 들어 있지 않다.** AiZynthFinder의 `uspto`·`ringbreaker`
+정책 파일과 ASKCOS·Parrot의 체크포인트는 용량 때문에 추적하지 않는다. 그러므로
+이미 결과가 있는 물질에 3절부터 시작하면 가중치를 내려받느라 멈추게 된다.
+**재현성 시험은 "보고서를 만드는 과정"을 다시 하는 것이지 계산 전체를 다시 하는 것이 아니다.**
+
+보고서에는 어느 쪽으로 했는지 적는다. 기존 결과를 재사용했으면 그 사실과 원본 파일 경로를 밝힌다.
+
 ## 2. 사용하는 모델
 
 | 역할 | 모델 | GitHub |
@@ -26,6 +52,49 @@ description: 약물 이름 또는 SMILES가 주어지면 AI 모델로 합성 경
 | 합성 조건 | Parrot | https://github.com/wangxr0526/Parrot |
 | 수율 | Yield-BERT (rxn_yields) | https://github.com/rxn4chemistry/rxn_yields |
 | 수율 | DRFP | https://github.com/reymond-group/drfp |
+
+### 2.1 보고서 본문을 쓰는 모델 — Solar 설정 (고정값)
+
+본문은 Upstage **Solar Pro 4**(`solar-pro4`)가 장별로 쓴다. 호출은
+`scripts/generate_report.py`가 `https://api.upstage.ai/v1/chat/completions`로 직접 한다.
+
+**설정을 서버 기본값에 맡기지 않는다.** 기본값은 공지 없이 바뀔 수 있고, 그러면 같은
+자료로 돌려도 다른 보고서가 나와 재현성이 깨진다. 아래 값을 `generate_report.py`
+머리에 상수로 박아 두었다.
+
+| 항목 | 값 | 비고 |
+|---|---|---|
+| `model` | `solar-pro4` | |
+| `temperature` | 0.2 | |
+| `reasoning_effort` | `max` | 허용 값은 `none` `minimal` `low` `medium` `high` `xhigh` `max` |
+| `max_tokens` | 장별 예산 + `REASONING_HEADROOM`(6000) | 아래 이유 참고 |
+
+**`max_tokens`는 추론 토큰과 본문이 나눠 쓰는 하나의 예산이다.** 이것이 Solar로
+보고서를 쓸 때 가장 흔히 걸리는 함정이다. `low` 이상에서 추론이 수준과 거의 무관하게
+3,000~4,400 토큰을 먹으므로, 장별 예산(1,200~6,000)을 그대로 주면 추론이 예산을 전부
+소진하고 **본문이 0자인 채로 HTTP 200이 돌아온다**(`finish_reason="length"`).
+`generate_report.py`는 이 응답을 걸러내고 멈춘다. 빈 장이 조립되지 않게 하기 위함이다.
+
+2026-12-17 API 실측값:
+
+| `reasoning_effort` | 추론 토큰 | 본문 토큰 | 소요 |
+|---|---|---|---|
+| 미지정 / `none` / `minimal` | 0 | 457 | 3초 |
+| `low` | 4,097 | 487 | 16초 |
+| `medium` | 3,577 | 559 | 17초 |
+| `high` | 3,059 | 633 | 18초 |
+| `max` | 4,349 | 556 | 19초 |
+
+- 두 모델 모두 컨텍스트 한도 **524,288 토큰**, `solar-pro4`의 최대 출력 **131,072 토큰**.
+  이 보고서는 장당 입력이 수천 토큰이라 한도에 걸리지 않는다
+- `solar-mini-4-5`도 같은 허용 값과 같은 컨텍스트 한도를 쓴다. 본문 생성에는 쓰지 않는다
+- 추론을 올려도 본문 길이는 거의 늘지 않고, 측정에서 `high`는 오히려 표 작성 지시를
+  어겼다. 추론 수준이 본문 품질과 비례하지 않는다
+
+**OpenCode에서 고르는 reasoning 설정은 에이전트 자신의 추론에만 적용되고, 이 스크립트의
+직접 API 호출에는 전달되지 않는다.** 둘은 별개다. 본문 생성의 추론 수준을 바꾸려면
+`generate_report.py`의 `REASONING_EFFORT`를 고친다. 올릴 때는 `REASONING_HEADROOM`도
+함께 올린다.
 
 ## 3. 환경 설치
 
@@ -555,38 +624,79 @@ docx를 만든 것으로 끝이 아니다. **분량 상한이 20쪽이므로 쪽
 내보내야 제출본이 완성된다.** 쪽수는 마크다운 글자 수로는 알 수 없다. Word가
 실제로 쪽을 나눠 봐야 나온다.
 
+**먼저 Word가 조용히 뜰 수 있는 상태인지 만든다.** `Visible = $false`로 띄운 Word가
+대화상자를 하나라도 띄우면, 그 창이 화면에 보이지 않는 채로 응답을 기다리며
+**영원히 멈춘다.** 멈춘 Word를 강제 종료하면 다음 실행 때 문서 복구 항목이 남아
+또 멈추므로, 한 번 꼬이면 반복된다. 아래 두 줄이 그 고리를 끊는다.
+
 ```powershell
-$md  = "results\report\report_v1.md"
-$doc = (Resolve-Path "results\report").Path + "\report_v1.docx"
-$pdf = (Resolve-Path "results\report").Path + "\report_v1.pdf"
-
-python scripts/md_to_docx.py $md results/report/report_v1.docx
-
-# PDF를 연 프로그램이 파일을 잡고 있으면 내보내기가 실패한다. 먼저 닫는다.
-Get-Process Hpdf,AcroRd32,Acrobat,WINWORD -ErrorAction SilentlyContinue |
+# 1) 남아 있는 Word와 잠금 찌꺼기를 치운다
+Get-Process WINWORD -ErrorAction SilentlyContinue |
     Stop-Process -Force -ErrorAction SilentlyContinue
 Start-Sleep -Seconds 2
+Remove-Item "results\report\~`$*.docx" -Force -ErrorAction SilentlyContinue
+
+# 2) 강제 종료 때문에 쌓인 '문서 복구'·'비활성 항목'을 지운다.
+#    이것이 남아 있으면 Word가 작업창을 띄우려다 멈춘다. DisplayAlerts로는 안 꺼진다.
+Get-ChildItem "HKCU:\SOFTWARE\Microsoft\Office" |
+    Where-Object { $_.PSChildName -match '^\d+\.\d+$' } |
+    ForEach-Object {
+        foreach ($k in @("DocumentRecovery", "DisabledItems")) {
+            Remove-Item "$($_.PSPath)\Word\Resiliency\$k" -Recurse -Force -ErrorAction SilentlyContinue
+        }
+    }
+```
+
+그다음 내보낸다. 경로는 **절대 경로를 직접 적는다.**
+
+```powershell
+$root = "C:\...\2026_organic-synthesis\results\report"   # 실제 절대 경로로 바꾼다
+$doc  = "$root\report_v1.docx"
+$pdf  = "$root\report_v1.pdf"
+
+python scripts/md_to_docx.py results/report/report_v1.md results/report/report_v1.docx
 
 $w = New-Object -ComObject Word.Application
 $w.Visible = $false
-$d = $w.Documents.Open($doc)
-$d.Repaginate()
-"쪽수: $($d.ComputeStatistics(2))"
-$d.ExportAsFixedFormat($pdf, 17)
-$d.Close(0); $w.Quit()
-[System.Runtime.InteropServices.Marshal]::ReleaseComObject($w) | Out-Null
+$w.DisplayAlerts = 0
+try {
+    $d = $w.Documents.Open($doc, $false, $false, $false)
+    $d.Repaginate()
+    "쪽수: $($d.ComputeStatistics(2))"
+    $d.ExportAsFixedFormat($pdf, 17)
+    $d.Close(0)
+} finally {
+    $w.Quit()
+    [System.Runtime.InteropServices.Marshal]::ReleaseComObject($w) | Out-Null
+}
 ```
 
 - `ComputeStatistics(2)`가 쪽수, `ExportAsFixedFormat(..., 17)`이 PDF 내보내기다.
-  `Documents.Open`에는 **절대 경로**를 넘긴다. 상대 경로는 Word의 작업
-  디렉터리에서 찾으므로 실패한다. `ReadOnly=$true`로 열면 내보내기가 막힌다.
-- **쪽수가 20을 넘으면 본문을 깎기 전에 레이아웃부터 조정한다.** 순서는 다음과
-  같다. 내용을 지우는 것이 가장 손해가 크기 때문이다.
-  1. `md_to_docx.py`의 `DEFAULT_IMG_CM`을 줄인다. 그림이 16개라 0.5 cm만 줄여도
-     반 쪽 가까이 준다. 본문 폭이 17.4 cm이므로 10 cm 아래로는 내리지 않는다.
-  2. 같은 파일의 문단 뒤 여백(`space_after`)을 1 pt 줄인다.
-  3. 그래도 넘치면 가장 긴 장의 `tokens`를 `generate_report.py`에서 줄이고
-     그 장만 다시 생성한다. **필수 평가 항목인 한계점 장(8장)은 줄이지 않는다.**
+- `Documents.Open`의 인자 넷은 순서대로 경로, `ConfirmConversions`, `ReadOnly`,
+  `AddToRecentFiles`다. **`ConfirmConversions`를 `$false`로 끈다** — 켜 두면 변환
+  확인 대화상자가 떠서 멈출 수 있다. `ReadOnly=$true`로 열면 내보내기가 막힌다.
+- **경로는 `(Resolve-Path "results\report")`로 만들지 않는다.** 그 값은 PowerShell
+  세션의 현재 폴더에 달려 있어서, 저장소 밖에서 실행하면 엉뚱한 곳을 가리킨다.
+- **`try`/`finally`로 감싼다.** 중간에 예외가 나도 `$w.Quit()`이 불려야 Word가
+  남지 않는다. 남으면 다음 실행이 또 막힌다.
+- **PDF를 연 프로그램(한PDF, Acrobat 등)이 파일을 잡고 있으면 내보내기가 실패한다.**
+  그때는 그 프로그램을 닫고 다시 내보낸다.
+- 호출이 수 분을 넘기면 대화상자에서 멈춘 것이다. 더 기다리지 말고 Word를 종료한 뒤
+  위 1)·2)를 다시 하고 재시도한다. 같은 명령을 그대로 반복하면 같은 자리에서 멈춘다.
+
+**쪽수가 20을 넘으면 본문을 깎기 전에 레이아웃부터 조정한다.** 내용을 지우는 것이
+가장 손해가 크기 때문이다. 현재 값은 아래 순서로 조정해 정한 것이고, 본문 31,811자
+(기준본보다 6% 긴 재현본)와 33,283자(11% 긴 것) 모두 20쪽에 들어가는 것을 Word로
+실측해 확인했다.
+
+| 설정 | 현재 값 | 조정 순서 |
+|---|---|---|
+| `DEFAULT_IMG_CM` (그림 너비) | 9.8 cm | 1번. 그림이 16개라 0.5 cm만 줄여도 반 쪽 가까이 준다. 본문 폭이 17.4 cm이므로 9 cm 아래로는 내리지 않는다 |
+| `space_after` (문단 뒤 여백) | 1 pt | 2번 |
+| 제목 `space_before` (제목 위 여백) | 9 pt | 3번. 장 10개 + 절 27개라 효과가 크고 본문 가독성은 건드리지 않는다 |
+| `line_spacing` (본문 줄간격) | 1.05 | 4번. 1.0 아래로는 내리지 않는다 |
+| 장별 `tokens` | — | 5번. 위로 안 되면 가장 긴 장만 줄여 다시 생성한다. **필수 평가 항목인 한계점 장(8장)은 줄이지 않는다** |
+
 - 쪽수를 줄이려고 `.docx`를 열어 직접 고치지 않는다. 다음 생성 때 사라진다.
 
 ### 중단 조건
@@ -594,3 +704,5 @@ $d.Close(0); $w.Quit()
 - 쪽수가 20을 넘은 채로 제출본을 확정하지 않는다.
 - `Word.Application` COM이 없는 기기에서는 쪽수를 셀 수 없다. 그때는 쪽수를
   확인하지 못했다는 사실을 밝히고, 추정한 쪽수를 제출본의 쪽수로 적지 않는다.
+- Word COM 호출이 멈춰서 쪽수를 확인하지 못했다면, 쪽수를 세었다고 적지 않는다.
+  무엇이 멈췄는지 그대로 보고한다.

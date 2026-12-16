@@ -35,7 +35,7 @@ GRAY = RGBColor(0x47, 0x59, 0x6B)
 
 # 반응 모식도 기본 폭(cm). 20쪽 제한에 맞추려고 15에서 줄였다. 더 줄이면 반응식의
 # 글자가 작아져 가독성이 떨어지므로, 쪽수가 넘칠 때는 본문을 줄여서 맞춘다.
-DEFAULT_IMG_CM = 10.6
+DEFAULT_IMG_CM = 9.8
 
 
 def set_font(style_or_run, name=FONT):
@@ -61,14 +61,14 @@ def setup(doc):
     set_font(normal)
     # 4pt에서 3pt로 줄였다. 4·7장을 고쳐 다시 생성한 뒤 21쪽이 되었는데, 반응식
     # 그림을 더 줄이면 구조식 글자가 작아지므로 문단 여백으로 한 쪽을 줄였다.
-    normal.paragraph_format.space_after = Pt(2)
-    normal.paragraph_format.line_spacing = 1.10
+    normal.paragraph_format.space_after = Pt(1)
+    normal.paragraph_format.line_spacing = 1.05
     for name, size, color in (("Title", 20, NAVY), ("Heading 1", 14, TEAL), ("Heading 2", 11.5, NAVY)):
         st = doc.styles[name]
         st.font.size, st.font.bold = Pt(size), True
         st.font.color.rgb = color
         set_font(st)
-        st.paragraph_format.space_before = Pt(14 if name != "Title" else 0)
+        st.paragraph_format.space_before = Pt(9 if name != "Title" else 0)
         st.paragraph_format.space_after = Pt(6)
         st.paragraph_format.keep_with_next = True
     for name in ("List Bullet", "List Number"):
