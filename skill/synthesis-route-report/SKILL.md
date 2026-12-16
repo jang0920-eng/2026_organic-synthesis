@@ -17,25 +17,38 @@ SKILL.md        <- repo 루트. 이것이 원본이다
 
 | 절 | 내용 |
 |---|---|
+| 1 | 입력 — 약물 이름 또는 SMILES |
 | 2 | 사용하는 모델 여섯 개와 저장소 주소 |
 | 3 | 모델별 conda 환경과 설치 명령 (버전 고정 포함) |
-| 4 | 실행 순서 — 경로·조건·수율·이미지·통합 |
+| 4 | 실행 순서 — 경로·조건·수율·이미지·통합·보고서 생성. 단계마다 중단 조건이 있다 |
 | 5 | 보고서 목차 10장 |
 | 6 | 작성 규칙 |
 | **7** | **화학적 검증 규칙 — 어기면 감점이다** |
-| 9 | 추가 분석 (MOPAC, EPI Suite) |
+| 8 | 수율 적용 판정 — 모델 출력을 수율로 쓸 수 있는지 거르는 기준 |
+| 9 | 보고서 수치 검증 — 검산 세 가지 |
+| 10 | 제출본 저장과 쪽수 확인 — 20쪽 상한을 여기서 확인한다 |
+
+추가 분석(MOPAC 양자 계산, EPI Suite 물성 추정, 하네스별 결과 비교)은 4절 9번에 있다.
 
 ## 빠른 실행
 
-전체 파이프라인과 보고서 생성은 스크립트로 묶여 있다. 자세한 것은 `README.md`를 본다.
-
 ```powershell
 conda activate aizynth-env
-python scripts/run_pipeline.py                    # 예측 8단계
-python scripts/generate_report.py                 # 보고서 10장 (Solar Pro 4)
+$env:UPSTAGE_API_KEY = "<발급받은 키>"
+
+python scripts/run_pipeline.py                     # 예측 8단계
+python scripts/generate_report.py                  # 보고서 10장 (Solar Pro 4)
+
 python scripts/check_numbers.py --report results/report/report_v1.md --dir results
+python scripts/check_repro.py   --report results/report/report_v1.md
 python scripts/md_to_docx.py results/report/report_v1.md results/report/report_v1.docx
 ```
+
+그다음 **10절대로 PDF를 내보내고 쪽수를 확인해야 제출본이 완성된다.**
+docx까지만 만들고 끝내면 20쪽을 넘겼는지 알 수 없다.
+
+`--assemble`은 이미 생성된 장을 합치는 명령이다. **이것만 돌려서는 보고서가
+만들어지지 않는다.** 장 파일이 없으면 조립이 종료 코드 1로 멈춘다.
 
 보고서를 고칠 때는 생성된 문서를 직접 손대지 않고 `scripts/generate_report.py`의
 해당 장 프롬프트를 고친 뒤 그 장만 다시 생성한다. 그래야 스킬이 다른 분자에도
