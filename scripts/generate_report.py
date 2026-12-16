@@ -55,6 +55,7 @@ MODEL = "solar-pro4"
 #     131,072 토큰이다. 이 보고서는 장당 입력 수천 토큰이라 한도와 무관하다
 REASONING_EFFORT = "max"
 REASONING_HEADROOM = 6000
+MAX_OUTPUT_TOKENS = 131072   # solar-pro4의 상한. 잘렸을 때 올릴 수 있는 한계
 TEMPERATURE = 0.2
 
 OUTDIR = pathlib.Path("results/report")
@@ -503,7 +504,7 @@ def build_chapters(bundle):
             "no": 3, "title": "사용한 AI 모델과 방법", "tokens": 1800,
             "context": skill_section(2) + "\n\n" + skill_section(4)
                        + "\n\n[SynthEx 도입 기록]\n" + read("results/synthex/README.md"),
-            "task": "분량은 2,900자 이내로 쓴다. 사용한 모델을 표로 정리하고, 각 모델이 무엇을 입력받아 무엇을 "
+            "task": "분량은 2,700자 이상 3,100자 이내로 쓴다. 사용한 모델을 표로 정리하고, 각 모델이 무엇을 입력받아 무엇을 "
                     "출력하는지 쓴다. 조건 예측 모델이 둘인 이유(Parrot은 온도를 "
                     "예측하지 않아 ASKCOS로 온도를 채웠다)와 수율 모델이 둘인 이유"
                     "(표현 방식 비교)를 반드시 설명한다. 실행 환경과 재현 방법도 간단히 쓴다. "
@@ -526,7 +527,7 @@ def build_chapters(bundle):
             # 경로를 쓰는 중간에 잘렸다. 22단계 전부를 끝까지 쓰려면 이만큼 든다.
             "no": 4, "title": "예측 합성 경로", "tokens": 5200,
             "context": route_digest + "\n\n[경로 상세 분석]\n" + analysis_section(3),
-            "task": "분량은 4,600자 이내로 쓴다. **한 단계는 두 문장으로만 쓴다.** "
+            "task": "분량은 4,000자 이상 4,800자 이내로 쓴다. **한 단계는 두 문장으로만 쓴다.** "
                     "첫 문장에 반응 유형과 친핵체·친전자체·이탈기를 모두 담고, "
                     "둘째 문장에 그렇게 판단한 근거를 적는다. 반응물과 생성물이 "
                     "무엇인지 다시 소개하지 않는다. 그것은 바로 아래 그림에 있다. "
@@ -630,7 +631,7 @@ def build_chapters(bundle):
             # 초과 표가, 3400에서는 문헌 공정표가 마지막 행에서 잘렸다.
             "no": 5, "title": "단계별 합성 조건", "tokens": 6000,
             "context": cond_digest + "\n\n[실제 공정 조건]\n" + literature,
-            "task": "표를 뺀 설명 문장은 1,800자 이내로 쓴다. "
+            "task": "표를 뺀 설명 문장은 1,500자 이상 1,900자 이내로 쓴다. "
                     "기준 경로의 단계별 조건을 표로 전부 정리한다. "
                     "Parrot이 낸 조건과 ASKCOS가 낸 조건은 각각 다른 표로 만든다. "
                     # --- 한 번은 두 번째 경로의 Parrot 표가 통째로 빠져 ASKCOS 표만
@@ -663,7 +664,7 @@ def build_chapters(bundle):
             "no": 6, "title": "단계별 예측 수율", "tokens": 3400,
             "context": yield_digest + "\n\n[실제 공정 수율]\n" + literature
                        + "\n\n[수율 모델 상세]\n" + read("results/yields/README.md"),
-            "task": "표를 뺀 설명 문장은 1,200자 이내로 쓴다. 단계별 표의 열은 "
+            "task": "표를 뺀 설명 문장은 1,000자 이상 1,400자 이내로 쓴다. 단계별 표의 열은 "
                     "단계, 두 모델의 원시 출력, 학습 범위 여부, 적용 판정, 보고 수율이다. "
                     "적용 판정은 두 조건을 모두 만족할 때만 '예'다 — 반응 유형이 "
                     "학습 범위(Suzuki HTE) 안인가, 입력 구성이 학습 입력(반응물+리간드"
@@ -694,7 +695,7 @@ def build_chapters(bundle):
             "no": 7, "title": "종합 결론", "tokens": 2200,
             "context": skill_section(2) + "\n\n" + steps_brief + "\n\n"
                        + cond_digest + "\n\n" + literature,
-            "task": "**분량은 1,800자 이내로 쓴다.** 20쪽 상한이 있어 이 장이 길어지면 "
+            "task": "**분량은 1,600자 이상 2,000자 이내로 쓴다.** 20쪽 상한이 있어 이 장이 길어지면 "
                     "다른 장을 깎아야 한다. "
                     "※ 작성자에게: 이 장에는 표를 만들지 말 것. 온도·용매·score 같은 "
                     "조건 수치를 다시 나열하지 말 것 — 그 값은 앞 장의 표에 있다. "
@@ -746,7 +747,7 @@ def build_chapters(bundle):
             "context": limits + "\n\n[조건 모델]\n" + read("results/parrot/README.md")
                        + "\n\n[온도 모델]\n" + read("results/askcos/README.md")
                        + "\n\n[SynthEx 도입 기록]\n" + read("results/synthex/README.md"),
-            "task": "분량은 4,300자 이내로 쓴다. 같은 지적을 두 번 쓰지 않는다. "
+            "task": "분량은 4,000자 이상 4,600자 이내로 쓴다. 같은 지적을 두 번 쓰지 않는다. "
                     "특히 반응 분류가 전부 `0.0 Unrecognized`로 나온 사실은 "
                     "한 번만 쓴다. 이것을 독립된 문단으로 또 적지 않는다. "
                     "AI가 맞힌 것과 틀린 것을 모두 구체적으로 정리한다. "
@@ -942,6 +943,9 @@ SYSTEM_PROMPT = """너는 유기합성 전공자가 제출할 한국어 보고�
 - 앞 문단에 나오지 않은 것을 "그 분할", "이 단계"처럼 가리키지 않는다.
   처음 나오는 대상은 먼저 무엇인지 밝히고 가리킨다.
 - 표에 있는 수치를 문장으로 다시 나열하지 않는다. 표가 말하지 않는 판단만 쓴다.
+- 각 절은 사실과 그 근거, 그에 대한 판단을 모두 담아 여러 문단으로 전개한다.
+  수치를 제시한 다음에는 그 수치가 무엇을 뜻하는지, 실측값이나 문헌값과 어떻게
+  다른지를 이어서 쓴다. 요점만 나열하고 넘어가면 독자가 근거를 확인할 수 없다.
 - 한 개념에는 한 이름을 쓴다. 산출율은 처음에 "산출율(수율)"로 쓰고 이후
   "수율"로 쓴다.
 - 모델 점수(경로 정책 확률, ASKCOS 점수, Parrot 빔 서치 점수)는 수율도 확률도
@@ -1026,10 +1030,20 @@ def call_solar(system, user, max_tokens, retries=3):
                     "  추론이 예산을 전부 소진했다. REASONING_HEADROOM을 올리거나 "
                     "REASONING_EFFORT를 낮춘다."
                 )
+            # 예산을 다 쓰면 문장 중간에서 끊긴 글이 돌아온다. 경고만 내고
+            # 넘어갔더니 4차 시험에서 4장이 "친전자체," 에서 끊긴 채로 조립돼
+            # 검산 셋을 모두 통과했다. 한 번 더 크게 주고 다시 받는다.
             if choice.get("finish_reason") == "length":
-                print(
-                    f"    경고: 예산 {budget} 토큰을 다 써서 잘렸다 "
-                    f"(추론 {rtok}). REASONING_HEADROOM을 올릴 것."
+                if attempt < retries:
+                    bumped = min(budget * 2, MAX_OUTPUT_TOKENS)
+                    print(f"    잘렸다 (추론 {rtok} / 예산 {budget}). "
+                          f"예산을 {bumped}로 올려 다시 받는다")
+                    payload["max_tokens"] = budget = bumped
+                    data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+                    continue
+                sys.exit(
+                    f"본문이 잘린 채로 돌아왔다 (추론 {rtok} / 예산 {budget}).\n"
+                    "  REASONING_HEADROOM을 올리거나 REASONING_EFFORT를 낮춘다."
                 )
             return content, usage
         except urllib.error.HTTPError as e:
@@ -1133,8 +1147,12 @@ def assemble(target=None):
             body = f.read_text(encoding="utf-8").strip()
             ragged += len(check_tables(body, f"{no}장"))
             parts += [normalize_images(body), ""]
-        elif no == 9:
-            continue  # 선택 항목
+        elif no == 9 and not pathlib.Path("results/mopac/summary.json").exists():
+            # 9장(추가 분석)은 MOPAC·EPI 결과가 있을 때만 쓴다. 결과가 없는
+            # 분자라면 빠져도 되지만, **있는데 빠진 것은 누락이다.**
+            # 무조건 선택 항목으로 두었더니 재현성 시험에서 9장이 통째로
+            # 빠진 보고서가 조립을 통과했다 (2026-12-17, 4차).
+            continue
         else:
             missing.append(no)
     # 장 파일이 없는데도 조립이 성공으로 끝나던 때가 있었다. 그러면 제목 한 줄짜리
