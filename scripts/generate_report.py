@@ -53,8 +53,12 @@ MODEL = "solar-pro4"
 #     소진하고 본문이 0자로 돌아온다 (finish_reason="length")
 #   - 컨텍스트 한도는 두 모델 모두 524,288 토큰, solar-pro4의 최대 출력은
 #     131,072 토큰이다. 이 보고서는 장당 입력 수천 토큰이라 한도와 무관하다
+#
+# 2026-12-17 5차 재현성 시험: 짧은 프롬프트로 잰 3,000~4,400 토큰은 하한이었다.
+# 장별 자료가 수천 토큰 들어가는 4·5·7·8장에서는 추론이 그보다 더 먹어,
+# 여유 6,000으로는 본문이 0자로 돌아와 생성이 중간에 멈췄다. 8,000으로 올렸다.
 REASONING_EFFORT = "max"
-REASONING_HEADROOM = 6000
+REASONING_HEADROOM = 8000
 MAX_OUTPUT_TOKENS = 131072   # solar-pro4의 상한. 잘렸을 때 올릴 수 있는 한계
 TEMPERATURE = 0.2
 
@@ -1020,8 +1024,17 @@ def call_solar(system, user, max_tokens, retries=3):
             rtok = detail.get("reasoning_tokens", 0)
 
             # 추론이 예산을 다 먹으면 본문이 빈 채로 200 OK가 돌아온다.
-            # 걸러내지 않으면 빈 장이 그대로 조립돼 버린다.
+            # 걸러내지 않으면 빈 장이 그대로 조립돼 버린다. 다만 바로 죽이면
+            # 사람이 상수를 고치고 처음부터 다시 돌려야 한다 (5차 시험에서 실제로
+            # 그랬다). 잘림과 같이 예산을 두 배로 올려 다시 받고, 그래도 비면 죽는다.
             if not content.strip():
+                if attempt < retries:
+                    bumped = min(budget * 2, MAX_OUTPUT_TOKENS)
+                    print(f"    본문이 비었다 (추론 {rtok} / 예산 {budget}). "
+                          f"예산을 {bumped}로 올려 다시 받는다")
+                    payload["max_tokens"] = budget = bumped
+                    data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+                    continue
                 sys.exit(
                     "본문이 비어서 돌아왔다.\n"
                     f"  reasoning_effort={REASONING_EFFORT} "
