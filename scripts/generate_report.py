@@ -75,6 +75,26 @@ def read(path):
     return p.read_text(encoding="utf-8") if p.exists() else ""
 
 
+def rdkit_note():
+    """구조 작도에 쓴 RDKit의 버전을 참고문헌용으로 돌려준다.
+
+    이 스크립트는 표준 라이브러리만으로 돌아가므로 rdkit을 import할 수 없다.
+    그림을 그린 스크립트가 남긴 기록(results/images/provenance.json)에서 읽고,
+    기록이 없으면 버전 없이 이름만 돌려준다. 버전을 지어내지 않기 위함이다.
+    """
+    prov = pathlib.Path("results/images/provenance.json")
+    ver = ""
+    if prov.exists():
+        try:
+            ver = json.loads(prov.read_text(encoding="utf-8")).get("rdkit", "")
+        except (ValueError, OSError):
+            ver = ""
+    name = f"RDKit {ver}" if ver else "RDKit"
+    return (f"{name} — 분자 구조와 반응식 그림을 그린 오픈소스 화학정보학 "
+            "라이브러리. 배포처 https://www.rdkit.org (저장소 "
+            "https://github.com/rdkit/rdkit)")
+
+
 def analysis_section(num):
     """docs/analysis.md에서 `## <num>. ...` 장을 통째로 꺼낸다.
 
@@ -884,7 +904,10 @@ def build_chapters(bundle):
             "context": literature + "\n\n" + skill_section(2)
                        + "\n\n[추가 분석 도구 — 9장에서 쓴 것]\n"
                        + read("results/mopac/README.md")[:600]
-                       + "\n\n" + read("results/epi/README.md")[:600],
+                       + "\n\n" + read("results/epi/README.md")[:600]
+                       # 자료에 없어서 "RDKit." 한 단어로만 실린 적이 있다.
+                       # 그림을 그린 환경에서 읽어 넘긴다.
+                       + "\n\n[구조 작도 라이브러리]\n" + rdkit_note(),
             "task": "참고문헌을 번호를 붙여 정리한다. 합성 논문, 사용한 AI 모델의 "
                     "원 논문과 저장소 주소를 포함한다. "
                     "**본문에서 쓴 도구는 하나도 빠뜨리지 않는다.** 추가 분석에 쓴 "

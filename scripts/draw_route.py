@@ -189,6 +189,17 @@ def main():
 
     print(f"완료: {len(step_paths)}/{len(steps)} 단계 이미지 생성")
 
+    # 참고문헌에 RDKit을 버전까지 적으려면 그린 쪽이 버전을 남겨야 한다.
+    # generate_report.py는 표준 라이브러리만 쓰므로 rdkit을 import할 수 없고,
+    # 기록이 없으면 "RDKit." 한 단어로만 실린다.
+    import rdkit
+    prov = outdir.parent / "provenance.json"
+    prov.write_text(
+        json.dumps({"rdkit": rdkit.__version__}, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+    print(f"  작도 환경 기록: {prov} (rdkit {rdkit.__version__})")
+
 
 if __name__ == "__main__":
     main()
