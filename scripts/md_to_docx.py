@@ -41,7 +41,7 @@ GRAY = RGBColor(0x47, 0x59, 0x6B)
 # 이 값을 올릴 때는 반드시 Word로 쪽수를 다시 센다 (SKILL.md 10절).
 # 실측: 9.8 → 19쪽, 12.0 → 20쪽, 13.0 → 20쪽 (본문 25,887자 기준).
 # 검토 반영으로 본문이 약 28,000자로 늘어 한 쪽분이 더 들므로 10.0으로 내렸다.
-DEFAULT_IMG_CM = 10.0
+DEFAULT_IMG_CM = 9.5
 
 
 def set_font(style_or_run, name=FONT):
