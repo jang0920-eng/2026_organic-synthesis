@@ -64,8 +64,16 @@ def main():
         from rdkit import RDLogger
         RDLogger.DisableLog("rdApp.*")
     except ImportError:
-        print("RDKit이 없다. aizynth-env에서 돌린다. 검사를 건너뛴다.")
-        sys.exit(0)
+        # 종료 코드 2로 끝낸다. 0으로 끝내면 안 된다. 6차 시험에서 OpenCode가 base
+        # 파이썬으로 이 검사를 돌려 "RDKit이 없다"를 받고, 종료 0이었으므로
+        # "건너뜀(종료 0)"으로 기록했다. 통과와 구별되지 않아 확인하지 못한 항목이
+        # 확인된 것으로 올라갔다. 실제로 돌려 보니 걸리는 줄이 있었다.
+        # "확인 못 했다"는 "통과"가 아니다.
+        print("RDKit이 없어 이 검사를 돌리지 못했다. 건너뛴 것이지 통과한 것이 아니다.")
+        print("아래로 다시 돌린다:")
+        print(r"  C:\Users\happi\miniconda3\envs\aizynth-env\python.exe -I "
+              r"scripts\check_groups.py --report <보고서.md>")
+        sys.exit(2)
 
     bundle = load_bundle()
     mols = []

@@ -620,14 +620,38 @@ gdown "https://drive.google.com/uc?id=1gFV2KdVKaLCTeb3nrzopyYHXbM0G_cr_" -O outp
 
 보고서를 조립한 뒤 다음을 돌린다. 검사는 모두 종료 코드 0이어야 한다.
 
+**`python`이 아니라 `aizynth-env`의 파이썬으로 돌린다.** `check_groups.py`는 RDKit을
+쓰는데 base 환경에는 RDKit이 없다. 6차 시험에서 OpenCode가 `python`으로 돌려
+이 검사가 실행되지 못했다.
+
 ```powershell
-python scripts/check_numbers.py    --report results/report/report_v1.md --dir results
-python scripts/check_repro.py      --report results/report/report_v1.md
-python scripts/check_conditions.py --report results/report/report_v1.md
-python scripts/check_groups.py     --report results/report/report_v1.md
-python scripts/check_leak.py       --report results/report/report_v1.md
-python scripts/md_to_docx.py results/report/report_v1.md results/report/report_v1.docx
+$py = "C:\Users\happi\miniconda3\envs\aizynth-env\python.exe"
+$r  = "results/report/report_v1.md"
+
+& $py scripts/check_numbers.py    --report $r --dir results;  "check_numbers    $LASTEXITCODE"
+& $py scripts/check_repro.py      --report $r;                "check_repro      $LASTEXITCODE"
+& $py scripts/check_conditions.py --report $r;                "check_conditions $LASTEXITCODE"
+& $py scripts/check_groups.py     --report $r;                "check_groups     $LASTEXITCODE"
+& $py scripts/check_leak.py       --report $r;                "check_leak       $LASTEXITCODE"
 ```
+
+**종료 코드를 눈으로 확인한다. 검사가 무엇을 출력했는지로 판정하지 않는다.**
+
+### 건너뛴 검사는 통과한 검사가 아니다
+
+검사가 환경이 없어 돌지 못했으면 그것은 **확인하지 못한 항목**이다. 통과로 세지
+않는다. 그런 경우 종료 코드는 **2**이고, 0이 아니다.
+
+6차 시험에서 이 구별이 없어 사고가 났다. `check_groups.py`가 RDKit이 없을 때
+"건너뛴다"를 찍고 종료 0을 돌려줬고, 세션은 그것을 **"건너뜀(종료 0)"으로 기록해
+통과 쪽에 넣었다.** 실제로 RDKit이 있는 환경에서 돌려 보니 걸리는 줄이 있었다.
+확인하지 못한 것이 확인된 것으로 둔갑한 것이다. 지금은 종료 코드 2로 끝난다.
+
+| 종료 코드 | 뜻 | 판정 |
+|---|---|---|
+| 0 | 검사가 돌았고 어긋난 것이 없다 | 통과 |
+| 1 | 검사가 돌았고 어긋난 것을 찾았다 | 실패 — 고친다 |
+| 2 | 검사가 돌지 못했다 (환경 없음) | **통과 아님 — 환경을 갖춰 다시 돌린다** |
 
 - `check_numbers.py`는 보고서의 모든 수치가 `results/` 아래 파일에 있는 값인지
   확인한다. 근거를 찾지 못한 수치가 나오면 보고서를 고치지 않고 `results/`에서
@@ -658,6 +682,31 @@ python scripts/md_to_docx.py results/report/report_v1.md results/report/report_v
 docx를 만든 것으로 끝이 아니다. **분량 상한이 20쪽이므로 쪽수를 세고, PDF까지
 내보내야 제출본이 완성된다.** 쪽수는 마크다운 글자 수로는 알 수 없다. Word가
 실제로 쪽을 나눠 봐야 나온다.
+
+**아래 두 줄로 끝낸다. PowerShell을 직접 조립하지 않는다.**
+
+```bash
+C:\Users\happi\miniconda3\envs\aizynth-env\python.exe scripts/md_to_docx.py results/report/report_v1.md results/report/report_v1.docx
+powershell -ExecutionPolicy Bypass -NoProfile -File scripts/export_pdf.ps1 -Docx results/report/report_v1.docx -Pdf results/report/report_v1.pdf
+```
+
+`export_pdf.ps1`이 정리·쪽수·내보내기를 한 번에 하고, 쪽수가 상한 이내일 때만
+종료 코드 0으로 끝난다. **종료 코드만 보면 된다.**
+
+이 절차는 원래 아래에 글로만 적혀 있었다. 그런데 서로 다른 하네스 두 곳이
+(3차 Claude Code, 6차 OpenCode) 연달아 그 글을 건너뛰고 Word를 바로 띄웠다가
+멈췄다. 6차에서는 Word가 1시간 반 동안 응답 없이 서 있었고 PDF가 만들어지지
+않았다. **글로 적힌 절차는 지켜지지 않는다**는 것이 두 번 확인됐으므로 한 번의
+호출로 바꿨다. 아래 설명은 그 스크립트가 무엇을 하는지에 대한 것이고, 손으로
+칠 일은 없다.
+
+스크립트가 보장하는 것 셋이다.
+
+1. **Word를 띄우기 전에 항상 정리한다.** 조건을 보지 않고 매번 한다.
+2. **시간 제한을 건다(기본 300초).** COM 작업을 별도 프로세스에서 돌리고 제한을
+   넘기면 죽인다. 보이지 않는 대화상자 앞에서 영원히 기다리는 일이 생기지 않는다.
+   제한에 걸리면 종료 코드 1이다.
+3. **어떻게 끝나든 Word를 남기지 않는다.** 남기면 다음 실행이 같은 자리에서 막힌다.
 
 **먼저 Word가 조용히 뜰 수 있는 상태인지 만든다.** `Visible = $false`로 띄운 Word가
 대화상자를 하나라도 띄우면, 그 창이 화면에 보이지 않는 채로 응답을 기다리며
@@ -726,7 +775,7 @@ try {
 
 | 설정 | 현재 값 | 조정 순서 |
 |---|---|---|
-| `DEFAULT_IMG_CM` (그림 너비) | 9.8 cm | 1번. 그림이 16개라 0.5 cm만 줄여도 반 쪽 가까이 준다. 본문 폭이 17.4 cm이므로 9 cm 아래로는 내리지 않는다 |
+| `DEFAULT_IMG_CM` (그림 너비) | 13.0 cm | 1번. 그림이 16개라 0.5 cm만 줄여도 반 쪽 가까이 준다. 본문 폭이 17.4 cm이므로 9 cm 아래로는 내리지 않는다. 표 칸을 9 pt로 압축해 생긴 여유를 그림에 돌려 13.0 cm로 올렸다. 실측 9.8→19쪽, 12.0→20쪽, 13.0→20쪽 |
 | `space_after` (문단 뒤 여백) | 1 pt | 2번 |
 | 제목 `space_before` (제목 위 여백) | 9 pt | 3번. 장 10개 + 절 27개라 효과가 크고 본문 가독성은 건드리지 않는다 |
 | `line_spacing` (본문 줄간격) | 1.05 | 4번. 1.0 아래로는 내리지 않는다 |
