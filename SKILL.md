@@ -618,11 +618,14 @@ gdown "https://drive.google.com/uc?id=1gFV2KdVKaLCTeb3nrzopyYHXbM0G_cr_" -O outp
 
 ## 9. 보고서 수치 검증
 
-보고서를 조립한 뒤 다음 세 가지를 돌린다. 셋 다 종료 코드 0이어야 한다.
+보고서를 조립한 뒤 다음을 돌린다. 검사는 모두 종료 코드 0이어야 한다.
 
 ```powershell
-python scripts/check_numbers.py --report results/report/report_v1.md --dir results
-python scripts/check_repro.py   --report results/report/report_v1.md
+python scripts/check_numbers.py    --report results/report/report_v1.md --dir results
+python scripts/check_repro.py      --report results/report/report_v1.md
+python scripts/check_conditions.py --report results/report/report_v1.md
+python scripts/check_groups.py     --report results/report/report_v1.md
+python scripts/check_leak.py       --report results/report/report_v1.md
 python scripts/md_to_docx.py results/report/report_v1.md results/report/report_v1.docx
 ```
 
@@ -633,6 +636,19 @@ python scripts/md_to_docx.py results/report/report_v1.md results/report/report_v
   들어 있는지 확인한다. `check_numbers.py`만으로는 본문이 비어 있어도 통과하므로
   (적힌 수치가 없으면 근거 없는 수치도 없다) 둘을 함께 돌린다. 기대값은 전부
   `results/`에서 읽으므로 다른 분자에도 그대로 동작한다.
+- `check_conditions.py`는 조건표의 각 행이 **그 경로·그 단계**의 자료에서 온
+  값인지 본다. 앞의 두 검사는 수치를 집합으로만 보므로, 어떤 경로의 값을 다른
+  경로의 표에 옮겨 적어도 통과한다. 실제로 보고서 1차본은 두 번째 경로 6단계 칸에
+  기준 경로 6단계의 값을 실었고 두 검사를 모두 통과했다. 두 경로의 같은 번호가
+  같은 반응이라는 보장이 없으므로 따로 본다.
+- `check_groups.py`는 보고서가 이름을 댄 보호기가 경로의 구조에 실제로 있는지를
+  RDKit 부분구조로 확인한다. 이름은 수치가 아니어서 앞의 검사들이 보지 않는다.
+  4장 재생성본이 벤질(N–CH₂–Ph)과 TFA(N–C(=O)–CF₃)를 Cbz(N–C(=O)–O–CH₂–Ph)
+  하나로 묶어 다섯 곳에 적은 일이 있다. 이 경로에 카바메이트는 없다.
+- `check_leak.py`는 생성 지시문이 본문에 그대로 실렸는지 본다. 본문을 모델이
+  쓰므로 프롬프트의 명령문을 베껴 넣는 사고가 난다. 수치는 전부 맞은 채로 나므로
+  수치 검사로는 잡히지 않는다. 걸리면 본문을 고치지 말고 그 장 프롬프트의 해당
+  지시를 `※ 작성자에게:` 꼴로 바꾼 뒤 그 장만 다시 생성한다.
 - 표가 잘렸는지는 `python scripts/generate_report.py --assemble`이 조립할 때
   확인한다. 경고가 나오면 그 장의 `tokens`를 올리고 해당 장만 다시 생성한다.
 - `md_to_docx.py`는 제출용 docx를 만든다. `pip install python-docx`가 필요하다.

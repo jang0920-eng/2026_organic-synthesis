@@ -35,7 +35,12 @@ GRAY = RGBColor(0x47, 0x59, 0x6B)
 
 # 반응 모식도 기본 폭(cm). 20쪽 제한에 맞추려고 15에서 줄였다. 더 줄이면 반응식의
 # 글자가 작아져 가독성이 떨어지므로, 쪽수가 넘칠 때는 본문을 줄여서 맞춘다.
-DEFAULT_IMG_CM = 9.8
+# 본문 폭은 17.4 cm다(21 − 좌우 1.8). 9.8 cm는 그 56%여서, 반응 모식도 하나에
+# 분자가 두셋 들어가면 원자 기호가 1.35 mm(5~6 pt 글자 수준)로 떨어진다. 표를
+# 9 pt로 압축해 19쪽이 되면서 생긴 여유를 그림에 돌린다. 20쪽을 넘기면 안 되므로
+# 이 값을 올릴 때는 반드시 Word로 쪽수를 다시 센다 (SKILL.md 10절).
+# 실측: 9.8 → 19쪽, 12.0 → 20쪽, 13.0 → 20쪽. 12와 13이 같은 쪽수라 13을 쓴다.
+DEFAULT_IMG_CM = 13.0
 
 
 def set_font(style_or_run, name=FONT):
@@ -168,8 +173,13 @@ def add_table(doc, rows):
         for j, cell in enumerate(row.cells):
             cell.width = Cm(widths[j])
             for par in cell.paragraphs:
-                par.paragraph_format.space_after = Pt(1)
-                par.paragraph_format.line_spacing = 1.1
+                par.paragraph_format.space_after = Pt(0)
+                par.paragraph_format.line_spacing = 1.0
+                # 표 칸은 본문보다 한 호 작게 짠다. 6장에 문헌 실측 수율 표가
+                # 들어가면서 표 행이 91개에서 109개로 늘어 22쪽이 됐다. 그림을
+                # 줄이면 구조를 못 읽으므로, 먼저 표 쪽에서 줄인다.
+                for r in par.runs:
+                    r.font.size = Pt(9)
                 if ri < len(table.rows) - 1:
                     par.paragraph_format.keep_with_next = True
     doc.add_paragraph().paragraph_format.space_after = Pt(2)
