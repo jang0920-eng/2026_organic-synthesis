@@ -1,0 +1,71 @@
+{
+  "_purpose": "본문이 인용하는 논문의 서지정보. Crossref API(api.crossref.org/works/<DOI>)에서 받은 값을 그대로 옮겼다. 사람이 기억으로 적은 값이 아니다. 지어낸 DOI·저자·쪽수를 본문에 싣지 않기 위해 둔다.",
+  "_retrieved": "2026-12-21, Crossref REST API",
+  "_correction": "1차본은 상용 공정 논문을 'Parsons, A. T. et al.'로 인용했다. Crossref 기준 제1저자는 Zhang, Liang 이고 Parsons, Andrew T. 는 말미(교신) 저자다. 'Zhang, L. et al.'로 고친다.",
+  "references": [
+    {
+      "key": "process",
+      "title": "Development of a Commercial Manufacturing Process for Sotorasib, a First-in-Class KRAS G12C Inhibitor",
+      "first_author": "Zhang, Liang",
+      "last_author": "Parsons, Andrew T.",
+      "author_count": 40,
+      "citation": "Zhang, L. et al. Org. Process Res. Dev. 2022, 26 (11), 3115-3125",
+      "journal": "Organic Process Research & Development",
+      "year": 2022,
+      "volume": 26,
+      "issue": 11,
+      "pages": "3115-3125",
+      "doi": "10.1021/acs.oprd.2c00249",
+      "url": "https://doi.org/10.1021/acs.oprd.2c00249",
+      "used_for": "Amgen 상용 공정의 단계별 수율, 반응 조건, 전체 수율 65%",
+      "abstract_fact_checked": "초록에 'The final route consists of five synthetic operations from starting material M-1, including a telescoped two-step sequence, and a final form-setting crystallization.' 로 적혀 있다. 즉 원 논문이 세는 단위는 synthetic operation 5개이고, 그 안에 2단계를 연속으로 수행하는 telescoped 구간이 들어 있다.",
+      "abstract_source": "검색 결과 초록 인용. 전문은 ACS 가 자동 접근을 차단(HTTP 403)하여 확인하지 못했다."
+    },
+    {
+      "key": "axial_part1",
+      "title": "Axial Chirality in the Sotorasib Drug Substance, Part 1: Development of a Classical Resolution to Prepare an Atropisomerically Pure Sotorasib Intermediate",
+      "first_author": "Parsons, Andrew T.",
+      "authors": "Parsons, A. T.; Caille, S.; Caporini, M. A.; Griffin, D. J.; Lovette, M. A.; Powazinik, W.; St-Pierre, G.",
+      "citation": "Parsons, A. T. et al. Org. Process Res. Dev. 2022, 26 (9), 2629-2635",
+      "journal": "Organic Process Research & Development",
+      "year": 2022,
+      "volume": 26,
+      "issue": 9,
+      "pages": "2629-2635",
+      "doi": "10.1021/acs.oprd.2c00176",
+      "url": "https://doi.org/10.1021/acs.oprd.2c00176",
+      "used_for": "(+)-DBTA 를 쓴 고전적 분할로 M-atropisomer 를 얻는 공정의 1차 근거. 보고서가 쓰는 분할 단계 수율 37% 와 (+)-DBTA 선택의 출처.",
+      "not_verified": "선택성 수치와 운전 규모는 검색 요약에만 있었고 전문을 확인하지 못했으므로 본문에 수치로 적지 않는다."
+    },
+    {
+      "key": "axial_part2",
+      "title": "Axial Chirality in the Sotorasib Drug Substance, Part 2: Leveraging a High-Temperature Thermal Racemization to Recycle the Classical Resolution Waste Stream",
+      "first_author": "Beaver, Matthew G.",
+      "citation": "Beaver, M. G. et al. Org. Process Res. Dev. 2022, 26 (9), 2636-2645",
+      "journal": "Organic Process Research & Development",
+      "year": 2022,
+      "volume": 26,
+      "issue": 9,
+      "pages": "2636-2645",
+      "doi": "10.1021/acs.oprd.2c00177",
+      "url": "https://doi.org/10.1021/acs.oprd.2c00177",
+      "used_for": "분할 폐기 스트림의 열 라세미화 재순환. Part 1 의 후속이며 보고서 본문이 직접 쓰는 수치는 없다. 참고문헌에만 싣는다."
+    },
+    {
+      "key": "atropisomerism_review",
+      "title": "Addressing Atropisomerism in the Development of Sotorasib, a Covalent Inhibitor of KRAS G12C: Structural, Analytical, and Synthetic Considerations",
+      "first_author": "Lanman, Brian A.",
+      "authors": "Lanman, B. A.; Parsons, A. T.; Zech, S. G.",
+      "citation": "Lanman, B. A.; Parsons, A. T.; Zech, S. G. Acc. Chem. Res. 2022, 55 (20), 2892-2903",
+      "journal": "Accounts of Chemical Research",
+      "year": 2022,
+      "volume": 55,
+      "issue": 20,
+      "pages": "2892-2903",
+      "doi": "10.1021/acs.accounts.2c00479",
+      "url": "https://doi.org/10.1021/acs.accounts.2c00479",
+      "used_for": "소토라십 축 비대칭의 구조적·분석적 배경. 9장 MOPAC 회전 장벽 논의의 문헌 맥락.",
+      "not_verified": "검색 요약은 atropisomer 상호전환 장벽을 33.5 kcal/mol 초과로 전하나 전문을 확인하지 못했다. 본 보고서의 MOPAC 계산값과 나란히 비교하지 않는다."
+    }
+  ]
+}

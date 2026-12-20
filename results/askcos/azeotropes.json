@@ -1,0 +1,68 @@
+{
+  "_purpose": "ASKCOS 끓는점 판정의 한계를 적기 위한 혼합 용매 공비 자료. 보고서가 쓰는 '끓는점 초과' 판정은 run_askcos.py:128 이 순수 성분 끓는점의 최솟값을 상한으로 삼아 내린 것이고, 혼합물의 실제 끓는점이 아니다. 이 파일은 그 차이를 수치로 적기 위한 것이며, 판정 자체를 바꾸지 않는다.",
+  "_criterion_used_in_report": {
+    "code": "scripts/run_askcos.py:128",
+    "rule": "min(순수 성분 끓는점) 을 상한으로 삼는다",
+    "example_thf_water": 66.0,
+    "example_dioxane_water": 100.0,
+    "example_mecn_water": 81.6,
+    "note": "ASKCOS 출력에는 용매 혼합 비율이 없다. 따라서 혼합물의 실제 끓는점(버블 포인트)은 확정할 수 없다."
+  },
+  "_what_this_changes": "세 혼합계 모두 최소공비 혼합물을 이룬다. 공비점은 가장 낮게 끓는 순수 성분보다도 낮다. 따라서 보고서가 쓴 상한은 혼합물 끓는점의 상계도 하계도 아니며, 조성에 따라 실제 버블 포인트는 공비점과 더 높게 끓는 순수 성분의 끓는점 사이에 놓인다. 1,4-다이옥세인/물에서는 보고서 상한 100.0 도와 공비점 87.82 도의 차이가 12.2 도다.",
+  "systems": [
+    {
+      "system": "THF / 물",
+      "pure_bp_c": {"THF": 66.0, "물": 100.0},
+      "report_ceiling_c": 66.0,
+      "azeotrope_type": "최소공비",
+      "azeotrope_bp_c": 64.0,
+      "azeotrope_composition": null,
+      "composition_note": "1기압 공비 조성을 신뢰할 만한 출처에서 확인하지 못했다. 조성은 적지 않는다.",
+      "pressure": "대기압 (1 atm)",
+      "source": "US Patent 4,919,765 (Process for the purification of tetrahydrofuran) — 대기압에서 THF/물 공비 끓는점 64 도, 순수 THF 66 도(1 bar)로 기재",
+      "source_url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/4919765",
+      "confidence": "끓는점은 확인, 조성은 미확인"
+    },
+    {
+      "system": "1,4-다이옥세인 / 물",
+      "pure_bp_c": {"1,4-다이옥세인": 101.0, "물": 100.0},
+      "report_ceiling_c": 100.0,
+      "azeotrope_type": "최소공비",
+      "azeotrope_bp_c": 87.82,
+      "azeotrope_composition": "다이옥세인 약 82 wt% / 물 약 18 wt% (물 약 52 mol%)",
+      "pressure": "760 mmHg",
+      "source": "NIST Journal of Research (jresv18n4p461) 에 공비 끓는점 87.82 도, 물 약 52 mol% 로 기재. ITRC 가 Horsley (1947) 를 인용해 같은 87.82 도와 다이옥세인 82 wt% 를 제시",
+      "source_url": "https://nvlpubs.nist.gov/nistpubs/jres/18/jresv18n4p461_a1b.pdf",
+      "source_url_2": "https://14d-1.itrcweb.org/appendix-b/",
+      "confidence": "끓는점·조성 모두 확인",
+      "gap_from_report_ceiling_c": 12.18
+    },
+    {
+      "system": "아세토나이트릴 / 물",
+      "pure_bp_c": {"아세토나이트릴": 81.6, "물": 100.0},
+      "report_ceiling_c": 81.6,
+      "azeotrope_type": "최소공비",
+      "azeotrope_bp_c": 76.5,
+      "azeotrope_composition": "아세토나이트릴 83.7 wt% / 물 16.3 wt%",
+      "pressure": "760 mmHg",
+      "source": "University of Edinburgh 공비 자료표 및 Wikipedia Azeotrope tables 가 76.50 도, 아세토나이트릴 83.70 wt% 로 일치",
+      "source_url": "https://www.homepages.ed.ac.uk/jwp/Chemeng/azeotrope/AA.html",
+      "source_url_2": "https://en.wikipedia.org/wiki/Azeotrope_tables",
+      "confidence": "끓는점·조성 모두 확인. 1기압 VLE 원자료는 확인하지 못했다",
+      "gap_from_report_ceiling_c": 5.1
+    }
+  ],
+  "amgen_process_solvent": {
+    "system": "2-MeTHF / 물 9:1",
+    "temperature_c": 78.0,
+    "pure_bp_2methf_c": 80.0,
+    "note": "실제 공정이 쓴 조건이다. 문헌에 기재된 사실이며, AI 예측 조건의 물리적 타당성 판정과는 별개로 다룬다. 이 조성에서의 혼합물 버블 포인트는 본 과제에서 확인하지 않았다.",
+    "source": "Zhang, L. et al. Org. Process Res. Dev. 2022, 26, 3115-3125"
+  },
+  "not_verified": [
+    "ASKCOS 가 예측한 각 조건의 용매 혼합 비율 — 출력에 없다",
+    "세 혼합계의 조성별 버블 포인트 곡선 — 기액평형 원자료를 확보하지 못했다",
+    "THF/물 공비 조성",
+    "가압 조건에서의 끓는점"
+  ]
+}

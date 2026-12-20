@@ -580,11 +580,86 @@ def bp_summary(bundle):
     return (
         f"ASKCOS 조건 전체 {total}개 중 끓는점 초과 {over}개\n"
         f"  top-1만 보면 {top1}개 중 {top1_over}개\n"
-        f"  초과가 포함된 단계 {len(steps)}개: {', '.join(steps)}"
+        f"  초과가 포함된 단계 {len(steps)}개: {', '.join(steps)}\n"
+        + azeotrope_caveat()
     )
 
 
+def azeotrope_caveat():
+    """끓는점 판정의 한계를 수치와 함께 넘긴다.
+
+    1차본은 혼합 용매의 상한을 순수 성분 끓는점으로 정해 놓고 그것을 혼합물의
+    끓는점인 것처럼 썼다. 판정 기준은 run_askcos.py:128 의 min(순수 성분 끓는점)
+    이고, 세 혼합계는 모두 최소공비를 이뤄 공비점이 그 상한보다도 낮다. ASKCOS
+    출력에 혼합 비율이 없으므로 실제 버블 포인트는 확정할 수 없다. 모델이 이
+    구별을 스스로 하지 못하므로 자료로 넘긴다.
+    """
+    path = pathlib.Path("results/askcos/azeotropes.json")
+    if not path.exists():
+        return ""
+    d = json.loads(path.read_text(encoding="utf-8"))
+    out = ["", "[끓는점 판정의 근거와 한계 — 이 내용을 반드시 반영한다]",
+           f"  판정 기준: {d['_criterion_used_in_report']['code']} 가 "
+           f"{d['_criterion_used_in_report']['rule']}.",
+           "  이 상한은 혼합물의 끓는점이 아니라 순수 성분 끓는점이다.",
+           "  ASKCOS 출력에는 용매 혼합 비율이 없다. 따라서 혼합물의 실제 끓는점은 확정할 수 없다.",
+           "  세 혼합계는 모두 최소공비 혼합물이며, 공비점은 보고서가 쓴 상한보다도 낮다:"]
+    for s in d["systems"]:
+        az = s["azeotrope_bp_c"]
+        comp = s["azeotrope_composition"] or "조성 미확인"
+        out.append(f"    {s['system']}: 보고서 상한 {s['report_ceiling_c']} °C, "
+                   f"공비점 {az} °C ({comp}), {s['pressure']}")
+    out += [
+        "  따라서 그 상한은 혼합물 끓는점의 상계도 하계도 아니다. 조성에 따라 실제",
+        "  버블 포인트는 공비점과 더 높게 끓는 순수 성분의 끓는점 사이에 놓인다.",
+        "  확인하지 못한 것: " + "; ".join(d["not_verified"]),
+        "  실제 공정 조건(2-MeTHF/물 9:1, 78 °C)은 문헌에 적힌 사실이며, AI 예측",
+        "  조건의 물리적 타당성 판정과는 구분해서 쓴다.",
+    ]
+    return "\n".join(out)
+
+
+def forward_order(bundle, route_key):
+    """정방향 선후관계를 반응 SMILES에서 계산한다.
+
+    1차본이 "모델은 염소화 → SNAr → Suzuki → 탈보호 → 최종 아실화 순서를 실제
+    공정과 동일하게 제안했다"고 썼다. 그 순서는 route 1 의 순서가 아니라 실제
+    공정의 순서였다. route 1 에서 아크릴로일 아마이드화는 8단계이고 그 생성물이
+    9단계 SNAr 의 반응물로 들어가므로, 아마이드가 먼저 만들어지고 SNAr·Suzuki 를
+    통과한다. 탈보호 단계는 아예 없다. 모델이 단계 번호만 보고 순서를 추측하지
+    못하게 계산해서 넘긴다.
+    """
+    steps = bundle["routes"][route_key]["steps"]
+    smi = {s["step"]: s["reaction_smiles"] for s in steps}
+
+    def product(n):
+        return smi[n].split(">>")[-1].strip()
+
+    def reactants(n):
+        return [x.strip() for x in smi[n].split(">>")[0].split(".")]
+
+    feeds = {}
+    for n in smi:
+        for m in smi:
+            if m != n and product(n) in reactants(m):
+                feeds[n] = m
+
+    lines = [f"[{route_key} 정방향 선후관계 — 반응 SMILES로 계산한 값이다]"]
+    terminal = [n for n in sorted(smi) if n not in feeds]
+    for n in sorted(smi):
+        tgt = feeds.get(n)
+        lines.append(f"  {n}단계 → 그 생성물을 쓰는 단계: "
+                     + (f"{tgt}단계" if tgt else "없음 (최종 생성물)"))
+    lines.append(f"  마지막 단계 = {', '.join(str(n) for n in terminal)}단계. "
+                 "이 단계가 정방향에서 가장 나중이다.")
+    lines.append("  단계 번호는 선후가 아니다. 위 선후관계로만 순서를 쓴다. "
+                 "번호 순서를 공정 순서로 쓰면 틀린다.")
+    return "\n".join(lines)
+
+
 def build_chapters(bundle):
+    ORDER_RULE = "※ 작성자에게: AI 경로의 순서를 실제 공정의 순서로 바꾸어 쓰지 말 것. 자료의 [정방향 선후관계]가 계산된 값이며 단계 번호는 선후가 아니다. 기준 경로에서 아크릴로일 아마이드화(8단계)의 생성물이 SNAr(9단계)의 반응물로 들어가고 Suzuki(10단계)가 마지막이므로, 모델은 아크릴아마이드를 먼저 만들어 SNAr과 Suzuki를 통과시킨다. 실제 공정은 반대로 SNAr·Suzuki·탈보호 뒤 마지막에 아실화한다. 기준 경로에는 보호기도 탈보호 단계도 없다. 따라서 '모델이 실제 공정과 동일한 순서를 제안했다', '그대로 재현했다', '사실상 재현했다'로 쓰지 말 것. 반응 종류가 대응하는 것과 공정 순서까지 일치하는 것을 나누어 서술할 것. 이 지시문의 문장을 그대로 싣지 말 것. "
+    BP_RULE = "※ 작성자에게: 끓는점 판정을 확정된 물리적 불가능으로 서술하지 말 것. 자료의 [끓는점 판정의 근거와 한계]를 본문에 반영하되, 아래 사실만 평서문 한국어로 풀어 쓸 것 — (가) 이 판정이 순수 성분 끓는점의 최솟값을 상한으로 삼은 1차 점검이라는 것, (나) ASKCOS 출력에 용매 혼합 비율이 없어 혼합물의 실제 끓는점은 확정할 수 없다는 것, (다) 세 혼합계가 모두 최소공비를 이뤄 공비점이 그 상한보다 낮다는 것과 그 수치, (라) 따라서 초과 건수는 1차 점검 결과이지 확정된 불가능 조건이 아니라는 것. 공비 조성이나 끓는점을 자료에 없는 값으로 지어내지 말 것. '~쓰지 않는다', '~구분해서 쓴다', '~라고 쓴다'처럼 작성 규칙을 말하는 문장을 본문에 옮겨 적지 말 것. 이 지시문의 문장을 그대로 싣지 말 것. "
     overlap = route_overlap(bundle)
     route_digest = "\n\n".join(
         digest_route(bundle, k) for k in bundle["routes"]
@@ -652,6 +727,13 @@ def build_chapters(bundle):
                     "출력하는지 쓴다. 조건 예측 모델이 둘인 이유(Parrot은 온도를 "
                     "예측하지 않아 ASKCOS로 온도를 채웠다)와 수율 모델이 둘인 이유"
                     "(표현 방식 비교)를 반드시 설명한다. "
+                    "**수율 모델 둘의 차이를 반응 표현 방식만의 효과로 단정하지 "
+                    "않는다.** Yield-BERT와 DRFP+XGBoost는 같은 학습 데이터와 같은 "
+                    "분할을 쓰지만 반응 표현 방식뿐 아니라 모델 구조와 학습 "
+                    "알고리즘도 다르다. 따라서 '예측 결과의 차이는 전적으로 반응 "
+                    "표현 방식의 차이에서 비롯된다'처럼 원인을 한 요인에 귀속하는 "
+                    "문장을 쓰지 않는다. 같은 데이터와 분할을 썼다는 사실은 유지하되, "
+                    "두 예측값의 차이는 모델 구성 전체의 차이로 해석한다고 쓴다. "
                     # 자료로 준 작업 절차(SKILL.md 4절)를 그대로 옮겨 적어, 중단 조건
                     # 목록과 "검증까지만 하면 제출본이 없다" 같은 지침서 문장이 본문에
                     # 들어간 적이 있다. 독자는 이 저장소를 돌릴 사람이 아니라 보고서를
@@ -825,7 +907,8 @@ def build_chapters(bundle):
             # 이 장은 22단계 조건표와 문헌 공정표를 함께 쓴다. 2600에서는 끓는점
             # 초과 표가, 3400에서는 문헌 공정표가 마지막 행에서 잘렸다.
             "no": 5, "title": "단계별 합성 조건", "tokens": 6000,
-            "context": cond_digest + "\n\n[실제 공정 조건]\n" + literature,
+            "context": cond_digest + "\n\n[실제 공정 조건]\n" + literature
+                       + "\n\n" + bp_summary(bundle),
             "task": "표를 뺀 설명 문장은 1,500자 이상 1,900자 이내로 쓴다. "
                     "기준 경로의 단계별 조건을 표로 전부 정리한다. "
                     "Parrot이 낸 조건과 ASKCOS가 낸 조건은 각각 다른 표로 만든다. "
@@ -871,7 +954,7 @@ def build_chapters(bundle):
         },
         {
             # 문헌 실측 수율 표(9행)를 더 실으면서 3400에서는 마지막 행이 잘렸다.
-            "no": 6, "title": "단계별 예측 수율", "tokens": 4300,
+            "no": 6, "title": "단계별 예측 수율", "tokens": 4600,
             "context": yield_digest + "\n\n[실제 공정 수율]\n" + literature
                        + "\n\n[수율 모델 상세]\n" + read("results/yields/README.md"),
             "task": "표를 뺀 설명 문장은 1,000자 이상 1,400자 이내로 쓴다. 단계별 표의 열은 "
@@ -912,7 +995,18 @@ def build_chapters(bundle):
                     "말 것. "
                     "※ 작성자에게: 표 제목은 '표 6.3. Amgen 상용 공정의 문헌 실측 수율 "
                     "(AI 예측값 아님)'으로 할 것. 표 바로 아래 줄에 출처를 "
-                    "'출처: Parsons, A. T. et al. Org. Process Res. Dev. 2022'로 적을 것. "
+                    "'출처: Zhang, L. et al. Org. Process Res. Dev. 2022, 26, 3115-3125'로 적을 것. "
+                    "제1저자는 Zhang이며 Parsons가 아니다. "
+                    "※ 작성자에게: 표 제목 바로 아래, 출처 줄 다음에 주석을 한 줄 "
+                    "붙일 것 — 이 표는 실제 공정의 synthetic operation을 그대로 "
+                    "번호화한 것이 아니라 반응 변환을 비교하려고 세분화한 것이고, "
+                    "원 논문이 세는 단위는 starting material M-1부터 synthetic "
+                    "operation 5개이며 그 안에 2단계를 연속으로 수행하는 telescoped "
+                    "구간이 들어 있다는 것. 전체 수율 65%는 그 operation 기준이다. "
+                    "표의 행 수(9)와 원 논문의 operation 수(5)가 다른 이유가 이것이며, "
+                    "독자가 모순으로 읽지 않도록 반드시 밝힐 것. 표의 6행이 염소화와 "
+                    "SNAr을 한 행에 묶은 것이 그 telescoped 구간에 해당한다. "
+                    "수율 숫자는 자료에 있는 값을 바꾸지 말 것. "
                     "※ 작성자에게: 이 표의 어느 칸에도 모델 출력값을 넣지 말 것. 앞 표의 "
                     "모델 출력값과 이 표의 실측값을 한 표에 합치지 말 것. "
                     "※ 작성자에게: 표 다음은 두세 문장으로 닫되, 아래 두 사실만 평서문 "
@@ -928,9 +1022,11 @@ def build_chapters(bundle):
         {
             # 이 장은 제안만 쓴다. 한계점 서술은 8장, 끓는점 초과 조건표는 5장,
             # 탐색 점수 해석은 8장에 있다. 여기서 되풀이하면 분량만 늘고 중복이 된다.
-            "no": 7, "title": "종합 결론", "tokens": 2200,
+            "no": 7, "title": "종합 결론", "tokens": 2400,
             "context": skill_section(2) + "\n\n" + steps_brief + "\n\n"
-                       + cond_digest + "\n\n" + literature,
+                       + cond_digest + "\n\n" + literature + "\n\n"
+                       + "\n\n".join(forward_order(bundle, k)
+                                     for k in bundle["routes"]),
             "task": "**분량은 1,600자 이상 2,000자 이내로 쓴다.** 20쪽 상한이 있어 이 장이 길어지면 "
                     "다른 장을 깎아야 한다. "
                     "※ 작성자에게: 이 장에는 표를 만들지 말 것. 온도·용매·score 같은 "
@@ -963,6 +1059,12 @@ def build_chapters(bundle):
                     "그 설명은 8장에 있으므로 되풀이하지 않는다. "
                     # --- 1차본은 기준 경로에 없는 Boc 전략을 '채택하는 부분'에 넣었고,
                     # 단계 순서도 기준 경로와 반대로 적었다.
+                    + ORDER_RULE +
+                    "(1) 채택하는 부분과 (3) 사람이 다시 설계하는 부분의 경계를 "
+                    "분명히 가른다. 아크릴아마이드를 언제 넣는가는 (3)에 속한다 — "
+                    "아크릴아마이드는 마이클 받개이므로 Pd·염기·가열을 거치는 Suzuki "
+                    "앞에 두면 위험하고, 실제 공정이 마지막에 넣는 이유가 그것이다. "
+                    "보호기 전략과 최종 결합 차례도 (3)에 속한다. "
                     "(1)에는 기준 경로와 두 번째 경로에 실제로 들어 있는 것만 쓴다. "
                     "어떤 시약이나 보호기를 '모델이 맞혔다'고 쓰려면 먼저 자료의 "
                     "[단계별 반응 목록]에서 그 구조가 실제로 나오는지 확인한다. "
@@ -982,13 +1084,16 @@ def build_chapters(bundle):
             # 분량 하한이 4,000자인데 예산이 3,900토큰이면 구조적으로 모자란다.
             # 한국어 4,000자는 그보다 많은 토큰을 쓰고, 추론이 먼저 먹는다.
             # 3,900으로 돌렸을 때 추론이 예산을 다 먹고 본문 1,652자가 나왔다.
-            "no": 8, "title": "AI 모델의 성능과 한계점", "tokens": 6500,
+            "no": 8, "title": "AI 모델의 성능과 한계점", "tokens": 6800,
             "context": limits + "\n\n" + score_spread(bundle)
+                       + "\n\n" + "\n\n".join(forward_order(bundle, k)
+                                               for k in bundle["routes"])
+                       + "\n\n" + bp_summary(bundle)
                        + "\n\n[조건 모델]\n" + read("results/parrot/README.md")
                        + "\n\n[온도 모델]\n" + read("results/askcos/README.md")
                        + "\n\n[SynthEx 도입 기록]\n" + read("results/synthex/README.md")
                        + "\n\n" + cond_digest,
-            "task": "분량은 4,000자 이상 4,600자 이내로 쓴다. 같은 지적을 두 번 쓰지 않는다. "
+            "task": ORDER_RULE + "분량은 4,800자 이상 7,600자 이내로 쓴다. 같은 지적을 두 번 쓰지 않는다. "
                     "특히 반응 분류가 전부 `0.0 Unrecognized`로 나온 사실은 "
                     "한 번만 쓴다. 이것을 독립된 문단으로 또 적지 않는다. "
                     "AI가 맞힌 것과 틀린 것을 모두 구체적으로 정리한다. "
@@ -1000,6 +1105,7 @@ def build_chapters(bundle):
                     # --- 혼합 용매의 끓는점 상한을 엉뚱한 성분에 붙이는 오류가 5장과
                     # 7장에 있었다. 8장도 같은 수치를 인용하므로 같은 규칙을 건다.
                     "혼합 용매에서 끓는점 상한을 정한 성분은 가장 낮게 끓는 성분이다. "
+                    + BP_RULE +
                     "1,4-다이옥세인/물 혼합의 상한 100.0 °C는 물의 끓는점이며, "
                     "1,4-다이옥세인은 101.0 °C로 더 높게 끓으므로 상한이 아니다. "
                     "THF/물 혼합의 상한 66.0 °C는 THF, 아세토나이트릴/물 혼합의 상한 "
@@ -1130,6 +1236,7 @@ def build_chapters(bundle):
                     "마지막에 '하네스별 결과물 차이' 절을 쓴다. 같은 SKILL.md, 같은 모델, "
                     "같은 results/를 두고 보고서를 만드는 하네스만 Claude Code와 OpenCode로 "
                     "바꿔 비교한 결과다. 수치 대조 18개 항목이 전부 일치하고 장 10개·절 "
+                    + BP_RULE +
                     "27개·그림 16개가 같은 반면, 글자 수는 29,303 대 29,146이고 쪽수는 "
                     "20 대 19로 갈렸다는 것을 쓴다. 장별 유사도는 가장 높은 장과 가장 "
                     "낮은 장만 문장으로 들고(참고문헌 0.99·MOPAC 0.96 대 요약 0.72·"
@@ -1158,7 +1265,9 @@ def build_chapters(bundle):
                        + "\n\n" + read("results/epi/README.md")[:600]
                        # 자료에 없어서 "RDKit." 한 단어로만 실린 적이 있다.
                        # 그림을 그린 환경에서 읽어 넘긴다.
-                       + "\n\n[구조 작도 라이브러리]\n" + rdkit_note(),
+                       + "\n\n[구조 작도 라이브러리]\n" + rdkit_note()
+                       + "\n\n[검증된 서지정보 — Crossref에서 받은 값]\n"
+                       + read("results/literature/references.json"),
             "task": "참고문헌을 번호를 붙여 정리한다. 합성 논문, 사용한 AI 모델의 "
                     "원 논문과 저장소 주소를 포함한다. "
                     "**본문에서 쓴 도구는 하나도 빠뜨리지 않는다.** 추가 분석에 쓴 "
@@ -1167,10 +1276,15 @@ def build_chapters(bundle):
                     "그리기에 쓴 화학정보학 라이브러리도 싣는다. 버전은 자료에 적힌 "
                     "것을 그대로 옮기고 지어내지 않는다. 웹 주소를 모르는 항목은 "
                     "주소를 지어내지 말고 프로그램 이름과 버전, 배포 기관만 적는다. "
+                    "**논문은 [검증된 서지정보]의 citation 필드를 그대로 쓴다.** "
+                    "저자·권·호·쪽수·DOI를 기억으로 적지 않는다. 그 자료에 없는 "
+                    "논문은 싣지 않는다. 상용 공정 논문의 제1저자는 Zhang이며 "
+                    "Parsons가 아니다. 축 비대칭 분할 논문(Part 1)은 분할 단계 "
+                    "수율 37%와 (+)-DBTA 선택의 근거이므로 반드시 싣는다. "
                     "강의자료는 출처에 적지 않는다.",
         },
         {
-            "no": 1, "title": "요약", "tokens": 900,
+            "no": 1, "title": "요약", "tokens": 1100,
             "context": "",  # 다른 장을 모두 쓴 뒤 생성한다
             "task": "보고서 전체의 요약을 반 쪽 이내로 쓴다. 대상 물질, 예측된 경로, "
                     "수율 예측 결과, 핵심 결론을 담는다. 아래에 다른 장의 내용이 주어진다. "
@@ -1185,7 +1299,8 @@ def build_chapters(bundle):
                     "끓는점 초과 조건 건수는 이 보고서의 핵심 결과이므로 자료에 주어진 "
                     "숫자를 그대로 넣어 반드시 밝힌다. 건수를 직접 세지 않는다. "
                     "모델의 역할을 섞지 않는다. 자료의 [모델 역할]에 적힌 대로만 "
-                    "쓴다. 경로를 찾은 것은 경로 탐색 모델이고 조건 모델이 아니다.",
+                    "쓴다. 경로를 찾은 것은 경로 탐색 모델이고 조건 모델이 아니다. "
+                    + ORDER_RULE + BP_RULE,
             "needs_others": True,
             # 다른 장은 앞 2500자만 넘기므로 6장 뒤쪽의 총수율이 요약에 보이지
             # 않았다. 핵심 수치는 잘릴 위치에 두지 않고 따로 넘긴다.
@@ -1199,7 +1314,9 @@ def build_chapters(bundle):
                 line for line in yield_digest.splitlines()
                 if "단계 곱" in line or "적용 판정 집계" in line
             ) + "\n\n[끓는점 초과 건수 — 직접 세지 말고 이 값을 쓴다]\n"
-              + bp_summary(bundle),
+              + bp_summary(bundle)
+              + "\n\n" + "\n\n".join(forward_order(bundle, k)
+                                      for k in bundle["routes"]),
         },
     ]
 
@@ -1384,6 +1501,22 @@ IMG_RE = re.compile(
     rf"(?:\.\./images|results/images)/({IMG_SUBDIR}/[A-Za-z0-9_]+\.png)")
 
 
+def max_chars_of(task):
+    """장별 지시에 적힌 분량 상한을 읽는다.
+
+    하한만 강제하고 상한을 강제하지 않아, 검토 반영 재생성에서 8장이 상한
+    4,600자에 7,091자로 돌아왔는데 "완료"로 통과했다. 보고서 전체가 37,439자가
+    되어 20쪽을 넘겼다. 분량이 넘치면 내용을 깎아야 하므로 하한만큼 중요하다.
+
+    "표를 뺀 설명 문장은 N자 이내"처럼 표를 제외한 상한은 강제하지 않는다.
+    생성 시점에 표를 떼어 세는 기준이 장마다 다르기 때문이다.
+    """
+    if "표를 뺀" in task or "표를 제외" in task:
+        return 0
+    m = re.search(r"([\d,]+)\s*자\s*이내", task)
+    return int(m.group(1).replace(",", "")) if m else 0
+
+
 def min_chars_of(task):
     """장별 지시에 적힌 분량 하한을 읽는다 ("분량은 4,000자 이상 4,600자 이내").
 
@@ -1549,10 +1682,29 @@ def main():
         # 본문이 비지는 않고 짧게만 나오므로, 빈 본문 재시도에도 걸리지 않는다.
         # 한계점 장이 73% 날아간 채로 조립되는 길이라 하한을 종료 코드로 묶는다.
         floor = min_chars_of(c["task"])
+        ceil = max_chars_of(c["task"])
         budget = c["tokens"]
+        over_note = ""
         for attempt in range(3):
-            text, usage = call_solar(SYSTEM_PROMPT, user, budget)
+            text, usage = call_solar(SYSTEM_PROMPT, user + over_note, budget)
             total_tokens += usage.get("total_tokens", 0)
+            if ceil and len(text) > ceil:
+                if attempt == 2:
+                    sys.exit(
+                        f"  {c['no']}장이 분량 상한을 넘었다 "
+                        f"({len(text):,}자 > {ceil:,}자). 세 번 받아도 같았다.\n"
+                        f"  이 장의 지시를 줄이거나 상한을 올린 뒤 다시 생성한다.")
+                over_note = (
+                    f"\n\n[분량 초과 — 다시 쓴다]\n"
+                    f"방금 쓴 글이 {len(text):,}자로 상한 {ceil:,}자를 "
+                    f"{len(text) - ceil:,}자 넘었다. 같은 내용을 더 짧게 쓴다. "
+                    f"수치와 표는 그대로 두고 설명 문장을 줄인다. "
+                    f"항목을 빼지 말고 문장을 압축한다.")
+                # 예산을 늘리면 더 늘어놓는다. 초과 재시도에서는 줄인다.
+                budget = max(c["tokens"], int(budget * 0.7))
+                print(f"    분량 초과 ({len(text):,}자 > 상한 {ceil:,}자). "
+                      f"예산을 {budget:,}로 낮춰 짧게 다시 받는다")
+                continue
             if not floor or len(text) >= floor:
                 break
             if attempt == 2:
